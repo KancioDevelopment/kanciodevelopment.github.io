@@ -1,11 +1,16 @@
 import React from 'react'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { AuthProvider } from './contexts/AuthContext'
+import { ThemeProvider } from './contexts/ThemeContext'
+import ScrollToTop from './components/ScrollToTop'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import ProductsSection from './components/ProductsSection'
 import About from './components/About'
+import CaseStudiesSection from './components/CaseStudiesSection'
 import Services from './components/Services'
+import CompanySection from './components/CompanySection'
+import ContactSection from './components/ContactSection'
 import Blogs from './components/Blogs'
 import BlogPost from './components/BlogPost'
 import Footer from './components/Footer'
@@ -41,118 +46,70 @@ import NewsEditorPage from './pages/NewsEditorPage'
 import SupportPage from './pages/SupportPage'
 
 import './App.css'
-import GoogleAdSense from './components/GoogleAdSense'
-import { useAds } from './hooks/useAds'
 import { useSEO } from './hooks/useSEO'
 
 const HomePage: React.FC = () => {
-  const { userConsent } = useAds()
-
   useSEO({
-    title: 'Kancio Development - Pulsa Murah, Stok Obat & Aplikasi Apotek Terbaik',
-    description: 'Kancio Development menyediakan ekosistem digital terpercaya: PulsaApp (agen pulsa murah 24 jam & PPOB), ApotekApp (aplikasi apotek & cek stok obat online), serta jasa pembuatan aplikasi kustom dan integrasi AI bisnis.',
-    keywords: 'pulsa murah, stok obat, aplikasi apotek, software apotek terbaik, aplikasi kasir apotek, agen pulsa murah, token listrik murah, ppob terlengkap, kancio development, kancio ppob, apotekapp',
+    title: 'Kancio — Perangkat Lunak dari Persoalan Bisnis Sehari-hari',
+    description:
+      'Kancio adalah perusahaan perangkat lunak independen di Indonesia yang mengembangkan ApotekApp untuk pengelolaan apotek dan PulsaApp untuk transaksi produk digital, serta layanan rekayasa perangkat lunak kustom.',
+    keywords:
+      'kancio, perangkat lunak bisnis, apotekapp, aplikasi apotek, pengelolaan stok obat, fefo, pulsaapp, ppob, pengembangan perangkat lunak kustom',
     canonicalUrl: 'https://kancio.com/',
     schema: {
-      "@context": "https://schema.org",
-      "@graph": [
+      '@context': 'https://schema.org',
+      '@graph': [
         {
-          "@type": "Organization",
-          "@id": "https://kancio.com/#organization",
-          "name": "Kancio Development",
-          "url": "https://kancio.com",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://kancio.com/favicon.ico"
+          '@type': 'Organization',
+          '@id': 'https://kancio.com/#organization',
+          name: 'Kancio Development',
+          url: 'https://kancio.com',
+          logo: {
+            '@type': 'ImageObject',
+            url: 'https://kancio.com/favicon.ico',
           },
-          "sameAs": [
-            "https://github.com/kanciodevelopment",
-            "https://ppob.kancio.com",
-            "https://apotek.kancio.com"
-          ]
+          sameAs: [
+            'https://github.com/KancioDevelopment',
+            'https://ppob.kancio.com',
+            'https://apotek.kancio.com',
+          ],
         },
         {
-          "@type": "WebSite",
-          "@id": "https://kancio.com/#website",
-          "url": "https://kancio.com",
-          "name": "Kancio Development",
-          "description": "Platform Solusi Digital: Pulsa Murah, Stok Obat, & Aplikasi Apotek Terbaik",
-          "publisher": {
-            "@id": "https://kancio.com/#organization"
+          '@type': 'WebSite',
+          '@id': 'https://kancio.com/#website',
+          url: 'https://kancio.com',
+          name: 'Kancio',
+          description: 'Perangkat lunak dari persoalan bisnis sehari-hari.',
+          publisher: {
+            '@id': 'https://kancio.com/#organization',
           },
-          "potentialAction": {
-            "@type": "SearchAction",
-            "target": {
-              "@type": "EntryPoint",
-              "urlTemplate": "https://kancio.com/blogs?q={search_term_string}"
+          potentialAction: {
+            '@type': 'SearchAction',
+            target: {
+              '@type': 'EntryPoint',
+              urlTemplate: 'https://kancio.com/blogs?q={search_term_string}',
             },
-            "query-input": "required name=search_term_string"
-          }
-        }
-      ]
-    }
+            'query-input': 'required name=search_term_string',
+          },
+        },
+      ],
+    },
   })
 
   return (
-    <>
+    <main>
       <Hero />
       <ProductsSection />
-
-      {/* Strategic ad placement */}
-      <div className="content-break-ad">
-        <div className="ad-wrapper">
-          <GoogleAdSense
-            userConsent={userConsent}
-            unitType="display"
-            adFormat="auto"
-            style={{ margin: '40px 0' }}
-            className="home-middle-ad"
-            variant="premium"
-            adLabel="Advertisement"
-            showLoadingAnimation={true}
-          />
-        </div>
-      </div>
-
       <About />
+      <CaseStudiesSection />
       <Services />
-    </>
+      <CompanySection />
+      <ContactSection />
+    </main>
   )
 }
 
-import { ThemeProvider } from './contexts/ThemeContext'
-import ScrollToTop from './components/ScrollToTop'
-
 function App() {
-  React.useEffect(() => {
-    // Only bind mousemove if device actually supports fine hover (desktop / trackpad)
-    // Low-end mobile touch devices have no hover; running querySelectorAll + getBoundingClientRect causes severe layout thrashing!
-    const hasHoverSupport = window.matchMedia('(hover: hover) and (pointer: fine)').matches
-    if (!hasHoverSupport) return
-
-    let rafId: number | null = null
-    const handleMouseMove = (e: MouseEvent) => {
-      if (rafId) return
-      rafId = requestAnimationFrame(() => {
-        const cards = document.querySelectorAll('.card, .product-card, .service-highlight-card, .hero__app-card')
-        cards.forEach((card) => {
-          const rect = (card as HTMLElement).getBoundingClientRect()
-          const x = e.clientX - rect.left
-          const y = e.clientY - rect.top
-          ;(card as HTMLElement).style.setProperty('--mouse-x', `${x}px`)
-          ;(card as HTMLElement).style.setProperty('--mouse-y', `${y}px`)
-        })
-        rafId = null
-      })
-    }
-
-    window.addEventListener('mousemove', handleMouseMove, { passive: true })
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove)
-      if (rafId) cancelAnimationFrame(rafId)
-    }
-  }, [])
-
   return (
     <ThemeProvider>
       <AuthProvider>
@@ -165,7 +122,7 @@ function App() {
               {/* Home */}
               <Route path="/" element={<HomePage />} />
 
-              {/* Blog */}
+              {/* Blog / Catatan */}
               <Route path="/blogs" element={<Blogs />} />
               <Route path="/blog/:slug" element={<BlogPost />} />
 

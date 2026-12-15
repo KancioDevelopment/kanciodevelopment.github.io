@@ -15,12 +15,12 @@ const modules = [
     badge: 'Keunggulan Eksklusif',
     badgeColor: 'indigo',
     description:
-      'Satu-satunya sistem ERP Apotek di Indonesia yang secara otomatis mendeteksi anomali Harga Pokok Pembelian (HPP) dan markup supplier sebelum disetujui.',
+      'Fitur analisis Harga Pokok Pembelian (HPP) yang membantu pemilik apotek mendeteksi perubahan harga beli obat yang tidak biasa dari supplier sebelum faktur disetujui.',
     features: [
       'Deteksi markup berlebih & lonjakan harga beli secara real-time',
       'Audit otomatis perbandingan harga lintas supplier & distributor',
       'Manager Intelligence Dashboard untuk verifikasi draft transaksi',
-      'Melindungi margin laba bersih rata-rata Rp 12,4jt+ per periode',
+      'Membantu menjaga margin melalui peringatan dini saat harga beli melampaui riwayat faktur sebelumnya',
     ],
     gradient: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
     cyberColor: '#8b5cf6',
@@ -47,7 +47,7 @@ const modules = [
     badge: 'Layanan Faskes',
     badgeColor: 'teal',
     description:
-      'Modul terintegrasi khusus untuk memproses resep BPJS Kapitasi FKTP dan BPJS PRB (Program Rujuk Balik / Chronic Disease) secara presisi tanpa selisih klaim.',
+      'Modul terintegrasi untuk memproses resep BPJS Kapitasi FKTP dan BPJS PRB (Program Rujuk Balik) lengkap dengan alur tinjauan dan pencocokan transaksi sebelum pelaporan klaim.',
     features: [
       'Resep BPJS Kapitasi & PRB terintegrasi langsung',
       'Pencocokan nama pintar (Spelling-Tolerant Matching)',
@@ -174,8 +174,8 @@ const clickCollectSteps = [
 
 const stats = [
   { number: '20+', label: 'Modul ERP Farmasi' },
-  { number: '99.9%', label: 'Akurasi Stok FEFO' },
-  { number: 'Rp 12,4jt+', label: 'Profit Rata-rata Terlindungi' },
+  { number: 'FEFO', label: 'Alokasi Batch Terdekat' },
+  { number: 'BPJS', label: 'Rekonsiliasi PRB & Kapitasi' },
   { number: '0 Antrean', label: 'Click & Collect Ready' },
 ]
 
@@ -212,7 +212,7 @@ const automations = [
     schedule: 'Setiap Jam',
     category: 'SDM & Shift',
     description: 'Karyawan yang lupa checkout dicatat keluar secara adil setelah 7 jam kerja untuk menjaga integritas data absensi.',
-    impact: 'Mencegah data absensi menggantung & transparansi jam lembur 100% terjaga.',
+    impact: 'Membantu mencegah data absensi menggantung dan menjaga catatan jam lembur tetap terdokumentasi.',
     gradient: 'linear-gradient(135deg, #ec4899, #f43f5e)',
   },
   {
@@ -260,7 +260,7 @@ const automations = [
     schedule: 'Harian & Bulanan',
     category: 'Database ERP',
     description: 'Melunasi hutang stok minus (debt netting) dan menyatukan duplikasi batch fisik identik secara berkala.',
-    impact: 'Database tetap ramping, kecepatan kasir tetap kilat, dan audit stok 99.9% presisi.',
+    impact: 'Database tetap tertata, proses kasir tetap lancar, dan riwayat audit stok lebih mudah ditelusuri.',
     gradient: 'linear-gradient(135deg, #64748b, #475569)',
   },
   {
@@ -335,7 +335,7 @@ const faqs = [
   {
     question: 'Apakah saya perlu membeli komputer server khusus di apotek?',
     answer:
-      'Tidak perlu! ApotekApp berjalan 100% di cloud. Anda cukup menggunakan laptop kasir biasa, tablet, komputer kasir yang sudah ada, atau bahkan smartphone dengan koneksi internet. Data tersimpan aman dan terbackup otomatis.',
+      'Tidak perlu. ApotekApp berjalan berbasis web di cloud, sehingga dapat diakses melalui laptop kasir, komputer, tablet, maupun ponsel dengan koneksi internet.',
   },
   {
     question: 'Bagaimana cara memulai dan migrasi data stok apotek lama kami?',
@@ -405,7 +405,7 @@ const ApotekAppPage: React.FC = () => {
   useSEO({
     title: 'ApotekApp SaaS - Software ERP Apotek Terbaik, POS FEFO & BPJS PRB',
     description:
-      'SaaS ERP Farmasi #1 di Indonesia: Kasir POS FEFO otomatis, deteksi HPP anomali AI, rekonsiliasi BPJS Kapitasi & PRB kronis, defecta multi-PBF, serta reservasi online Click & Collect.',
+      'Sistem operasional apotek berbasis web: kasir POS dengan alokasi FEFO, pemantauan perubahan HPP supplier, pengelolaan resep BPJS Kapitasi & PRB, defecta ke PBF, serta reservasi obat online.',
     keywords:
       'aplikasi apotek, software apotek terbaik, aplikasi kasir apotek, saas apotek, software erp farmasi, stok obat fefo, rekonsiliasi bpjs apotek, bpjs prb, apotekapp, kancio development',
     canonicalUrl: 'https://kancio.com/products/apotekapp',
@@ -472,7 +472,7 @@ const ApotekAppPage: React.FC = () => {
               <span className="cyber-pulse-badge">
                 <span className="pulse-dot" /> LIVE CLOUD ERP V3.4
               </span>
-              <span className="apotek-hero__tag cyber-tag-glow">#1 SaaS Farmasi Modern</span>
+              <span className="apotek-hero__tag">Sistem Operasional Apotek</span>
             </div>
 
             <h1 className="apotek-hero__title">
@@ -548,7 +548,7 @@ const ApotekAppPage: React.FC = () => {
                   </div>
                   <div className="mockup-stat-mini">
                     <span className="label">Alokasi Stok FEFO</span>
-                    <strong className="val text-cyan">99.9% Presisi</strong>
+                    <strong className="val text-cyan">FEFO Aktif</strong>
                     <span className="sub">Batch terdekat dialokasikan</span>
                   </div>
                   <div className="mockup-stat-mini">

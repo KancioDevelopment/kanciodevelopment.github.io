@@ -1,5 +1,21 @@
 [
   {
+    "id": "membangun-perangkat-lunak-dari-meja-kasir-apotek",
+    "title": "Berawal dari Meja Kasir Apotek: Mengapa Kami Membangun Perangkat Lunak dari Persoalan Operasional",
+    "date": "2026-12-15",
+    "excerpt": "Catatan tentang bagaimana pengalaman mengelola stok obat, resep BPJS, dan pembelian PBF membentuk cara kami merancang perangkat lunak di Kancio.",
+    "image": "/images/apotekapp-bpjs-dashboard.png",
+    "category": "Catatan Produk",
+    "readTime": "4 menit baca",
+    "author": "Tim Kancio",
+    "tags": [
+      "apotekapp",
+      "operasional",
+      "engineering",
+      "kancio"
+    ]
+  },
+  {
     "id": "aplikasi-apotek-terbaik-untuk-kelola-kasir-dan-stok-obat-fefo",
     "title": "Aplikasi Apotek Terbaik di Indonesia: Solusi Kasir POS FEFO, BPJS PRB & Manajemen Stok Farmasi",
     "date": "2026-09-02",

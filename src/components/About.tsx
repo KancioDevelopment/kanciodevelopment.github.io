@@ -1,108 +1,68 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React from 'react'
 import './About.css'
 
-const stats = [
-  { number: '50+', label: 'Proyek Selesai' },
-  { number: '5K+', label: 'Pengguna Aktif' },
-  { number: '4.8/5', label: 'Rating Kepuasan' },
-  { number: '24/7', label: 'Dukungan Cloud' },
-]
-
-const values = [
+const fieldLessons = [
   {
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z" />
-      </svg>
-    ),
-    title: 'Inovasi Modern',
-    description: 'Mengadopsi teknologi mutakhir untuk menghadirkan solusi perangkat lunak yang unggul dan relevan.',
+    area: 'Kasir & Pencatatan Transaksi',
+    detail:
+      'Laporan penjualan yang terlihat baik belum tentu menggambarkan kondisi persediaan yang sebenarnya. Sistem perlu mencatat transaksi dengan cepat tanpa membuka celah kekeliruan pencatatan.',
   },
   {
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="10" />
-        <circle cx="12" cy="12" r="6" />
-        <circle cx="12" cy="12" r="2" />
-      </svg>
-    ),
-    title: 'Fokus Kebutuhan Bisnis',
-    description: 'Setiap keputusan arsitektur dipandu oleh kebutuhan nyata alur kerja operasional klien.',
+    area: 'Stok Fisik & Batch Kedaluwarsa',
+    detail:
+      'Ketidaksesuaian stok fisik dengan catatan sistem sering muncul karena perpindahan obat antar-rak, stok minus yang tidak terlacak, atau batch lama yang terlewat dijual.',
   },
   {
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-      </svg>
-    ),
-    title: 'Performa Tinggi',
-    description: 'Aplikasi cepat, stabil, dan siap menangani pertumbuhan volume transaksi tanpa hambatan.',
+    area: 'Pembelian & Perbandingan PBF',
+    detail:
+      'Dengan modal pengadaan yang terbatas, pemilik apotek perlu melihat riwayat harga beli antar-supplier secara jujur agar perubahan harga yang tidak biasa segera terlihat.',
   },
   {
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-      </svg>
-    ),
-    title: 'Keamanan Data Ketat',
-    description: 'Privasi data dan integritas rekonsiliasi finansial adalah prioritas non-kompromistis.',
+    area: 'Migrasi & Kepatuhan Staf',
+    detail:
+      'Perangkat lunak yang baik tidak boleh membuat operasional bergantung pada satu orang. Alur kerja harus cukup jelas untuk dipelajari staf baru saat migrasi sistem.',
   },
 ]
 
 const About: React.FC = () => {
-  const [visible, setVisible] = useState(false)
-  const sectionRef = useRef<HTMLElement>(null)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true) },
-      { threshold: 0.1 }
-    )
-    if (sectionRef.current) observer.observe(sectionRef.current)
-    return () => observer.disconnect()
-  }, [])
-
   return (
-    <section
-      id="about"
-      className={`about section ${visible ? 'about--visible' : ''}`}
-      ref={sectionRef}
-    >
+    <section id="pengalaman" className="practice-section section">
       <div className="container">
-        {/* Header */}
-        <div className="section-header">
-          <div className="badge badge--accent">Tentang Kancio</div>
-          <h2>
-            Mendorong Akselerasi Bisnis Melalui{' '}
-            <span className="text-gradient">Inovasi Digital</span>
-          </h2>
-          <p>
-            Kancio Development menghadirkan ekosistem perangkat lunak SaaS terpercaya dan solusi AI mutakhir untuk akselerasi operasional bisnis di seluruh Indonesia.
-          </p>
-        </div>
+        <div className="practice-grid">
+          <div className="practice-story">
+            <span className="section-kicker">Lahir dari Operasional Nyata</span>
+            <h2 className="practice-story__title">
+              Berawal dari meja kasir sebuah apotek.
+            </h2>
 
-        {/* Stats */}
-        <div className="about__stats">
-          {stats.map((stat, i) => (
-            <div key={i} className="about__stat-card">
-              <div className="about__stat-number">{stat.number}</div>
-              <div className="about__stat-label">{stat.label}</div>
+            <div className="practice-story__body">
+              <p>
+                Saat mengelola apotek secara langsung, kami menemukan bahwa laporan penjualan yang terlihat rapi di layar belum tentu mencerminkan kondisi persediaan yang sebenarnya di rak.
+              </p>
+              <p>
+                Ada obat yang sulit ditelusuri riwayat keluar-masuknya, perbedaan harga beli antar-supplier PBF yang luput diperhatikan, beban administrasi resep BPJS yang menyita waktu pelayanan, hingga proses migrasi sistem yang kerap tersendat saat staf harus beradaptasi.
+              </p>
+              <p>
+                Kami mulai membangun ApotekApp untuk menyelesaikan persoalan-persoalan tersebut satu per satu. Setiap perubahan pada sistem kami pelajari kembali melalui penggunaannya dalam operasional sehari-hari.
+              </p>
+              <p className="practice-story__closing">
+                Pengalaman lapangan inilah yang membentuk cara kami merancang dan membangun perangkat lunak di Kancio.
+              </p>
             </div>
-          ))}
-        </div>
+          </div>
 
-        {/* Values */}
-        <div className="about__values">
-          <h3 className="about__values-title">Keunggulan Kancio Development</h3>
-          <div className="about__values-grid">
-            {values.map((val, i) => (
-              <div key={i} className="about__value-card card">
-                <div className="about__value-icon">{val.icon}</div>
-                <h4 className="about__value-title">{val.title}</h4>
-                <p className="about__value-desc">{val.description}</p>
-              </div>
-            ))}
+          <div className="practice-lessons">
+            <h3 className="practice-lessons__heading">
+              Persoalan lapangan yang membentuk produk kami
+            </h3>
+            <div className="practice-lessons__list">
+              {fieldLessons.map((item) => (
+                <div key={item.area} className="practice-lesson">
+                  <h4>{item.area}</h4>
+                  <p>{item.detail}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>

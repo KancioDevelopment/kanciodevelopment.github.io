@@ -1,0 +1,100 @@
+/* ==========================================================================
+   CompanySection — Independent Software Company Identity
+   ========================================================================== */
+
+.company-section {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.company-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.company-intro h2 {
+  margin-bottom: 1.25rem;
+}
+
+.company-intro p {
+  font-size: 1.02rem;
+  line-height: 1.74;
+  color: var(--text-secondary);
+}
+
+.company-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.company-link {
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--border-strong);
+}
+
+.company-link:hover {
+  color: var(--primary-color);
+  text-decoration-color: var(--primary-color);
+}
+
+.company-principles {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+}
+
+.company-principles__heading {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+}
+
+.company-principles__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.company-principle {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.company-principle:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.company-principle h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.company-principle p {
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+  margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .company-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}

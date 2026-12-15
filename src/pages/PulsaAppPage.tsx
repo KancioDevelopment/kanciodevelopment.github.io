@@ -43,7 +43,7 @@ const categories: ProductCategory[] = [
       'Harga grosir langsung distributor server 1',
       'Auto-detect provider dari 4 digit nomor HP',
       'Tersedia denom mikro Rp 1.000 hingga Rp 1.000.000',
-      'Kecepatan kirim 1-5 detik ke penerima',
+      'Pemrosesan otomatis langsung ke jalur operator dengan pemantauan status transaksi',
     ],
   },
   {
@@ -61,7 +61,7 @@ const categories: ProductCategory[] = [
     features: [
       'Nomor token 20 digit muncul instan di layar',
       'Tersedia tombol copy token & struk PDF',
-      'Biaya admin termurah se-Indonesia',
+      'Rincian biaya admin ditampilkan secara transparan sebelum konfirmasi',
       'Transaksi tetap lancar di jam malam',
     ],
   },
@@ -81,7 +81,7 @@ const categories: ProductCategory[] = [
     ],
     features: [
       'Verifikasi nama akun tujuan otomatis sebelum bayar',
-      'Saldo masuk 1-3 detik setelah diverifikasi',
+      'Saldo diteruskan otomatis setelah verifikasi pembayaran selesai',
       'Support top up nominal bebas (custom denom)',
       'Cocok untuk layanan loket top-up warung',
     ],
@@ -102,7 +102,7 @@ const categories: ProductCategory[] = [
     features: [
       'Auto-validasi User ID + Zone ID game',
       'Tersedia paket mingguan & membership pass',
-      '100% Legal & aman langsung dari publisher',
+      'Produk resmi melalui jalur distribusi legal dan tercatat di riwayat transaksi',
       'Server proses 24 jam nonstop',
     ],
   },
@@ -287,7 +287,7 @@ const PulsaAppPage: React.FC = () => {
   useSEO({
     title: 'PulsaApp SaaS - Distributor Agen Pulsa Murah 24 Jam & PPOB Terlengkap',
     description:
-      'Platform distributor agen pulsa termurah dan server PPOB 24 jam nonstop: token PLN, paket data kuota, e-money, voucher game, dan eSIM global dengan kecepatan transaksi 1-5 detik.',
+      'Platform transaksi produk digital dan PPOB: pulsa semua operator, token PLN, paket data, dompet digital, dan pembayaran tagihan rutin dengan pencatatan riwayat transaksi.',
     keywords:
       'pulsa murah, agen pulsa murah, server pulsa termurah, token listrik 24 jam, aplikasi ppob terbaik, distributor pulsa h2h, pulsaapp, kancio ppob',
     canonicalUrl: 'https://kancio.com/products/pulsaapp',
@@ -350,7 +350,7 @@ const PulsaAppPage: React.FC = () => {
             </h1>
 
             <p className="pulsa-hero__desc">
-              Solusi bisnis pembayaran digital terlengkap untuk konter pulsa, warung, loket PPOB, hingga integrasi API H2H developer. Dapatkan harga modal distributor langsung dengan jaminan uptime 99.9%.
+              Aplikasi pembayaran produk digital untuk konter pulsa, warung, loket PPOB, maupun integrasi API. Lihat daftar harga aktual langsung di portal sebelum bertransaksi.
             </p>
 
             <div className="pulsa-hero__stats glass-card">
@@ -1065,7 +1065,7 @@ const PulsaAppPage: React.FC = () => {
               <span className="text-gradient-cyan">Tanpa Perlu Konfirmasi Manual</span>
             </h2>
             <p>
-              Saldo masuk secara otomatis dalam 1-3 detik setelah pembayaran berhasil. Mendukung QRIS seluruh dompet digital dan Virtual Account Bank Nasional.
+              Saldo masuk secara otomatis setelah pembayaran terverifikasi. Mendukung QRIS dan Virtual Account Bank Nasional.
             </p>
           </div>
 

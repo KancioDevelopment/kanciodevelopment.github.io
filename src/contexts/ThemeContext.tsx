@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react'
 
-type Theme = 'dark' | 'light'
+type Theme = 'light' | 'dark'
 
 interface ThemeContextType {
   theme: Theme
@@ -9,22 +9,26 @@ interface ThemeContextType {
   setTheme: (theme: Theme) => void
 }
 
+const THEME_STORAGE_KEY = 'kancio_theme_v2'
+
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setThemeState] = useState<Theme>(() => {
-    const savedTheme = localStorage.getItem('kancio_theme') as Theme | null
-    if (savedTheme === 'light' || savedTheme === 'dark') {
-      return savedTheme
+    try {
+      const savedTheme = localStorage.getItem(THEME_STORAGE_KEY) as Theme | null
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        return savedTheme
+      }
+    } catch {
+      // Ignore storage access errors in restricted environments
     }
-    // Also check apotek_theme legacy fallback if exists
-    const apotekSaved = localStorage.getItem('apotek_theme')
-    if (apotekSaved === 'light') return 'light'
-    return 'dark'
+    return 'light'
   })
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
+    document.documentElement.style.colorScheme = theme
     if (theme === 'light') {
       document.body.classList.add('theme-light')
       document.body.classList.remove('theme-dark')
@@ -32,11 +36,15 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       document.body.classList.add('theme-dark')
       document.body.classList.remove('theme-light')
     }
-    localStorage.setItem('kancio_theme', theme)
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme)
+    } catch {
+      // Ignore storage write errors
+    }
   }, [theme])
 
   const toggleTheme = () => {
-    setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark'))
+    setThemeState((prev) => (prev === 'light' ? 'dark' : 'light'))
   }
 
   const setTheme = (newTheme: Theme) => {
