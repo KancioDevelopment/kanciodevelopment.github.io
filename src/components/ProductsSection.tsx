@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import apotekBpjsScreenshot from '../assets/screenshots/apotekapp-bpjs-dashboard.png'
+import apotekLiveScreenshot from '../assets/screenshots/apotekapp-live.png'
+import pulsaLiveScreenshot from '../assets/screenshots/pulsaapp-live.png'
 import './ProductsSection.css'
 
 const ProductsSection: React.FC = () => {
@@ -67,17 +68,31 @@ const ProductsSection: React.FC = () => {
             </div>
 
             <div className="product-row__visual">
-              <div className="product-visual-frame">
+              <a
+                href="https://apotek.kancio.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="product-visual-frame"
+                title="Buka apotek.kancio.com"
+              >
+                <div className="product-visual-bar" aria-hidden="true">
+                  <span className="product-visual-dots">
+                    <span />
+                    <span />
+                    <span />
+                  </span>
+                  <span className="product-visual-url">apotek.kancio.com</span>
+                </div>
                 <img
-                  src={apotekBpjsScreenshot}
-                  alt="Antarmuka ApotekApp untuk pengelolaan penjualan dan resep BPJS dengan data pasien teranonimkan"
+                  src={apotekLiveScreenshot}
+                  alt="Tangkapan layar portal ApotekApp di apotek.kancio.com menampilkan pencarian obat, alur stok FEFO, dan akses demo aplikasi"
                   loading="lazy"
-                  width="1600"
-                  height="993"
+                  width="1440"
+                  height="900"
                 />
-              </div>
+              </a>
               <p className="product-visual-note">
-                Modul BPJS PRB di ApotekApp. Data pasien telah dianonimkan untuk keperluan dokumentasi.
+                Tampilan portal web <strong>apotek.kancio.com</strong> — pencarian katalog obat, akses demo tanpa daftar, dan informasi modul operasional.
               </p>
             </div>
           </article>
@@ -125,26 +140,33 @@ const ProductsSection: React.FC = () => {
               </div>
             </div>
 
-            <div className="product-row__summary-box">
-              <h4 className="summary-box__title">Cakupan Layanan di PulsaApp</h4>
-              <dl className="summary-box__list">
-                <div className="summary-box__item">
-                  <dt>Seluler</dt>
-                  <dd>Pulsa reguler, paket data, dan perpanjangan masa aktif operator di Indonesia.</dd>
+            <div className="product-row__visual">
+              <a
+                href="https://ppob.kancio.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="product-visual-frame"
+                title="Buka ppob.kancio.com"
+              >
+                <div className="product-visual-bar" aria-hidden="true">
+                  <span className="product-visual-dots">
+                    <span />
+                    <span />
+                    <span />
+                  </span>
+                  <span className="product-visual-url">ppob.kancio.com</span>
                 </div>
-                <div className="summary-box__item">
-                  <dt>Listrik &amp; Tagihan</dt>
-                  <dd>Token PLN prabayar, tagihan pascabayar, PDAM, dan tagihan bulanan lainnya.</dd>
-                </div>
-                <div className="summary-box__item">
-                  <dt>Dompet Digital</dt>
-                  <dd>Pengisian saldo DANA, GoPay, OVO, ShopeePay, serta uang elektronik.</dd>
-                </div>
-                <div className="summary-box__item">
-                  <dt>Dokumentasi Struk</dt>
-                  <dd>Riwayat transaksi per periode dan cetak struk untuk pembukuan konter.</dd>
-                </div>
-              </dl>
+                <img
+                  src={pulsaLiveScreenshot}
+                  alt="Tangkapan layar portal Kancio PPOB di ppob.kancio.com menampilkan katalog pulsa, paket data, token PLN, e-wallet, dan deteksi operator"
+                  loading="lazy"
+                  width="1440"
+                  height="900"
+                />
+              </a>
+              <p className="product-visual-note">
+                Tampilan portal web <strong>ppob.kancio.com</strong> — katalog prabayar dan pascabayar, deteksi operator otomatis, serta pelacakan pesanan.
+              </p>
             </div>
           </article>
         </div>
