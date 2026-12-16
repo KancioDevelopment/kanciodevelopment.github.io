@@ -54,8 +54,8 @@ const ProductsSection: React.FC = () => {
                 >
                   Buka ApotekApp ↗
                 </a>
-                <Link to="/products/apotekapp" className="btn btn--secondary">
-                  Pelajari Fitur &amp; Panduan
+                <Link to="/products/apotekapp/bpjs-guide" className="btn btn--secondary">
+                  Lihat Panduan BPJS
                 </Link>
               </div>
 
@@ -134,9 +134,9 @@ const ProductsSection: React.FC = () => {
                 >
                   Buka PulsaApp ↗
                 </a>
-                <Link to="/products/pulsaapp" className="btn btn--secondary">
-                  Lihat Katalog &amp; Informasi
-                </Link>
+                <a href="#kontak" className="btn btn--secondary">
+                  Tanya Kemitraan
+                </a>
               </div>
             </div>
 

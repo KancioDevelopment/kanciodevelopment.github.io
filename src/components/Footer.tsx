@@ -46,20 +46,20 @@ const Footer: React.FC = () => {
               <h4 className="footer__col-title">Produk</h4>
               <ul>
                 <li>
-                  <Link to="/products/apotekapp">ApotekApp</Link>
-                </li>
-                <li>
                   <a href="https://apotek.kancio.com/" target="_blank" rel="noopener noreferrer">
-                    Portal apotek.kancio.com ↗
+                    ApotekApp ↗
                   </a>
-                </li>
-                <li>
-                  <Link to="/products/pulsaapp">PulsaApp</Link>
                 </li>
                 <li>
                   <a href="https://ppob.kancio.com/" target="_blank" rel="noopener noreferrer">
-                    Portal ppob.kancio.com ↗
+                    PulsaApp ↗
                   </a>
+                </li>
+                <li>
+                  <Link to="/products/apotekapp/bpjs-guide">Panduan BPJS ApotekApp</Link>
+                </li>
+                <li>
+                  <Link to="/products/apotekapp/presensi-guide">Panduan Presensi ApotekApp</Link>
                 </li>
               </ul>
             </div>

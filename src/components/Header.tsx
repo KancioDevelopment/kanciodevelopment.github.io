@@ -179,21 +179,16 @@ const Header: React.FC = () => {
                   <div className="dropdown__inner">
                     {productItems.map((item) => (
                       <div key={item.path} className="dropdown__product-group">
-                        <Link to={item.path} className="dropdown__item" onClick={handleLinkClick}>
-                          <span className="dropdown__item-label">{item.label}</span>
+                        <a
+                          href={item.externalUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="dropdown__item"
+                          onClick={handleLinkClick}
+                        >
+                          <span className="dropdown__item-label">{item.label} ↗</span>
                           <span className="dropdown__item-desc">{item.description}</span>
-                        </Link>
-                        {item.externalUrl && (
-                          <a
-                            href={item.externalUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="dropdown__portal-link"
-                            onClick={handleLinkClick}
-                          >
-                            Buka {item.externalUrl.replace('https://', '').replace(/\/$/, '')} ↗
-                          </a>
-                        )}
+                        </a>
                       </div>
                     ))}
                   </div>

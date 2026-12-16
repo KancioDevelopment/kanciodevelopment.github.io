@@ -5,7 +5,6 @@ import { useAds } from '../hooks/useAds'
 import { useSEO } from '../hooks/useSEO'
 import { useTheme } from '../contexts/ThemeContext'
 import './ProductPage.css'
-import './ApotekAppPage.css'
 import './QuranMindPage.css'
 
 const QuranMindPage: React.FC = () => {

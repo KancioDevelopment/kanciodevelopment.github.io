@@ -22,9 +22,7 @@ import AdManager from './components/AdManager'
 import FloatingConcierge from './components/FloatingConcierge'
 
 // Product Pages
-import PulsaAppPage from './pages/PulsaAppPage'
 import QuranMindPage from './pages/QuranMindPage'
-import ApotekAppPage from './pages/ApotekAppPage'
 import ApotekAppBpjsGuidePage from './pages/docs/apotekapp/ApotekAppBpjsGuidePage'
 import ApotekAppPresensiGuidePage from './pages/docs/apotekapp/ApotekAppPresensiGuidePage'
 
@@ -109,6 +107,25 @@ const HomePage: React.FC = () => {
   )
 }
 
+const ExternalRedirect: React.FC<{ to: string; label: string }> = ({ to, label }) => {
+  React.useEffect(() => {
+    window.location.replace(to)
+  }, [to])
+
+  return (
+    <main className="section">
+      <div className="container" style={{ maxWidth: 640, padding: '4rem 0' }}>
+        <p style={{ marginBottom: '1rem' }}>
+          Mengalihkan ke halaman resmi <strong>{label}</strong>…
+        </p>
+        <a href={to} className="btn btn--primary">
+          Buka {label} ↗
+        </a>
+      </div>
+    </main>
+  )
+}
+
 function App() {
   return (
     <ThemeProvider>
@@ -127,9 +144,9 @@ function App() {
               <Route path="/blog/:slug" element={<BlogPost />} />
 
               {/* Product Pages */}
-              <Route path="/products/pulsaapp" element={<PulsaAppPage />} />
+              <Route path="/products/pulsaapp" element={<ExternalRedirect to="https://ppob.kancio.com/" label="PulsaApp" />} />
               <Route path="/products/quranmind" element={<QuranMindPage />} />
-              <Route path="/products/apotekapp" element={<ApotekAppPage />} />
+              <Route path="/products/apotekapp" element={<ExternalRedirect to="https://apotek.kancio.com/" label="ApotekApp" />} />
               <Route path="/products/apotekapp/bpjs-guide" element={<ApotekAppBpjsGuidePage />} />
               <Route path="/products/apotekapp/presensi-guide" element={<ApotekAppPresensiGuidePage />} />
 
