@@ -300,6 +300,7 @@ const AIServicePage: React.FC = () => {
                     <label htmlFor="ai-time">Waktu diskusi</label>
                     <select
                       id="ai-time"
+                      name="preferredTime"
                       value={booking.preferredTime}
                       onChange={(e) => setBooking({ ...booking, preferredTime: e.target.value })}
                     >

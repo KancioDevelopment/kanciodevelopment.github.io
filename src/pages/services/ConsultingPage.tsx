@@ -293,6 +293,7 @@ const ConsultingPage: React.FC = () => {
                     <label htmlFor="cons-time">Waktu diskusi</label>
                     <select
                       id="cons-time"
+                      name="preferredTime"
                       value={booking.preferredTime}
                       onChange={(e) => setBooking({ ...booking, preferredTime: e.target.value })}
                     >

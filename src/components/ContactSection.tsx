@@ -82,6 +82,7 @@ const ContactSection: React.FC = () => {
                 <label htmlFor="contact-topic">Topik diskusi</label>
                 <select
                   id="contact-topic"
+                  name="topic"
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
                 >

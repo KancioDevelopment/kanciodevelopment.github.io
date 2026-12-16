@@ -376,6 +376,7 @@ const SupportPage: React.FC = () => {
                   <label htmlFor="support-service">Produk atau Layanan Terkait</label>
                   <select
                     id="support-service"
+                    name="serviceType"
                     value={ticketForm.serviceType}
                     onChange={(e) => setTicketForm({ ...ticketForm, serviceType: e.target.value })}
                   >

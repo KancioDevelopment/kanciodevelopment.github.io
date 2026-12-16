@@ -488,6 +488,7 @@ const ServicesPage: React.FC = () => {
                     <label htmlFor="rfq-service">Jenis layanan</label>
                     <select
                       id="rfq-service"
+                      name="serviceType"
                       value={rfqForm.serviceType}
                       onChange={(e) => setRfqForm({ ...rfqForm, serviceType: e.target.value })}
                     >
@@ -502,6 +503,7 @@ const ServicesPage: React.FC = () => {
                     <label htmlFor="rfq-budget">Perkiraan anggaran</label>
                     <select
                       id="rfq-budget"
+                      name="budgetRange"
                       value={rfqForm.budgetRange}
                       onChange={(e) => setRfqForm({ ...rfqForm, budgetRange: e.target.value })}
                     >

@@ -81,8 +81,13 @@ ${content}`
                         </div>
 
                         <div className="form-group">
-                            <label>Category</label>
-                            <select value={category} onChange={(e) => setCategory(e.target.value)}>
+                            <label htmlFor="news-category">Category</label>
+                            <select
+                                id="news-category"
+                                name="category"
+                                value={category}
+                                onChange={(e) => setCategory(e.target.value)}
+                            >
                                 <option value="Technology">Technology</option>
                                 <option value="Mobile App">Mobile App</option>
                                 <option value="Business Solution">Business Solution</option>

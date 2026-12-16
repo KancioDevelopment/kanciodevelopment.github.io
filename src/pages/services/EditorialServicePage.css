@@ -485,7 +485,6 @@
 }
 
 .es-field input,
-.es-field select,
 .es-field textarea {
   width: 100%;
   padding: 0.7rem 0.85rem;
@@ -494,7 +493,7 @@
   background: var(--bg-secondary);
   color: var(--text-primary);
   font-family: var(--font-body);
-  font-size: 0.95rem;
+  font-size: max(1rem, 0.95em);
   line-height: 1.5;
 }
 
