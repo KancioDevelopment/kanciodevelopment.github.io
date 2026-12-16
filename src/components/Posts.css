@@ -740,79 +740,7 @@
   }
 }
 
-/* Dark mode support */
-@media (prefers-color-scheme: dark) {
-  .posts {
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-  }
-
-  .posts-header h2 {
-    color: #f8fafc;
-  }
-
-  .posts-header p {
-    color: #94a3b8;
-  }
-
-  .post-card {
-    background: #1e293b;
-    border-color: #334155;
-  }
-
-  .post-title {
-    color: #f8fafc;
-  }
-
-  .post-excerpt {
-    color: #cbd5e1;
-  }
-
-  .post-meta,
-  .post-author {
-    color: #94a3b8;
-  }
-
-  .post-read-time {
-    background: #334155;
-    color: #cbd5e1;
-  }
-
-  .post-tag {
-    background: #374151;
-    color: #d1d5db;
-  }
-
-  .post-tag:hover {
-    background: #4b5563;
-    color: #f3f4f6;
-  }
-
-  .post-footer {
-    border-color: #334155;
-  }
-
-  .search-input,
-  .filter-select {
-    background: #334155;
-    border-color: #475569;
-    color: #f8fafc;
-  }
-
-  .search-input:focus,
-  .filter-select:focus {
-    border-color: #3b82f6;
-  }
-
-  .search-icon {
-    color: #94a3b8;
-  }
-
-  .category-filter label,
-  .sort-filter label {
-    color: #cbd5e1;
-  }
-
-  /* Enhanced Loading State */
+/* Enhanced Loading State */
   .loading-container {
     display: flex;
     justify-content: center;
@@ -1335,7 +1263,6 @@
       border-radius: 16px;
     }
   }
-}
 
 /* ============================================================================
    DARK THEME OVERRIDES FOR POSTS PAGE

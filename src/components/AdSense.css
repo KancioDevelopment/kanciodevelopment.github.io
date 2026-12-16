@@ -608,28 +608,8 @@
     }
 }
 
-/* Dark mode support (media query + data-theme attribute) */
-@media (prefers-color-scheme: dark) {
-    .adsense-container {
-        background: linear-gradient(135deg, rgba(30, 41, 59, 0.5) 0%, rgba(15, 23, 42, 0.7) 100%);
-        border-color: rgba(255, 255, 255, 0.08);
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-    }
-    
-    .ad-label-overlay {
-        background: rgba(15, 23, 42, 0.85);
-        color: #94a3b8;
-        border-color: rgba(255, 255, 255, 0.1);
-    }
-
-    .ad-skeleton-placeholder {
-        background: linear-gradient(90deg, rgba(30, 41, 59, 0.4) 25%, rgba(51, 65, 85, 0.6) 50%, rgba(30, 41, 59, 0.4) 75%);
-        background-size: 200% 100%;
-    }
-}
-
-[data-theme='dark'] .adsense-container,
-:root:not([data-theme='light']) .adsense-container {
+/* Dark mode support (data-theme attribute synced with root color-scheme) */
+[data-theme='dark'] .adsense-container {
     background: linear-gradient(135deg, rgba(30, 41, 59, 0.5) 0%, rgba(15, 23, 42, 0.7) 100%);
     border-color: rgba(255, 255, 255, 0.08);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);

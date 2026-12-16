@@ -463,75 +463,49 @@
   }
 }
 
-/* Dark mode support */
-@media (prefers-color-scheme: dark) {
-  .post-detail-container {
-    background: #1e293b;
-  }
-  
-  .post-title {
-    color: #f8fafc;
-  }
-  
-  .author-name {
-    color: #f8fafc;
-  }
-  
-  .post-date {
-    color: #94a3b8;
-  }
-  
-  .read-time {
-    background: #334155;
-    color: #cbd5e1;
-  }
-  
-  .post-content {
-    color: #cbd5e1;
-  }
-  
-  .post-content h2,
-  .post-content h3 {
-    color: #f8fafc;
-  }
-  
-  .post-content blockquote {
-    background: linear-gradient(135deg, #334155, #475569);
-    color: #cbd5e1;
-  }
-  
-  .post-footer {
-    background: #0f172a;
-    border-color: #334155;
-  }
-  
-  .social-share h3,
-  .related-posts h3 {
-    color: #f8fafc;
-  }
-  
-  .related-post-card {
-    background: #334155;
-  }
-  
-  .related-post-content h4 {
-    color: #f8fafc;
-  }
-  
-  .related-post-date {
-    color: #94a3b8;
-  }
-  
-  .loading-container {
-    color: #94a3b8;
-  }
-  
-  .loading-container p {
-    color: #cbd5e1;
-  }
-  
-  .loading-spinner {
-    border-color: #475569;
-    border-top-color: #3b82f6;
-  }
+/* App Theme Dark Selectors (synced with root color-scheme) */
+[data-theme='dark'] .post-detail-container {
+  background: var(--bg-secondary);
+}
+
+[data-theme='dark'] .post-title,
+[data-theme='dark'] .author-name,
+[data-theme='dark'] .post-content h2,
+[data-theme='dark'] .post-content h3,
+[data-theme='dark'] .social-share h3,
+[data-theme='dark'] .related-posts h3,
+[data-theme='dark'] .related-post-content h4 {
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .post-date,
+[data-theme='dark'] .related-post-date,
+[data-theme='dark'] .loading-container {
+  color: var(--text-muted);
+}
+
+[data-theme='dark'] .read-time,
+[data-theme='dark'] .related-post-card {
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
+[data-theme='dark'] .post-content,
+[data-theme='dark'] .loading-container p {
+  color: var(--text-secondary);
+}
+
+[data-theme='dark'] .post-content blockquote {
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
+[data-theme='dark'] .post-footer {
+  background: var(--bg-primary);
+  border-color: var(--border-color);
+}
+
+[data-theme='dark'] .loading-spinner {
+  border-color: var(--border-color);
+  border-top-color: var(--primary-color);
 }
