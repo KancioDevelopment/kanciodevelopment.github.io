@@ -16,7 +16,7 @@ const ContactSection: React.FC = () => {
       '',
       `Nama: ${name.trim()}`,
       `Topik: ${topic}`,
-      message.trim() ? `Catatan: ${message.trim()}` : 'Saya ingin berdiskusi mengenai kebutuhan operasional bisnis saya.',
+      message.trim() ? `Catatan: ${message.trim()}` : 'Saya ingin berdiskusi mengenai produk atau layanan Kancio.',
     ]
     const url = `https://wa.me/6282325600996?text=${encodeURIComponent(lines.join('\n'))}`
     window.open(url, '_blank', 'noopener,noreferrer')
@@ -28,9 +28,9 @@ const ContactSection: React.FC = () => {
         <div className="contact-grid">
           <div className="contact-info">
             <span className="section-kicker">Kontak</span>
-            <h2>Diskusikan kebutuhan operasional Anda langsung bersama kami.</h2>
+            <h2>Mari bicara.</h2>
             <p>
-              Baik untuk mencoba ApotekApp, menanyakan penggunaan PulsaApp, maupun mendiskusikan pengembangan perangkat lunak khusus, Anda dapat menghubungi kami secara langsung tanpa perantara.
+              Ingin mencoba ApotekApp, bertanya soal PulsaApp, atau mendiskusikan kebutuhan perangkat lunak khusus? Hubungi kami langsung.
             </p>
 
             <dl className="contact-channels">
@@ -86,8 +86,8 @@ const ContactSection: React.FC = () => {
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
                 >
-                  <option value="ApotekApp">ApotekApp (Operasional Apotek)</option>
-                  <option value="PulsaApp">PulsaApp (Transaksi Produk Digital)</option>
+                  <option value="ApotekApp">ApotekApp</option>
+                  <option value="PulsaApp">PulsaApp</option>
                   <option value="Pengembangan Perangkat Lunak Kustom">Pengembangan Perangkat Lunak Kustom</option>
                   <option value="Integrasi AI & Konsultasi">Integrasi AI &amp; Konsultasi</option>
                 </select>

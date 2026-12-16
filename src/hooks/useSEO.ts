@@ -15,14 +15,14 @@ export const useSEO = ({
   description,
   keywords,
   canonicalUrl,
-  ogImage = '/favicon.ico',
+  ogImage = '/og-kancio.png',
   ogType = 'website',
   schema,
 }: SEOProps) => {
   useEffect(() => {
-    // 1. Update Document Title
-    const brandSuffix = 'Kancio Development'
-    document.title = title.includes(brandSuffix) ? title : `${title} | ${brandSuffix}`
+    // 1. Update Document Title (avoid duplicate brand suffix)
+    const hasBrand = title.toLowerCase().includes('kancio')
+    document.title = hasBrand ? title : `${title} — Kancio`
 
     // Helper to update/create meta tag
     const updateOrCreateMeta = (nameOrProperty: string, value: string, isProperty = false) => {
@@ -61,7 +61,7 @@ export const useSEO = ({
     updateOrCreateMeta('og:url', canonicalHref, true)
     updateOrCreateMeta('og:type', ogType, true)
     updateOrCreateMeta('og:locale', 'id_ID', true)
-    updateOrCreateMeta('og:site_name', 'Kancio Development', true)
+    updateOrCreateMeta('og:site_name', 'Kancio', true)
 
     // 6. Twitter Metadata
     updateOrCreateMeta('twitter:card', 'summary_large_image', false)

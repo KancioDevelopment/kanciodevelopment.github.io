@@ -2,80 +2,84 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import './CaseStudiesSection.css'
 
-const caseStudies = [
+const usageExamples = [
   {
-    context: 'ApotekApp · Administrasi BPJS',
-    title: 'Menata alur tinjauan resep BPJS PRB sebelum pelaporan klaim',
-    problem:
-      'Di banyak apotek, resep BPJS PRB dicatat terpisah dari kasir reguler sehingga kelengkapan data dan penyesuaian item baru diperiksa menjelang akhir bulan.',
-    approach:
-      'ApotekApp memisahkan daftar transaksi berstatus tertunda agar apoteker dapat meninjau, melengkapi detail resep, dan mencocokkan berkas CSV secara bertahap.',
+    index: '01',
+    product: 'ApotekApp',
+    title: 'Menata tinjauan resep BPJS sebelum pelaporan klaim',
+    summary:
+      'Transaksi resep berstatus tertunda dipisahkan dari kasir reguler agar apoteker dapat melengkapi detail dan mencocokkan berkas secara bertahap sebelum akhir bulan.',
     linkLabel: 'Baca panduan alur BPJS',
     linkTo: '/products/apotekapp/bpjs-guide',
+    isExternal: false,
   },
   {
-    context: 'ApotekApp · Pengendalian Persediaan',
-    title: 'Menelusuri selisih stok dan mencegah obat kedaluwarsa di rak',
-    problem:
-      'Tanpa pencatatan per batch dan tanggal kedaluwarsa, selisih stok saat opname sulit dilacak penyebabnya dan batch lama berisiko tertinggal di gudang.',
-    approach:
-      'Setiap penerimaan faktur dan penjualan kasir terhubung ke batch FEFO dan kartu stok, sehingga riwayat mutasi dapat diaudit per item saat opname dilakukan.',
-    linkLabel: 'Lihat dokumentasi ApotekApp',
-    linkTo: '/products/apotekapp',
+    index: '02',
+    product: 'ApotekApp',
+    title: 'Menelusuri selisih stok saat opname per rak',
+    summary:
+      'Setiap penerimaan faktur dan penjualan kasir terhubung ke riwayat mutasi item, sehingga penyebab selisih dan obat mendekati kedaluwarsa dapat dilacak lebih cepat.',
+    linkLabel: 'Pelajari ApotekApp',
+    linkTo: 'https://apotek.kancio.com/',
+    isExternal: true,
   },
   {
-    context: 'PulsaApp · Operasional Loket',
-    title: 'Menyatukan transaksi produk digital dan bukti struk pelanggan',
-    problem:
-      'Loket pembayaran dan konter sering mencatat transaksi secara manual di buku atau berpindah-pindah aplikasi sehingga rekap harian memakan waktu.',
-    approach:
-      'PulsaApp mencatat seluruh transaksi pulsa, token listrik, dompet digital, dan tagihan dalam satu riwayat dengan dukungan cetak struk Bluetooth dan PDF.',
-    linkLabel: 'Lihat informasi PulsaApp',
-    linkTo: '/products/pulsaapp',
+    index: '03',
+    product: 'PulsaApp',
+    title: 'Menyatukan transaksi produk digital dan bukti pembayaran',
+    summary:
+      'Penjualan pulsa, token listrik, dan pembayaran tagihan tercatat dalam satu riwayat dengan bukti transaksi yang mudah dicetak atau dibagikan ke pelanggan.',
+    linkLabel: 'Pelajari PulsaApp',
+    linkTo: 'https://ppob.kancio.com/',
+    isExternal: true,
   },
 ]
 
 const CaseStudiesSection: React.FC = () => {
   return (
-    <section id="studi-kasus" className="cases-section section">
+    <section id="contoh-penggunaan" className="cases-section section">
       <div className="container">
-        <div className="section-header">
-          <span className="section-kicker">Implementasi &amp; Studi Kasus</span>
-          <h2>Bagaimana perangkat lunak kami bekerja di lapangan.</h2>
-          <p>
-            Alih-alih menampilkan angka klaim tanpa konteks, berikut adalah persoalan operasional yang kami tangani dan alur kerja nyata yang tersedia di produk Kancio.
-          </p>
+        <div className="cases-header">
+          <span className="section-kicker">Contoh penggunaan</span>
+          <h2>Alur kerja yang ditangani produk kami.</h2>
         </div>
 
-        <div className="cases-grid">
-          {caseStudies.map((item) => (
-            <article key={item.title} className="case-card">
-              <span className="case-card__context">{item.context}</span>
-              <h3 className="case-card__title">{item.title}</h3>
-
-              <div className="case-card__block">
-                <span className="case-card__label">Persoalan</span>
-                <p>{item.problem}</p>
+        <ol className="cases-list">
+          {usageExamples.map((item) => (
+            <li key={item.index} className="case-row">
+              <div className="case-row__meta">
+                <span className="case-row__index">{item.index}</span>
+                <span className="case-row__product">{item.product}</span>
               </div>
 
-              <div className="case-card__block">
-                <span className="case-card__label">Pendekatan Sistem</span>
-                <p>{item.approach}</p>
+              <div className="case-row__content">
+                <h3 className="case-row__title">{item.title}</h3>
+                <p className="case-row__summary">{item.summary}</p>
               </div>
 
-              <Link to={item.linkTo} className="case-card__link">
-                {item.linkLabel} →
-              </Link>
-            </article>
+              <div className="case-row__action">
+                {item.isExternal ? (
+                  <a
+                    href={item.linkTo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="case-row__link"
+                  >
+                    {item.linkLabel} ↗
+                  </a>
+                ) : (
+                  <Link to={item.linkTo} className="case-row__link">
+                    {item.linkLabel} →
+                  </Link>
+                )}
+              </div>
+            </li>
           ))}
-        </div>
+        </ol>
 
-        <div className="cases-notes-bar">
-          <p>
-            Ingin membaca catatan teknis, panduan fitur, dan tulisan seputar pengembangan produk Kancio?
-          </p>
+        <div className="cases-footer">
           <Link to="/blogs" className="cases-notes-link">
-            Buka Catatan &amp; Artikel →
+            Baca catatan &amp; panduan lainnya di Blog Kancio →
           </Link>
         </div>
       </div>

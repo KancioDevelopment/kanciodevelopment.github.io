@@ -12,14 +12,14 @@ const Hero: React.FC = () => {
     <section id="home" className="hero">
       <div className="container">
         <div className="hero__inner">
-          <p className="hero__kicker">Kancio — Perusahaan Perangkat Lunak Independen</p>
+          <p className="hero__kicker">Kancio</p>
 
           <h1 className="hero__title">
             Kami membangun perangkat lunak dari persoalan bisnis sehari-hari.
           </h1>
 
           <p className="hero__subtitle">
-            Dari pengelolaan stok obat di apotek hingga transaksi produk digital, Kancio mengembangkan aplikasi berdasarkan pengalaman langsung di lapangan.
+            Dimulai dari pengelolaan apotek dan transaksi produk digital di Indonesia.
           </p>
 
           <div className="hero__actions">
@@ -28,14 +28,14 @@ const Hero: React.FC = () => {
               className="btn btn--primary btn--large"
               onClick={(e) => scrollToSection(e, '#produk')}
             >
-              Jelajahi Produk
+              Lihat Produk
             </a>
             <a
               href="#kontak"
               className="btn btn--secondary btn--large"
               onClick={(e) => scrollToSection(e, '#kontak')}
             >
-              Diskusikan Kebutuhan Anda
+              Mari Bicara
             </a>
           </div>
         </div>
@@ -60,7 +60,7 @@ const Hero: React.FC = () => {
             />
           </div>
           <figcaption className="hero__caption">
-            <strong>ApotekApp di operasional nyata:</strong> pengelolaan daftar penjualan dan resep BPJS PRB (Kronis) beserta status tinjauan sebelum pelaporan. Nama pasien pada tangkapan layar telah dianonimkan.
+            <strong>ApotekApp:</strong> tampilan modul Daftar Penjualan BPJS. Seluruh data pasien, dokter, dan apotek pada tangkapan layar telah disamarkan.
           </figcaption>
         </figure>
       </div>

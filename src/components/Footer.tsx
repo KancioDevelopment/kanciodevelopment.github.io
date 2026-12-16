@@ -30,7 +30,7 @@ const Footer: React.FC = () => {
               <span>Kancio</span>
             </Link>
             <p className="footer__desc">
-              Perusahaan perangkat lunak independen yang membangun aplikasi operasional dari pengalaman bisnis sehari-hari di Indonesia.
+              Perusahaan perangkat lunak independen di Indonesia.
             </p>
             <div className="footer__contact-inline">
               <a href="mailto:kancio.indonesia@gmail.com">kancio.indonesia@gmail.com</a>

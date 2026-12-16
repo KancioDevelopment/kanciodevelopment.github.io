@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Built in Practice (About) — Editorial Origin Story
+   About — Editorial Essay Layout + Horizontal Learnings Strip
    ========================================================================== */
 
 .practice-section {
@@ -7,83 +7,82 @@
   border-bottom: 1px solid var(--border-color);
 }
 
-.practice-grid {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 4rem;
-  align-items: start;
+.practice-editorial {
+  max-width: 680px;
 }
 
-.practice-story__title {
+.practice-editorial__title {
   font-family: var(--font-editorial);
-  font-size: clamp(2rem, 4vw, 2.85rem);
+  font-size: clamp(2rem, 4.2vw, 3rem);
   font-weight: 500;
-  line-height: 1.16;
+  line-height: 1.14;
   letter-spacing: -0.02em;
   margin-bottom: 1.75rem;
 }
 
-.practice-story__body p {
-  font-size: 1.04rem;
-  line-height: 1.78;
+.practice-editorial__body p {
+  font-size: 1.08rem;
+  line-height: 1.8;
   color: var(--text-secondary);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.35rem;
 }
 
-.practice-story__closing {
-  color: var(--text-primary) !important;
-  font-weight: 500;
-  padding-left: 1rem;
+.practice-editorial__quote {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.22rem, 2.2vw, 1.45rem);
+  line-height: 1.55;
+  color: var(--text-primary);
+  margin: 2rem 0 0;
+  padding-left: 1.35rem;
   border-left: 2px solid var(--primary-color);
-  margin-top: 1.5rem;
 }
 
-.practice-lessons {
-  padding-top: 0.5rem;
+.practice-learnings {
+  margin-top: 4rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--border-color);
 }
 
-.practice-lessons__heading {
-  font-size: 0.92rem;
+.practice-learnings__heading {
+  font-size: 0.82rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   color: var(--text-muted);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
 }
 
-.practice-lessons__list {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+.practice-learnings__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
 }
 
-.practice-lesson {
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.practice-lesson:last-child {
-  padding-bottom: 0;
-  border-bottom: none;
-}
-
-.practice-lesson h4 {
-  font-size: 1.02rem;
+.practice-learning h4 {
+  font-size: 1rem;
   font-weight: 700;
   color: var(--text-primary);
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.45rem;
 }
 
-.practice-lesson p {
-  font-size: 0.94rem;
-  line-height: 1.65;
+.practice-learning p {
+  font-size: 0.92rem;
+  line-height: 1.62;
   color: var(--text-secondary);
   margin-bottom: 0;
 }
 
 @media (max-width: 900px) {
-  .practice-grid {
+  .practice-learnings__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .practice-learnings__grid {
     grid-template-columns: 1fr;
-    gap: 2.75rem;
+    gap: 1.5rem;
   }
 }

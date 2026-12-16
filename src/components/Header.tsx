@@ -16,13 +16,13 @@ const productItems: NavDropdownItem[] = [
     label: 'ApotekApp',
     path: '/products/apotekapp',
     externalUrl: 'https://apotek.kancio.com/',
-    description: 'Pengelolaan kasir, stok FEFO, pembelian PBF, dan resep BPJS apotek',
+    description: 'Pengelolaan kasir, stok obat, pembelian PBF, dan resep BPJS',
   },
   {
     label: 'PulsaApp',
     path: '/products/pulsaapp',
     externalUrl: 'https://ppob.kancio.com/',
-    description: 'Transaksi pulsa, paket data, token PLN, dan pembayaran tagihan PPOB',
+    description: 'Transaksi pulsa, paket data, token listrik, dan tagihan',
   },
 ]
 
@@ -30,17 +30,17 @@ const serviceItems: NavDropdownItem[] = [
   {
     label: 'Pengembangan Perangkat Lunak Kustom',
     path: '/services/custom-solution',
-    description: 'Aplikasi web dan mobile yang mengikuti alur kerja operasional Anda',
+    description: 'Aplikasi web dan mobile sesuai alur kerja bisnis Anda',
   },
   {
     label: 'Integrasi AI Praktis',
     path: '/services/ai-integration',
-    description: 'Deteksi anomali harga, pembacaan dokumen, dan otomasi yang terukur',
+    description: 'Deteksi anomali harga, pembacaan dokumen, dan otomasi',
   },
   {
     label: 'Konsultasi & Implementasi',
     path: '/services/consulting',
-    description: 'Pendampingan migrasi sistem, audit alur kerja, dan pelatihan staf',
+    description: 'Audit alur kerja, migrasi sistem, dan pelatihan tim',
   },
 ]
 

@@ -50,21 +50,22 @@ const HomePage: React.FC = () => {
   useSEO({
     title: 'Kancio — Perangkat Lunak dari Persoalan Bisnis Sehari-hari',
     description:
-      'Kancio adalah perusahaan perangkat lunak independen di Indonesia yang mengembangkan ApotekApp untuk pengelolaan apotek dan PulsaApp untuk transaksi produk digital, serta layanan rekayasa perangkat lunak kustom.',
+      'Kancio mengembangkan ApotekApp untuk pengelolaan apotek, PulsaApp untuk transaksi produk digital, serta layanan pengembangan perangkat lunak kustom di Indonesia.',
     keywords:
-      'kancio, perangkat lunak bisnis, apotekapp, aplikasi apotek, pengelolaan stok obat, fefo, pulsaapp, ppob, pengembangan perangkat lunak kustom',
+      'kancio, perangkat lunak bisnis, apotekapp, aplikasi apotek, pengelolaan stok obat, pulsaapp, ppob, pengembangan perangkat lunak kustom',
     canonicalUrl: 'https://kancio.com/',
+    ogImage: '/og-kancio.png',
     schema: {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'Organization',
           '@id': 'https://kancio.com/#organization',
-          name: 'Kancio Development',
+          name: 'Kancio',
           url: 'https://kancio.com',
           logo: {
             '@type': 'ImageObject',
-            url: 'https://kancio.com/favicon.ico',
+            url: 'https://kancio.com/og-kancio.png',
           },
           sameAs: [
             'https://github.com/KancioDevelopment',

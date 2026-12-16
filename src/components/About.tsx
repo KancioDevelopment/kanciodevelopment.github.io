@@ -3,24 +3,20 @@ import './About.css'
 
 const fieldLessons = [
   {
-    area: 'Kasir & Pencatatan Transaksi',
-    detail:
-      'Laporan penjualan yang terlihat baik belum tentu menggambarkan kondisi persediaan yang sebenarnya. Sistem perlu mencatat transaksi dengan cepat tanpa membuka celah kekeliruan pencatatan.',
+    area: 'Kasir & transaksi',
+    detail: 'Pencatatan cepat di kasir harus tetap menjaga akurasi persediaan di belakang layar.',
   },
   {
-    area: 'Stok Fisik & Batch Kedaluwarsa',
-    detail:
-      'Ketidaksesuaian stok fisik dengan catatan sistem sering muncul karena perpindahan obat antar-rak, stok minus yang tidak terlacak, atau batch lama yang terlewat dijual.',
+    area: 'Stok & kedaluwarsa',
+    detail: 'Selisih stok dan obat kedaluwarsa paling mudah dicegah bila setiap batch tercatat sejak penerimaan.',
   },
   {
-    area: 'Pembelian & Perbandingan PBF',
-    detail:
-      'Dengan modal pengadaan yang terbatas, pemilik apotek perlu melihat riwayat harga beli antar-supplier secara jujur agar perubahan harga yang tidak biasa segera terlihat.',
+    area: 'Pembelian PBF',
+    detail: 'Riwayat harga beli antar-supplier membantu pemilik segera melihat perubahan harga yang janggal.',
   },
   {
-    area: 'Migrasi & Kepatuhan Staf',
-    detail:
-      'Perangkat lunak yang baik tidak boleh membuat operasional bergantung pada satu orang. Alur kerja harus cukup jelas untuk dipelajari staf baru saat migrasi sistem.',
+    area: 'Adaptasi tim',
+    detail: 'Alur kerja harus cukup jelas dipelajari staf baru agar bisnis tidak bergantung pada satu orang.',
   },
 ]
 
@@ -28,41 +24,34 @@ const About: React.FC = () => {
   return (
     <section id="pengalaman" className="practice-section section">
       <div className="container">
-        <div className="practice-grid">
-          <div className="practice-story">
-            <span className="section-kicker">Lahir dari Operasional Nyata</span>
-            <h2 className="practice-story__title">
-              Berawal dari meja kasir sebuah apotek.
-            </h2>
+        <article className="practice-editorial">
+          <span className="section-kicker">Cerita kami</span>
+          <h2 className="practice-editorial__title">
+            Berawal dari meja kasir sebuah apotek.
+          </h2>
 
-            <div className="practice-story__body">
-              <p>
-                Saat mengelola apotek secara langsung, kami menemukan bahwa laporan penjualan yang terlihat rapi di layar belum tentu mencerminkan kondisi persediaan yang sebenarnya di rak.
-              </p>
-              <p>
-                Ada obat yang sulit ditelusuri riwayat keluar-masuknya, perbedaan harga beli antar-supplier PBF yang luput diperhatikan, beban administrasi resep BPJS yang menyita waktu pelayanan, hingga proses migrasi sistem yang kerap tersendat saat staf harus beradaptasi.
-              </p>
-              <p>
-                Kami mulai membangun ApotekApp untuk menyelesaikan persoalan-persoalan tersebut satu per satu. Setiap perubahan pada sistem kami pelajari kembali melalui penggunaannya dalam operasional sehari-hari.
-              </p>
-              <p className="practice-story__closing">
-                Pengalaman lapangan inilah yang membentuk cara kami merancang dan membangun perangkat lunak di Kancio.
-              </p>
-            </div>
+          <div className="practice-editorial__body">
+            <p>
+              Saat mengelola apotek sendiri, kami mendapati laporan penjualan yang rapi di layar belum tentu sesuai dengan isi rak. Obat sulit ditelusuri keluar-masuknya, kenaikan harga dari PBF luput terpantau, dan administrasi resep BPJS menyita waktu pelayanan.
+            </p>
+            <p>
+              Dari sana kami mulai menulis ApotekApp untuk dipakai sendiri—memperbaiki satu persoalan demi satu persoalan, lalu mengujinya langsung setiap hari bersama tim apotek.
+            </p>
+            <blockquote className="practice-editorial__quote">
+              “Perangkat lunak bisnis yang baik tidak perlu penuh istilah besar. Ia cukup dapat diandalkan saat kasir melayani pelanggan dan saat pemilik meninjau laporan di akhir hari.”
+            </blockquote>
           </div>
+        </article>
 
-          <div className="practice-lessons">
-            <h3 className="practice-lessons__heading">
-              Persoalan lapangan yang membentuk produk kami
-            </h3>
-            <div className="practice-lessons__list">
-              {fieldLessons.map((item) => (
-                <div key={item.area} className="practice-lesson">
-                  <h4>{item.area}</h4>
-                  <p>{item.detail}</p>
-                </div>
-              ))}
-            </div>
+        <div className="practice-learnings">
+          <h3 className="practice-learnings__heading">Yang kami pelajari</h3>
+          <div className="practice-learnings__grid">
+            {fieldLessons.map((item) => (
+              <div key={item.area} className="practice-learning">
+                <h4>{item.area}</h4>
+                <p>{item.detail}</p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

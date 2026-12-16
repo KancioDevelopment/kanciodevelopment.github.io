@@ -1,35 +1,35 @@
 /* ==========================================================================
-   CompanySection — Independent Software Company Identity
+   CompanySection — Editorial Statement + Borderless 3-Column Principles
    ========================================================================== */
 
 .company-section {
   border-bottom: 1px solid var(--border-color);
 }
 
-.company-grid {
+.company-top {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 1fr 1fr;
   gap: 4rem;
-  align-items: start;
+  align-items: end;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--border-color);
 }
 
-.company-intro h2 {
-  margin-bottom: 1.25rem;
+.company-statement h2 {
+  margin-bottom: 0;
 }
 
-.company-intro p {
+.company-narrative p {
   font-size: 1.02rem;
-  line-height: 1.74;
+  line-height: 1.72;
   color: var(--text-secondary);
+  margin-bottom: 1.25rem;
 }
 
 .company-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.25rem;
-  margin-top: 1.75rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border-color);
+  gap: 1.5rem;
 }
 
 .company-link {
@@ -48,53 +48,35 @@
 }
 
 .company-principles {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+  padding-top: 2.75rem;
 }
 
-.company-principles__heading {
-  font-size: 0.85rem;
+.company-principle h3 {
+  font-size: 1.05rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
-  margin-bottom: 1.25rem;
-}
-
-.company-principles__list {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-.company-principle {
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.company-principle:last-child {
-  padding-bottom: 0;
-  border-bottom: none;
-}
-
-.company-principle h4 {
-  font-size: 1rem;
-  font-weight: 700;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.45rem;
 }
 
 .company-principle p {
-  font-size: 0.92rem;
-  line-height: 1.62;
+  font-size: 0.94rem;
+  line-height: 1.65;
   color: var(--text-secondary);
   margin-bottom: 0;
 }
 
-@media (max-width: 900px) {
-  .company-grid {
+@media (max-width: 860px) {
+  .company-top {
     grid-template-columns: 1fr;
-    gap: 2.5rem;
+    gap: 1.5rem;
+    padding-bottom: 2.25rem;
+  }
+
+  .company-principles {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding-top: 2rem;
   }
 }
