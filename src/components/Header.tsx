@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { useTheme } from '../contexts/ThemeContext'
 import './Header.css'
-import logoImage from '../assets/logo.png'
+import logoImage from '../assets/logo.webp'
 
 interface NavDropdownItem {
   label: string

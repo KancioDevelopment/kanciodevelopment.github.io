@@ -43,7 +43,7 @@ const PostDetail: React.FC<PostDetailProps> = ({ postId, onClose }) => {
             date: firestorePost.publishedAt ? firestorePost.publishedAt.toDate().toISOString().split('T')[0] :
               firestorePost.createdAt.toDate().toISOString().split('T')[0],
             content: firestorePost.content,
-            image: firestorePost.image || `/assets/images/${firestorePost.category.toLowerCase().replace(' ', '')}.png`,
+            image: firestorePost.image || `/assets/images/${firestorePost.category.toLowerCase().replace(' ', '')}.webp`,
             category: firestorePost.category,
             readTime: firestorePost.readTime,
             author: firestorePost.author,
@@ -101,7 +101,7 @@ const PostDetail: React.FC<PostDetailProps> = ({ postId, onClose }) => {
           
           <p>Dengan PulsaApp, semua kebutuhan digital Anda dapat diselesaikan dalam satu aplikasi. Hemat waktu, hemat biaya, dan dapatkan kemudahan maksimal dalam setiap transaksi.</p>
         `,
-        image: "/assets/images/pulsapp.png",
+        image: "/assets/images/pulsapp.webp",
         category: "Mobile App",
         readTime: "3 min read",
         author: "Kancio Team",
@@ -142,7 +142,7 @@ const PostDetail: React.FC<PostDetailProps> = ({ postId, onClose }) => {
           
           <p>Bergabunglah dengan ribuan UMKM yang telah merasakan manfaat KasirApp dalam mengembangkan bisnis mereka.</p>
         `,
-        image: "/assets/images/kasirapp.png",
+        image: "/assets/images/kasirapp.webp",
         category: "Business Solution",
         readTime: "4 min read",
         author: "Kancio Team",
@@ -194,7 +194,7 @@ const PostDetail: React.FC<PostDetailProps> = ({ postId, onClose }) => {
           
           <p>Mulai perjalanan belajar Anda bersama QuizApp dan rasakan perbedaan cara belajar yang lebih efektif dan menyenangkan.</p>
         `,
-        image: "/assets/images/quizapp.png",
+        image: "/assets/images/quizapp.webp",
         category: "Education",
         readTime: "5 min read",
         author: "Kancio Team",

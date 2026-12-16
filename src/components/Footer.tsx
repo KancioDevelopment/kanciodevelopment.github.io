@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
-import logoImage from '../assets/logo.png'
+import logoImage from '../assets/logo.webp'
 import './Footer.css'
 
 const Footer: React.FC = () => {

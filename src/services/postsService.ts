@@ -254,7 +254,7 @@ export const convertJekyllPostsToPostData = (): PostData[] => {
       title: post.frontMatter.title,
       date: date,
       excerpt: generateExcerpt(post.content),
-      image: `/assets/images/${category.toLowerCase().replace(' ', '')}.png`, // Fallback to category-based image
+      image: `/assets/images/${category.toLowerCase().replace(' ', '')}.webp`, // Fallback to category-based image
       category: category,
       readTime: estimateReadTime(post.content),
       author: 'Kancio Team',
@@ -288,7 +288,7 @@ export const getJekyllPostContent = (postId: string): any => {
     title: post.frontMatter.title,
     date: date,
     content: htmlContent,
-    image: `/assets/images/${category.toLowerCase().replace(' ', '')}.png`,
+    image: `/assets/images/${category.toLowerCase().replace(' ', '')}.webp`,
     category: category,
     readTime: estimateReadTime(post.content),
     author: 'Kancio Team',

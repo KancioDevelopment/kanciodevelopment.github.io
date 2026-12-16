@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import apotekLiveScreenshot from '../assets/screenshots/apotekapp-live.png'
-import pulsaLiveScreenshot from '../assets/screenshots/pulsaapp-live.png'
+import apotekLiveScreenshot from '../assets/screenshots/apotekapp-live.webp'
+import pulsaLiveScreenshot from '../assets/screenshots/pulsaapp-live.webp'
 import './ProductsSection.css'
 
 const ProductsSection: React.FC = () => {

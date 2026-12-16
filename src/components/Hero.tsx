@@ -1,5 +1,5 @@
 import React from 'react'
-import apotekBpjsScreenshot from '../assets/screenshots/apotekapp-bpjs-dashboard.png'
+import apotekBpjsScreenshot from '../assets/screenshots/apotekapp-bpjs-dashboard.webp'
 import './Hero.css'
 
 const Hero: React.FC = () => {
