@@ -5,115 +5,112 @@ import './SupportPage.css'
 
 interface FAQItem {
   id: string
-  category: 'all' | 'apotekapp' | 'pulsaapp' | 'custom' | 'billing'
+  category: 'apotekapp' | 'pulsaapp' | 'custom' | 'billing'
   question: string
   answer: string
-  badge: string
+  label: string
 }
 
 const faqs: FAQItem[] = [
   {
     id: 'apotek-1',
     category: 'apotekapp',
-    badge: 'ApotekApp ERP',
-    question: 'Bagaimana cara memulai registrasi dan setup awal ApotekApp ERP?',
+    label: 'ApotekApp',
+    question: 'Bagaimana cara memulai pendaftaran dan penyiapan awal ApotekApp?',
     answer:
-      'Anda dapat langsung mengakses portal resmi di https://apotek.kancio.com/ atau menghubungi Customer Support via WhatsApp. Tim teknis Kancio akan mendampingi proses import data master obat, batch nomor & tanggal kedaluwarsa (FEFO), penetapan HPP & margin harga, hingga konfigurasi hak akses staf kasir dan apoteker.',
+      'Anda dapat langsung membuka portal resmi di https://apotek.kancio.com/ untuk mencoba demo atau menghubungi tim Kancio melalui WhatsApp. Kami dapat mendampingi impor data master obat, pencatatan batch dan tanggal kedaluwarsa (FEFO), hingga pengaturan hak akses kasir dan apoteker.',
   },
   {
     id: 'apotek-2',
     category: 'apotekapp',
-    badge: 'ApotekApp ERP',
-    question: 'Apakah ApotekApp mendukung integrasi BPJS Kesehatan (Kapitasi & PRB)?',
+    label: 'ApotekApp',
+    question: 'Apakah ApotekApp mendukung pengelolaan resep BPJS (Kapitasi & PRB)?',
     answer:
-      'Ya. ApotekApp dilengkapi modul rekonsiliasi klaim BPJS untuk Program Rujuk Balik (PRB) dan verifikasi resep kronis. Data resep dan obat yang diserahkan terekonsiliasi otomatis tanpa risiko selisih data saat pelaporan ke faskes tingkat pertama.',
+      'Ya. ApotekApp menyediakan modul pencatatan resep BPJS PRB (Kronis) dan Kapitasi lengkap dengan daftar tinjauan transaksi sebelum pelaporan klaim. Anda juga dapat membaca alurnya di halaman Panduan BPJS ApotekApp.',
   },
   {
     id: 'apotek-3',
     category: 'apotekapp',
-    badge: 'ApotekApp ERP',
-    question: 'Bagaimana jika koneksi internet di apotek mengalami gangguan sementara?',
+    label: 'ApotekApp',
+    question: 'Perangkat apa yang dibutuhkan untuk menjalankan ApotekApp?',
     answer:
-      'Sistem kasir POS ApotekApp dirancang dengan mekanisme sinkronisasi data cerdas (offline-resilient sync). Transaksi penjualan tunai harian tetap dapat berjalan, dan data akan terunggah secara otomatis saat koneksi internet kembali normal.',
+      'ApotekApp berjalan berbasis web melalui browser, sehingga dapat digunakan di komputer kasir, laptop, maupun tablet yang sudah tersedia di apotek tanpa perlu membeli server lokal khusus.',
   },
   {
     id: 'pulsa-1',
     category: 'pulsaapp',
-    badge: 'PulsaApp 24 Jam',
-    question: 'Berapa lama rata-rata kecepatan transaksi di server PulsaApp?',
+    label: 'PulsaApp',
+    question: 'Produk digital apa saja yang tersedia di PulsaApp?',
     answer:
-      'Server PulsaApp beroperasi nonstop 24 jam dengan auto-routing multi-provider berkecepatan 1–5 detik untuk pulsa reguler, paket data internet, token PLN, dan top up e-wallet. Sistem otomatis mengalihkan jalur jika salah satu jalur provider sedang mengalami gangguan.',
+      'PulsaApp melayani transaksi pulsa semua operator, paket data, token listrik PLN prabayar, pembayaran tagihan pascabayar, pengisian saldo dompet digital (DANA, GoPay, OVO, ShopeePay), serta voucher game. Daftar produk dan harga aktual dapat dilihat langsung di ppob.kancio.com.',
   },
   {
     id: 'pulsa-2',
     category: 'pulsaapp',
-    badge: 'PulsaApp 24 Jam',
-    question: 'Bagaimana metode deposit saldo dan apakah terverifikasi otomatis?',
+    label: 'PulsaApp',
+    question: 'Bagaimana cara mengisi saldo dan memantau status transaksi di PulsaApp?',
     answer:
-      'Deposit saldo dapat dilakukan 24 jam nonstop melalui QRIS Real-Time (semua bank & e-wallet) serta Transfer Virtual Account bank nasional (BCA, Mandiri, BRI, BNI). Saldo akan bertambah secara instan dalam hitungan detik tanpa perlu konfirmasi manual.',
+      'Pengisian saldo mendukung QRIS dan Virtual Account yang tercatat langsung ke akun setelah pembayaran terverifikasi. Setiap transaksi memiliki riwayat status; apabila transaksi gagal di sisi penyedia, saldo akan dikembalikan ke akun sesuai mekanisme sistem.',
   },
   {
     id: 'pulsa-3',
     category: 'pulsaapp',
-    badge: 'PulsaApp 24 Jam',
-    question: 'Apakah PulsaApp mendukung cetak struk via printer thermal Bluetooth?',
+    label: 'PulsaApp',
+    question: 'Apakah PulsaApp mendukung cetak struk untuk pelanggan?',
     answer:
-      'Ya, aplikasi web & mobile PulsaApp mendukung pencetakan struk pembayaran ke printer thermal Bluetooth 58mm & 80mm, serta ekspor struk digital dalam format PDF dan gambar untuk dikirim via WhatsApp ke pelanggan Anda.',
+      'Ya. Bukti transaksi dapat dicetak melalui printer thermal Bluetooth (58mm/80mm) maupun disimpan dalam format PDF untuk dikirimkan ke pelanggan.',
   },
   {
     id: 'custom-1',
     category: 'custom',
-    badge: 'Custom & AI Solution',
-    question: 'Bagaimana proses pembuatan aplikasi kustom atau integrasi AI bersama Kancio?',
+    label: 'Layanan Rekayasa',
+    question: 'Bagaimana alur kerja pembuatan aplikasi kustom atau integrasi AI di Kancio?',
     answer:
-      'Proses dimulai dari sesi konsultasi awal & analisis kebutuhan bisnis (Requirement Gathering), dilanjutkan dengan perancangan arsitektur UI/UX, pengembangan iteratif berkala (Agile Sprint), hingga implementasi production dan pelatihan tim operasional Anda.',
+      'Kami memulai dari pemetaan alur kerja operasional Anda, penyusunan ruang lingkup dan tahapan pengerjaan, pengembangan bertahap dengan tinjauan rutin, pengujian lapangan, hingga pendampingan saat sistem mulai dipakai staf.',
   },
   {
     id: 'custom-2',
     category: 'custom',
-    badge: 'Custom & AI Solution',
-    question: 'Apakah Kancio menyediakan garansi dan SLA maintenance pasca-rilis?',
+    label: 'Layanan Rekayasa',
+    question: 'Apakah tersedia dukungan pemeliharaan setelah aplikasi diluncurkan?',
     answer:
-      'Setiap proyek solusi digital Kancio disertai masa garansi bug-free, pemantauan server cloud berkala, SLA respon teknis darurat, serta paket maintenance berkelanjutan untuk update keamanan dan penambahan fitur baru.',
+      'Setiap proyek menyertakan masa garansi perbaikan kendala pasca peluncuran sesuai kesepakatan, serta opsi paket pemeliharaan berkala untuk pembaruan keamanan, backup, dan penyesuaian fitur.',
   },
   {
     id: 'billing-1',
     category: 'billing',
-    badge: 'Kemitraan & Billing',
-    question: 'Bagaimana cara mengajukan invoice resmi atau kerja sama kemitraan institusi?',
+    label: 'Administrasi',
+    question: 'Bagaimana cara meminta penawaran resmi atau invoice untuk perusahaan?',
     answer:
-      'Untuk kebutuhan invoice perusahaan, nota dinas, penawaran harga (quotation), atau kerja sama kemitraan B2B, silakan hubungi tim administrasi kami melalui formulir tiket di bawah atau langsung via email ke kancio.indonesia@gmail.com.',
+      'Untuk kebutuhan invoice, dokumen penawaran harga, atau kerja sama institusi, Anda dapat mengirim detail melalui formulir di bawah atau langsung ke email kancio.indonesia@gmail.com.',
   },
 ]
 
-const systemStatus = [
-  { service: 'Server PulsaApp 24 Jam', status: 'Operational', uptime: '99.99%', color: '#10b981' },
-  { service: 'ApotekApp Cloud ERP', status: 'Operational', uptime: '99.95%', color: '#10b981' },
-  { service: 'Gateway Pembayaran QRIS', status: 'Operational', uptime: '99.98%', color: '#10b981' },
-  { service: 'Customer Support WhatsApp', status: 'Online 24/7', uptime: '< 5 Menit Respon', color: '#06b6d4' },
-]
+const categoryOptions = [
+  { id: 'all', label: 'Semua Topik' },
+  { id: 'apotekapp', label: 'ApotekApp' },
+  { id: 'pulsaapp', label: 'PulsaApp' },
+  { id: 'custom', label: 'Layanan Rekayasa' },
+  { id: 'billing', label: 'Administrasi' },
+] as const
 
 const SupportPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState<'all' | 'apotekapp' | 'pulsaapp' | 'custom' | 'billing'>('all')
   const [openFaqId, setOpenFaqId] = useState<string | null>('apotek-1')
 
-  // Form State
   const [ticketForm, setTicketForm] = useState({
     name: '',
     phone: '',
-    serviceType: 'ApotekApp ERP',
+    serviceType: 'ApotekApp',
     message: '',
   })
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [isSent, setIsSent] = useState(false)
 
   useSEO({
-    title: 'Pusat Bantuan & Layanan Dukungan Pelanggan 24 Jam',
+    title: 'Pusat Bantuan — Kancio',
     description:
-      'Pusat bantuan resmi Kancio Development: panduan teknis, FAQ ApotekApp ERP & PulsaApp SaaS, status uptime server, dan akses langsung WhatsApp Customer Support 24 jam.',
-    keywords:
-      'pusat bantuan kancio, cs pulsaapp 24 jam, support apotekapp, bantuan kasir apotek, kontak kancio development, tiket bantuan digital, layanan teknis apotekapp',
+      'Pusat bantuan resmi Kancio: panduan operasional ApotekApp dan PulsaApp, pertanyaan umum (FAQ), serta kontak langsung melalui WhatsApp dan email.',
+    keywords: 'pusat bantuan kancio, bantuan apotekapp, bantuan pulsaapp, kontak kancio',
     canonicalUrl: 'https://kancio.com/support',
   })
 
@@ -125,413 +122,292 @@ const SupportPage: React.FC = () => {
         !query ||
         faq.question.toLowerCase().includes(query) ||
         faq.answer.toLowerCase().includes(query) ||
-        faq.badge.toLowerCase().includes(query)
+        faq.label.toLowerCase().includes(query)
       return matchCat && matchQuery
     })
   }, [selectedCategory, searchQuery])
-
-  const toggleFaq = (id: string) => {
-    setOpenFaqId((prev) => (prev === id ? null : id))
-  }
 
   const handleTicketSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (!ticketForm.name.trim() || !ticketForm.message.trim()) return
 
-    setIsSubmitting(true)
-
-    // Construct WhatsApp message
-    const waText = encodeURIComponent(
-      `Halo Tim Support Kancio Development,\n\nSaya ingin mengajukan kendala/pertanyaan bantuan:\n- Nama: ${ticketForm.name}\n- Nomor HP/WA: ${ticketForm.phone || 'Sesuai pengirim'}\n- Layanan/Produk: ${ticketForm.serviceType}\n- Detail Kendala: ${ticketForm.message}\n\nMohon bantuan dan arahannya. Terima kasih.`
+    const lines = [
+      'Halo tim bantuan Kancio,',
+      '',
+      `Nama / Usaha: ${ticketForm.name.trim()}`,
+      `Nomor HP/WA: ${ticketForm.phone.trim() || 'Sesuai pengirim'}`,
+      `Produk / Layanan: ${ticketForm.serviceType}`,
+      `Kendala / Pertanyaan: ${ticketForm.message.trim()}`,
+    ]
+    window.open(
+      `https://wa.me/6282325600996?text=${encodeURIComponent(lines.join('\n'))}`,
+      '_blank',
+      'noopener,noreferrer'
     )
-
-    setTimeout(() => {
-      setIsSubmitting(false)
-      setIsSent(true)
-      window.open(`https://wa.me/6282325600996?text=${waText}`, '_blank')
-    }, 400)
   }
 
   return (
-    <div className="support-page">
-      {/* Ambient background glows */}
-      <div className="support-ambient-glow" aria-hidden="true">
-        <div className="glow-circle glow-circle--1" />
-        <div className="glow-circle glow-circle--2" />
-        <div className="glow-grid" />
-      </div>
+    <main className="support-page">
+      {/* Hero & Search */}
+      <section className="support-hero">
+        <div className="container">
+          <nav className="support-breadcrumb" aria-label="Breadcrumb">
+            <Link to="/">Beranda</Link>
+            <span aria-hidden="true">/</span>
+            <span>Pusat Bantuan</span>
+          </nav>
 
-      <div className="container">
-        {/* Breadcrumb */}
-        <nav className="support-breadcrumb" aria-label="Breadcrumb">
-          <Link to="/" className="breadcrumb-link">Beranda</Link>
-          <span className="breadcrumb-separator">/</span>
-          <span className="breadcrumb-current">Pusat Bantuan &amp; Support</span>
-        </nav>
+          <div className="support-hero__inner">
+            <span className="section-kicker">Pusat Bantuan · Kancio</span>
+            <h1 className="support-hero__title">Ada kendala dengan produk atau butuh panduan?</h1>
+            <p className="support-hero__desc">
+              Cari jawaban pada daftar pertanyaan umum di bawah, baca dokumentasi operasional, atau hubungi tim kami secara langsung melalui WhatsApp dan email.
+            </p>
 
-        {/* Hero Section */}
-        <header className="support-hero">
-          <div className="support-hero__badge">
-            <span className="support-pulse-dot" />
-            <span>PUSAT DUKUNGAN RESMI KANCIO</span>
-          </div>
-
-          <h1 className="support-hero__title">
-            Bagaimana Kami Dapat <br />
-            <span className="text-gradient">Membantu Bisnis Anda?</span>
-          </h1>
-
-          <p className="support-hero__subtitle">
-            Dapatkan respon kilat, panduan operasional sistem ApotekApp &amp; PulsaApp, pemantauan status server, serta akses langsung ke tim teknis Kancio Development.
-          </p>
-
-          {/* Quick Search Bar */}
-          <div className="support-search-wrapper">
-            <span className="search-icon" aria-hidden="true">🔍</span>
-            <input
-              type="search"
-              className="support-search-input"
-              placeholder="Cari solusi, kendala transaksi, atau kata kunci..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              aria-label="Cari bantuan atau pertanyaan umum"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                className="search-clear-btn"
-                onClick={() => setSearchQuery('')}
-                aria-label="Hapus pencarian"
+            <div className="support-search">
+              <svg
+                className="support-search__icon"
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
               >
-                ✕
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.35-4.35" />
+              </svg>
+              <input
+                type="search"
+                className="support-search__input"
+                placeholder="Cari topik, kendala transaksi, BPJS, atau kata kunci..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                aria-label="Cari pertanyaan bantuan"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  className="support-search__clear"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Hapus pencarian"
+                >
+                  ×
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Direct Channels */}
+      <section className="support-section support-section--alt">
+        <div className="container">
+          <div className="support-section__header">
+            <span className="section-kicker">Kanal Langsung</span>
+            <h2>Cara menghubungi tim kami atau mengakses panduan mandiri.</h2>
+          </div>
+
+          <div className="support-channels">
+            <article className="support-channel">
+              <span className="support-channel__kicker">WhatsApp</span>
+              <h3>Bantuan Langsung</h3>
+              <p>
+                Untuk pertanyaan operasional, kendala transaksi, atau pendampingan penggunaan ApotekApp dan PulsaApp.
+              </p>
+              <a
+                href="https://wa.me/6282325600996?text=Halo%20tim%20Kancio%2C%20saya%20memerlukan%20bantuan%20terkait%20produk%20Kancio."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="support-channel__link"
+              >
+                Hubungi +62 823-2560-0996 ↗
+              </a>
+            </article>
+
+            <article className="support-channel">
+              <span className="support-channel__kicker">Email</span>
+              <h3>Korespondensi &amp; Administrasi</h3>
+              <p>
+                Untuk pengiriman dokumen, laporan kendala detail dengan lampiran, permintaan penawaran, atau invoice.
+              </p>
+              <a
+                href="mailto:kancio.indonesia@gmail.com?subject=Bantuan%20Teknis%20Kancio"
+                className="support-channel__link"
+              >
+                kancio.indonesia@gmail.com ↗
+              </a>
+            </article>
+
+            <article className="support-channel">
+              <span className="support-channel__kicker">Dokumentasi &amp; Portal</span>
+              <h3>Akses Mandiri</h3>
+              <p>
+                Buka portal aplikasi secara langsung atau pelajari panduan operasional yang telah kami tulis.
+              </p>
+              <div className="support-channel__links">
+                <a href="https://apotek.kancio.com/" target="_blank" rel="noopener noreferrer">
+                  apotek.kancio.com ↗
+                </a>
+                <a href="https://ppob.kancio.com/" target="_blank" rel="noopener noreferrer">
+                  ppob.kancio.com ↗
+                </a>
+                <Link to="/products/apotekapp/bpjs-guide">Panduan Resep BPJS →</Link>
+                <Link to="/products/apotekapp/presensi-guide">Panduan Presensi Staf →</Link>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="support-section" id="faq">
+        <div className="container">
+          <div className="support-section__header">
+            <span className="section-kicker">Pertanyaan Umum</span>
+            <h2>Jawaban untuk pertanyaan yang paling sering diajukan.</h2>
+          </div>
+
+          <div className="support-tabs" role="tablist" aria-label="Filter kategori bantuan">
+            {categoryOptions.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                role="tab"
+                aria-selected={selectedCategory === cat.id}
+                className={`support-tab ${selectedCategory === cat.id ? 'support-tab--active' : ''}`}
+                onClick={() => setSelectedCategory(cat.id)}
+              >
+                {cat.label}
               </button>
-            )}
-          </div>
-        </header>
-
-        {/* 1-Tap Mobile Direct Channels */}
-        <section className="support-channels-section" aria-labelledby="channels-heading">
-          <div className="section-header-compact">
-            <span className="badge badge--accent">Respon Cepat</span>
-            <h2 id="channels-heading" className="section-compact-title">Saluran Bantuan Langsung</h2>
+            ))}
           </div>
 
-          <div className="support-channels-grid">
-            {/* WhatsApp 24 Jam */}
-            <a
-              href="https://wa.me/6282325600996?text=Halo%20Tim%20Support%20Kancio%2C%20saya%20memerlukan%20bantuan%20teknis%20layanan."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="support-channel-card card channel-wa"
-              title="Hubungi WhatsApp Customer Support 24 Jam"
-            >
-              <div className="channel-icon-bubble">💬</div>
-              <div className="channel-info">
-                <div className="channel-status-pill">● Aktif 24 Jam</div>
-                <h3 className="channel-title">WhatsApp Priority CS</h3>
-                <p className="channel-desc">Konsultasi cepat, panduan fitur, dan penanganan kendala sistem dalam hitungan menit.</p>
-                <div className="channel-action-label">
-                  <span>Chat WhatsApp Sekarang</span>
-                  <span className="arrow-icon">↗</span>
-                </div>
-              </div>
-            </a>
-
-            {/* Email Support */}
-            <a
-              href="mailto:kancio.indonesia@gmail.com?subject=Permintaan%20Bantuan%20Teknis%20Kancio"
-              className="support-channel-card card channel-email"
-              title="Kirim Email ke Helpdesk Kancio"
-            >
-              <div className="channel-icon-bubble">✉️</div>
-              <div className="channel-info">
-                <div className="channel-status-pill">Tiket Resmi</div>
-                <h3 className="channel-title">Email Helpdesk</h3>
-                <p className="channel-desc">Kirim dokumen teknis, pengajuan invoice institusi, atau laporan investigasi mendalam.</p>
-                <div className="channel-action-label">
-                  <span>kancio.indonesia@gmail.com</span>
-                  <span className="arrow-icon">↗</span>
-                </div>
-              </div>
-            </a>
-
-            {/* Live Web Portals */}
-            <div className="support-channel-card card channel-portals">
-              <div className="channel-icon-bubble">🌐</div>
-              <div className="channel-info">
-                <div className="channel-status-pill">Portal Web Apps</div>
-                <h3 className="channel-title">Akses Portal Mandiri</h3>
-                <p className="channel-desc">Login mandiri ke dashboard resmi untuk cek transaksi dan pantau stok apotek secara live.</p>
-                <div className="channel-portal-links">
-                  <a href="https://apotek.kancio.com/" target="_blank" rel="noopener noreferrer" className="mini-portal-btn">
-                    💊 ApotekApp Web ↗
-                  </a>
-                  <a href="https://ppob.kancio.com/" target="_blank" rel="noopener noreferrer" className="mini-portal-btn">
-                    ⚡ PulsaApp Web ↗
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Real-time System Health / Status Bar */}
-        <section className="support-status-section" aria-labelledby="status-heading">
-          <div className="status-bar-card glass-panel">
-            <div className="status-bar-header">
-              <div className="status-badge-live">
-                <span className="live-radar-dot" />
-                <span className="status-badge-text">STATUS SISTEM CLOUD</span>
-              </div>
-              <span className="status-overall-text">Seluruh Sistem Normal &amp; Beroperasi Penuh</span>
-            </div>
-
-            <div className="status-metrics-grid">
-              {systemStatus.map((item, idx) => (
-                <div key={idx} className="status-metric-item">
-                  <div className="status-metric-header">
-                    <span className="metric-dot" style={{ backgroundColor: item.color }} />
-                    <span className="metric-service-name">{item.service}</span>
-                  </div>
-                  <div className="status-metric-footer">
-                    <span className="metric-status-val">{item.status}</span>
-                    <span className="metric-uptime-val">{item.uptime}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* FAQ Section with Filter Tabs */}
-        <section className="support-faq-section" id="faq" aria-labelledby="faq-heading">
-          <div className="section-header">
-            <div className="badge badge--accent">Pertanyaan Umum</div>
-            <h2 id="faq-heading">
-              Pertanyaan yang Sering <span className="text-gradient">Diajukan (FAQ)</span>
-            </h2>
-            <p>Temukan jawaban instan seputar aktivasi produk, transaksi, dan integrasi sistem.</p>
-          </div>
-
-          {/* Category Filter Chips */}
-          <div className="faq-category-tabs" role="tablist" aria-label="Filter kategori FAQ">
-            <button
-              role="tab"
-              aria-selected={selectedCategory === 'all'}
-              className={`faq-cat-btn ${selectedCategory === 'all' ? 'faq-cat-btn--active' : ''}`}
-              onClick={() => setSelectedCategory('all')}
-            >
-              Semua Topik
-            </button>
-            <button
-              role="tab"
-              aria-selected={selectedCategory === 'apotekapp'}
-              className={`faq-cat-btn ${selectedCategory === 'apotekapp' ? 'faq-cat-btn--active' : ''}`}
-              onClick={() => setSelectedCategory('apotekapp')}
-            >
-              💊 ApotekApp ERP
-            </button>
-            <button
-              role="tab"
-              aria-selected={selectedCategory === 'pulsaapp'}
-              className={`faq-cat-btn ${selectedCategory === 'pulsaapp' ? 'faq-cat-btn--active' : ''}`}
-              onClick={() => setSelectedCategory('pulsaapp')}
-            >
-              ⚡ PulsaApp 24 Jam
-            </button>
-            <button
-              role="tab"
-              aria-selected={selectedCategory === 'custom'}
-              className={`faq-cat-btn ${selectedCategory === 'custom' ? 'faq-cat-btn--active' : ''}`}
-              onClick={() => setSelectedCategory('custom')}
-            >
-              🚀 Custom &amp; AI
-            </button>
-            <button
-              role="tab"
-              aria-selected={selectedCategory === 'billing'}
-              className={`faq-cat-btn ${selectedCategory === 'billing' ? 'faq-cat-btn--active' : ''}`}
-              onClick={() => setSelectedCategory('billing')}
-            >
-              💼 Kemitraan &amp; Billing
-            </button>
-          </div>
-
-          {/* FAQ Accordion List */}
-          <div className="faq-accordion-container">
+          <div className="support-faq-list">
             {filteredFaqs.length > 0 ? (
               filteredFaqs.map((faq) => {
                 const isOpen = openFaqId === faq.id
                 return (
-                  <div key={faq.id} className={`faq-accordion-item ${isOpen ? 'faq-accordion-item--open' : ''}`}>
+                  <div key={faq.id} className="support-faq-item">
                     <button
-                      className="faq-question-trigger"
-                      onClick={() => toggleFaq(faq.id)}
+                      type="button"
+                      className="support-faq-btn"
                       aria-expanded={isOpen}
-                      aria-controls={`faq-answer-${faq.id}`}
+                      aria-controls={`faq-panel-${faq.id}`}
+                      onClick={() => setOpenFaqId(isOpen ? null : faq.id)}
                     >
-                      <div className="faq-question-content">
-                        <span className="faq-item-badge">{faq.badge}</span>
-                        <h3 className="faq-question-text">{faq.question}</h3>
-                      </div>
-                      <span className={`faq-toggle-icon ${isOpen ? 'faq-toggle-icon--rotated' : ''}`} aria-hidden="true">
-                        ▼
+                      <span className="support-faq-btn__text">
+                        <span className="support-faq-tag">{faq.label}</span>
+                        <span>{faq.question}</span>
+                      </span>
+                      <span className="support-faq-icon" aria-hidden="true">
+                        {isOpen ? '−' : '+'}
                       </span>
                     </button>
-
-                    <div
-                      id={`faq-answer-${faq.id}`}
-                      className="faq-answer-wrapper"
-                      hidden={!isOpen}
-                    >
-                      <div className="faq-answer-content">
+                    {isOpen && (
+                      <div id={`faq-panel-${faq.id}`} className="support-faq-answer">
                         <p>{faq.answer}</p>
                       </div>
-                    </div>
+                    )}
                   </div>
                 )
               })
             ) : (
-              <div className="faq-empty-state glass-panel">
-                <span className="empty-icon">🔍</span>
-                <h3>Topik Tidak Ditemukan</h3>
-                <p>Tidak ada jawaban yang sesuai dengan kata kunci &quot;{searchQuery}&quot;.</p>
+              <div className="support-empty">
+                <p>Tidak ditemukan topik yang cocok dengan &ldquo;{searchQuery}&rdquo;.</p>
                 <button
                   type="button"
-                  className="btn btn--secondary"
+                  className="btn btn--secondary btn--sm"
                   onClick={() => {
                     setSearchQuery('')
                     setSelectedCategory('all')
                   }}
                 >
-                  Reset Filter &amp; Tampilkan Semua
+                  Tampilkan semua pertanyaan
                 </button>
               </div>
             )}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Quick Ticket & Consultation Form */}
-        <section className="support-form-section" id="tiket" aria-labelledby="form-heading">
-          <div className="support-form-card glass-panel">
-            <div className="form-card-text">
-              <span className="badge">Tiket Bantuan</span>
-              <h2 id="form-heading">Belum Menemukan Solusi?</h2>
+      {/* Form Kirim Kendala */}
+      <section className="support-section support-section--alt" id="tiket">
+        <div className="container">
+          <div className="support-form-grid">
+            <div>
+              <span className="section-kicker">Kirim Pesan Bantuan</span>
+              <h2>Belum menemukan jawaban yang Anda cari?</h2>
               <p>
-                Tuliskan kendala Anda secara ringkas. Tim teknis Kancio akan langsung menganalisis dan menghubungi Anda via WhatsApp resmi.
+                Tuliskan kendala atau pertanyaan Anda secara ringkas. Formulir ini akan menyusun pesan terstruktur untuk langsung dikirim ke WhatsApp tim bantuan Kancio.
               </p>
-
-              <div className="form-perks-list">
-                <div className="form-perk-item">
-                  <span className="perk-check">✓</span>
-                  <span>Respon rata-rata kurang dari 5 menit pada jam aktif</span>
-                </div>
-                <div className="form-perk-item">
-                  <span className="perk-check">✓</span>
-                  <span>Pendampingan teknis langsung dari engineer pengembang</span>
-                </div>
-                <div className="form-perk-item">
-                  <span className="perk-check">✓</span>
-                  <span>Privasi data operasional terjamin 100% aman</span>
-                </div>
-              </div>
+              <p className="support-form-tip">
+                <strong>Tips agar penanganan lebih cepat:</strong> sertakan nama produk, langkah yang sedang dilakukan, serta tangkapan layar kendala jika ada saat mengirim pesan di WhatsApp.
+              </p>
             </div>
 
-            <div className="form-card-wrapper">
-              {isSent ? (
-                <div className="support-success-box" role="status">
-                  <span className="success-icon">✅</span>
-                  <h3>Pesan Berhasil Diteruskan!</h3>
-                  <p>
-                    Anda telah diarahkan ke WhatsApp Customer Support resmi Kancio Development. Tim kami segera merespon tiket Anda.
-                  </p>
-                  <button
-                    type="button"
-                    className="btn btn--secondary"
-                    onClick={() => {
-                      setIsSent(false)
-                      setTicketForm({
-                        name: '',
-                        phone: '',
-                        serviceType: 'ApotekApp ERP',
-                        message: '',
-                      })
-                    }}
-                  >
-                    Kirim Pertanyaan Lain
-                  </button>
+            <div className="support-form-card">
+              <form onSubmit={handleTicketSubmit} className="support-form">
+                <div className="support-field">
+                  <label htmlFor="support-name">Nama / Nama Usaha</label>
+                  <input
+                    id="support-name"
+                    type="text"
+                    required
+                    placeholder="Contoh: Apotek Sehat Farma / Rian"
+                    value={ticketForm.name}
+                    onChange={(e) => setTicketForm({ ...ticketForm, name: e.target.value })}
+                  />
                 </div>
-              ) : (
-                <form onSubmit={handleTicketSubmit} className="support-ticket-form">
-                  <div className="form-group">
-                    <label htmlFor="support-name">Nama Lengkap / Nama Bisnis *</label>
-                    <input
-                      id="support-name"
-                      type="text"
-                      required
-                      className="form-input"
-                      placeholder="Contoh: Apotek Sehat Farma / Bpk. Rian"
-                      value={ticketForm.name}
-                      onChange={(e) => setTicketForm({ ...ticketForm, name: e.target.value })}
-                    />
-                  </div>
 
-                  <div className="form-group">
-                    <label htmlFor="support-phone">Nomor WhatsApp Aktif</label>
-                    <input
-                      id="support-phone"
-                      type="tel"
-                      className="form-input"
-                      placeholder="Contoh: 081234567890"
-                      value={ticketForm.phone}
-                      onChange={(e) => setTicketForm({ ...ticketForm, phone: e.target.value })}
-                    />
-                  </div>
+                <div className="support-field">
+                  <label htmlFor="support-phone">Nomor WhatsApp (opsional)</label>
+                  <input
+                    id="support-phone"
+                    type="tel"
+                    placeholder="Contoh: 081234567890"
+                    value={ticketForm.phone}
+                    onChange={(e) => setTicketForm({ ...ticketForm, phone: e.target.value })}
+                  />
+                </div>
 
-                  <div className="form-group">
-                    <label htmlFor="support-service">Pilih Layanan Terkait *</label>
-                    <select
-                      id="support-service"
-                      className="form-select"
-                      value={ticketForm.serviceType}
-                      onChange={(e) => setTicketForm({ ...ticketForm, serviceType: e.target.value })}
-                    >
-                      <option value="ApotekApp ERP">💊 ApotekApp ERP &amp; Kasir POS</option>
-                      <option value="PulsaApp SaaS">⚡ PulsaApp &amp; Server PPOB 24 Jam</option>
-                      <option value="Custom Software Development">🚀 Jasa Pembuatan Aplikasi Kustom</option>
-                      <option value="AI Integration & Automation">🤖 Integrasi AI &amp; Otomasi Sistem</option>
-                      <option value="Billing, Invoice & Kemitraan">💼 Pembayaran, Invoice &amp; Kemitraan</option>
-                      <option value="Lainnya">💬 Pertanyaan Umum Lainnya</option>
-                    </select>
-                  </div>
-
-                  <div className="form-group">
-                    <label htmlFor="support-message">Jelaskan Kendala atau Kebutuhan Bantuan *</label>
-                    <textarea
-                      id="support-message"
-                      required
-                      rows={4}
-                      className="form-textarea"
-                      placeholder="Ceritakan kendala yang dihadapi, pertanyaan setup, atau bantuan yang dibutuhkan..."
-                      value={ticketForm.message}
-                      onChange={(e) => setTicketForm({ ...ticketForm, message: e.target.value })}
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="btn btn--primary btn--large submit-ticket-btn"
-                    disabled={isSubmitting}
+                <div className="support-field">
+                  <label htmlFor="support-service">Produk atau Layanan Terkait</label>
+                  <select
+                    id="support-service"
+                    value={ticketForm.serviceType}
+                    onChange={(e) => setTicketForm({ ...ticketForm, serviceType: e.target.value })}
                   >
-                    {isSubmitting ? 'Meneruskan Pesan...' : 'Kirim ke Customer Support WhatsApp ↗'}
-                  </button>
-                </form>
-              )}
+                    <option value="ApotekApp">ApotekApp (Operasional Apotek)</option>
+                    <option value="PulsaApp">PulsaApp (Transaksi Produk Digital)</option>
+                    <option value="Perangkat Lunak Kustom">Pengembangan Perangkat Lunak Kustom</option>
+                    <option value="Integrasi AI & Konsultasi">Integrasi AI &amp; Konsultasi</option>
+                    <option value="Administrasi & Invoice">Administrasi &amp; Invoice</option>
+                  </select>
+                </div>
+
+                <div className="support-field">
+                  <label htmlFor="support-message">Ringkasan Kendala atau Pertanyaan</label>
+                  <textarea
+                    id="support-message"
+                    required
+                    rows={4}
+                    placeholder="Jelaskan kendala atau pertanyaan yang ingin dibantu..."
+                    value={ticketForm.message}
+                    onChange={(e) => setTicketForm({ ...ticketForm, message: e.target.value })}
+                  />
+                </div>
+
+                <button type="submit" className="btn btn--primary" style={{ width: '100%' }}>
+                  Kirim Pesan via WhatsApp ↗
+                </button>
+              </form>
             </div>
           </div>
-        </section>
-      </div>
-    </div>
+        </div>
+      </section>
+    </main>
   )
 }
 

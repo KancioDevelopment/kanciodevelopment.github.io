@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { useParams, useNavigate } from 'react-router-dom'
+import { useParams, Link } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import './BlogPost.css'
 import GoogleAdSense from './GoogleAdSense'
@@ -7,16 +7,19 @@ import { useAds } from '../hooks/useAds'
 import { BlogService, BlogPost as BlogPostType } from '../services/blogService'
 import { PostData } from './Blogs'
 
-interface BlogPostContent extends BlogPostType {
-  // content is already string in BlogPostType
+const isValidCoverImage = (src?: string): boolean => {
+  if (!src) return false
+  const lower = src.toLowerCase()
+  if (lower.endsWith('favicon.ico') || lower.includes('default-blog.jpg')) return false
+  return true
 }
 
 const BlogPost: React.FC = () => {
   const { slug } = useParams<{ slug: string }>()
-  const navigate = useNavigate()
-  const [post, setPost] = useState<BlogPostContent | null>(null)
+  const [post, setPost] = useState<BlogPostType | null>(null)
   const [loading, setLoading] = useState<boolean>(true)
   const [relatedPosts, setRelatedPosts] = useState<PostData[]>([])
+  const [copied, setCopied] = useState<boolean>(false)
   const { userConsent } = useAds()
 
   useEffect(() => {
@@ -25,22 +28,21 @@ const BlogPost: React.FC = () => {
 
       try {
         setLoading(true)
-
-        // Try to get published post from local file system
         const filePost = await BlogService.getPublishedPostBySlug(slug)
 
         if (filePost) {
-          setPost(filePost as BlogPostContent) // Type assertion safe here
-
-          // Load related posts
+          setPost(filePost)
           const allPosts = await BlogService.getPublishedPosts()
           const related = allPosts
-            .filter(p => p.id !== filePost.id && p.category === filePost.category)
+            .filter((p) => p.id !== filePost.id)
+            .sort((a, b) => {
+              const sameA = a.category === filePost.category ? 1 : 0
+              const sameB = b.category === filePost.category ? 1 : 0
+              return sameB - sameA
+            })
             .slice(0, 3)
           setRelatedPosts(related)
-
         } else {
-          // Handle 404 or fallback
           setPost(null)
         }
       } catch (error) {
@@ -54,366 +56,249 @@ const BlogPost: React.FC = () => {
     loadPost()
   }, [slug])
 
-  // Update document title and meta tags for SEO
   useEffect(() => {
-    if (post) {
-      document.title = `${post.title} | Kancio Development Blog`
+    if (!post) return
 
-      // Update meta description
-      const metaDescription = document.querySelector('meta[name="description"]')
-      if (metaDescription) {
-        metaDescription.setAttribute('content', post.excerpt)
-      } else {
-        const meta = document.createElement('meta')
-        meta.name = 'description'
-        meta.content = post.excerpt
-        document.head.appendChild(meta)
-      }
+    document.title = `${post.title} — Kancio`
 
-      // Update Open Graph tags
-      const updateOrCreateMeta = (property: string, content: string) => {
-        let meta = document.querySelector(`meta[property="${property}"]`)
-        if (meta) {
-          meta.setAttribute('content', content)
-        } else {
-          const meta = document.createElement('meta')
-          meta.setAttribute('property', property)
-          meta.setAttribute('content', content)
-          document.head.appendChild(meta)
-        }
-      }
-
-      updateOrCreateMeta('og:title', post.title)
-      updateOrCreateMeta('og:description', post.excerpt)
-      updateOrCreateMeta('og:image', post.image)
-      updateOrCreateMeta('og:url', window.location.href)
-      updateOrCreateMeta('og:type', 'article')
-
-      // Twitter Card tags
-      const updateOrCreateTwitterMeta = (name: string, content: string) => {
-        let meta = document.querySelector(`meta[name="${name}"]`)
-        if (meta) {
-          meta.setAttribute('content', content)
-        } else {
-          const meta = document.createElement('meta')
-          meta.setAttribute('name', name)
-          meta.setAttribute('content', content)
-          document.head.appendChild(meta)
-        }
-      }
-
-      updateOrCreateTwitterMeta('twitter:card', 'summary_large_image')
-      updateOrCreateTwitterMeta('twitter:title', post.title)
-      updateOrCreateTwitterMeta('twitter:description', post.excerpt)
-      updateOrCreateTwitterMeta('twitter:image', post.image)
-
-      // JSON-LD structured data
-      const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        "headline": post.title,
-        "description": post.excerpt,
-        "image": post.image,
-        "author": {
-          "@type": "Organization",
-          "name": post.author
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Kancio Development",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "/favicon.ico"
-          }
-        },
-        "datePublished": post.date,
-        "dateModified": post.date,
-        "mainEntityOfPage": {
-          "@type": "WebPage",
-          "@id": window.location.href
-        }
-      }
-
-      // Remove existing JSON-LD script if any
-      const existingJsonLd = document.querySelector('#json-ld-blog-post')
-      if (existingJsonLd) {
-        existingJsonLd.remove()
-      }
-
-      // Add new JSON-LD script
-      const script = document.createElement('script')
-      script.id = 'json-ld-blog-post'
-      script.type = 'application/ld+json'
-      script.textContent = JSON.stringify(jsonLd)
-      document.head.appendChild(script)
+    const metaDescription = document.querySelector('meta[name="description"]')
+    if (metaDescription) {
+      metaDescription.setAttribute('content', post.excerpt)
     }
 
-    return () => {
-      // Cleanup on unmount
-      document.title = 'Kancio Development'
-      const jsonLdScript = document.querySelector('#json-ld-blog-post')
-      if (jsonLdScript) {
-        jsonLdScript.remove()
+    const updateOrCreateMeta = (attr: 'property' | 'name', key: string, content: string) => {
+      let meta = document.querySelector(`meta[${attr}="${key}"]`)
+      if (meta) {
+        meta.setAttribute('content', content)
+      } else {
+        meta = document.createElement('meta')
+        meta.setAttribute(attr, key)
+        meta.setAttribute('content', content)
+        document.head.appendChild(meta)
       }
+    }
+
+    updateOrCreateMeta('property', 'og:title', post.title)
+    updateOrCreateMeta('property', 'og:description', post.excerpt)
+    updateOrCreateMeta('property', 'og:image', post.image)
+    updateOrCreateMeta('property', 'og:url', window.location.href)
+    updateOrCreateMeta('property', 'og:type', 'article')
+    updateOrCreateMeta('name', 'twitter:card', 'summary_large_image')
+    updateOrCreateMeta('name', 'twitter:title', post.title)
+    updateOrCreateMeta('name', 'twitter:description', post.excerpt)
+    updateOrCreateMeta('name', 'twitter:image', post.image)
+
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: post.title,
+      description: post.excerpt,
+      image: post.image,
+      author: { '@type': 'Organization', name: post.author },
+      publisher: {
+        '@type': 'Organization',
+        name: 'Kancio Development',
+        logo: { '@type': 'ImageObject', url: 'https://kancio.com/favicon.ico' },
+      },
+      datePublished: post.date,
+      dateModified: post.date,
+      mainEntityOfPage: { '@type': 'WebPage', '@id': window.location.href },
+    }
+
+    document.querySelector('#json-ld-blog-post')?.remove()
+    const script = document.createElement('script')
+    script.id = 'json-ld-blog-post'
+    script.type = 'application/ld+json'
+    script.textContent = JSON.stringify(jsonLd)
+    document.head.appendChild(script)
+
+    return () => {
+      document.title = 'Kancio — Perangkat Lunak dari Persoalan Bisnis Sehari-hari'
+      document.querySelector('#json-ld-blog-post')?.remove()
     }
   }, [post])
 
   const formatDate = (dateString: string) => {
-    const date = new Date(dateString)
-    return date.toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
-    })
+    try {
+      return new Date(dateString).toLocaleDateString('id-ID', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      })
+    } catch {
+      return dateString
+    }
   }
 
-  const handleShare = (platform: string) => {
+  const handleShare = (platform: 'whatsapp' | 'linkedin' | 'twitter') => {
     const url = encodeURIComponent(window.location.href)
     const title = encodeURIComponent(post?.title || '')
-
-    let shareUrl = ''
-    switch (platform) {
-      case 'twitter':
-        shareUrl = `https://twitter.com/intent/tweet?text=${title}&url=${url}`
-        break
-      case 'facebook':
-        shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${url}`
-        break
-      case 'linkedin':
-        shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${url}`
-        break
-      case 'whatsapp':
-        shareUrl = `https://wa.me/?text=${title}%20${url}`
-        break
+    const targets: Record<typeof platform, string> = {
+      whatsapp: `https://wa.me/?text=${title}%20${url}`,
+      linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${url}`,
+      twitter: `https://twitter.com/intent/tweet?text=${title}&url=${url}`,
     }
-
-    if (shareUrl) {
-      window.open(shareUrl, '_blank', 'width=600,height=400')
-    }
+    window.open(targets[platform], '_blank', 'noopener,noreferrer,width=640,height=480')
   }
 
-  const copyToClipboard = () => {
-    navigator.clipboard.writeText(window.location.href)
-    alert('Link copied to clipboard!')
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      // Ignore clipboard permission errors
+    }
   }
 
   if (loading) {
     return (
-      <div className="blog-post-page">
+      <main className="article-page">
         <div className="container">
-          <div className="loading-container">
-            <div className="loading-content">
-              <div className="loading-spinner">
-                <div className="spinner-ring"></div>
-                <div className="spinner-ring"></div>
-                <div className="spinner-ring"></div>
-              </div>
-              <h3>Loading article...</h3>
-              <p>Please wait while we fetch the content</p>
-            </div>
+          <div className="article-state">
+            <p>Memuat catatan…</p>
           </div>
         </div>
-      </div>
+      </main>
     )
   }
 
   if (!post) {
     return (
-      <div className="blog-post-page">
+      <main className="article-page">
         <div className="container">
-          <div className="error-container">
-            <div className="error-content">
-              <div className="error-icon">
-                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <line x1="15" y1="9" x2="9" y2="15"></line>
-                  <line x1="9" y1="9" x2="15" y2="15"></line>
-                </svg>
-              </div>
-              <h3>Article not found</h3>
-              <p>The article you're looking for doesn't exist or has been removed.</p>
-              <button onClick={() => navigate('/blogs')} className="back-to-blogs-btn">
-                Back to Blog
-              </button>
-            </div>
+          <div className="article-state">
+            <h1>Catatan tidak ditemukan</h1>
+            <p>Artikel yang Anda cari mungkin telah dipindahkan atau alamatnya tidak sesuai.</p>
+            <Link to="/blogs" className="btn btn--primary">
+              Kembali ke daftar catatan
+            </Link>
           </div>
         </div>
-      </div>
+      </main>
     )
   }
 
   return (
-    <div className="blog-post-page">
+    <main className="article-page">
       <div className="container">
-        {/* Top Navigation Bar */}
-        <div className="blog-top-bar">
-          <nav className="breadcrumb" aria-label="breadcrumb">
-            <ol className="breadcrumb-list">
-              <li className="breadcrumb-item">
-                <button onClick={() => navigate('/')} className="breadcrumb-link" title="Ke Beranda">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ marginRight: '6px' }}>
-                    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                    <polyline points="9,22 9,12 15,12 15,22"></polyline>
-                  </svg>
-                  Home
-                </button>
-              </li>
-              <li className="breadcrumb-separator" aria-hidden="true">›</li>
-              <li className="breadcrumb-item">
-                <button onClick={() => navigate('/blogs')} className="breadcrumb-link" title="Daftar Blog">
-                  Blog
-                </button>
-              </li>
-              <li className="breadcrumb-separator" aria-hidden="true">›</li>
-              <li className="breadcrumb-item">
-                <span className="breadcrumb-current" aria-current="page" title={post?.title}>
-                  {post?.title}
-                </span>
-              </li>
-            </ol>
+        <div className="article-topbar">
+          <nav className="article-breadcrumb" aria-label="Breadcrumb">
+            <Link to="/">Beranda</Link>
+            <span aria-hidden="true">/</span>
+            <Link to="/blogs">Catatan</Link>
+            <span aria-hidden="true">/</span>
+            <span className="article-breadcrumb__current" aria-current="page">
+              {post.category}
+            </span>
           </nav>
 
-          <button onClick={() => navigate('/blogs')} className="back-btn" title="Kembali ke semua artikel">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <polyline points="15,18 9,12 15,6"></polyline>
-            </svg>
-            <span>Semua Artikel</span>
-          </button>
+          <Link to="/blogs" className="article-back-link">
+            ← Semua catatan
+          </Link>
         </div>
 
-        {/* Article Header */}
-        <article className="blog-post">
-          <header className="post-header">
-            <div className="post-hero">
-              <div className="post-hero-image">
-                <img src={post.image} alt={post.title} loading="eager" />
-                <div className="post-overlay"></div>
-                <div className="post-category-badge">{post.category}</div>
-              </div>
-
-              <div className="post-header-content">
-                <h1 className="post-title">{post.title}</h1>
-
-                <div className="post-meta">
-                  <div className="post-author-info">
-                    <div className="author-avatar">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                        <circle cx="12" cy="7" r="4"></circle>
-                      </svg>
-                    </div>
-                    <div className="author-details">
-                      <span className="author-name">By {post.author}</span>
-                      <span className="post-date">{formatDate(post.date)}</span>
-                    </div>
-                  </div>
-
-                  <div className="post-stats">
-                    <span className="read-time">{post.readTime}</span>
-                  </div>
-                </div>
-
-                <div className="post-tags">
-                  {post.tags.map((tag, index) => (
-                    <span key={index} className="post-tag">#{tag}</span>
-                  ))}
-                </div>
-              </div>
+        <article className="article-shell">
+          <header className="article-header">
+            <div className="article-meta">
+              <span className="article-meta__kicker">{post.category}</span>
+              <span aria-hidden="true">·</span>
+              <time dateTime={post.date}>{formatDate(post.date)}</time>
+              {post.readTime && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>{post.readTime}</span>
+                </>
+              )}
             </div>
+
+            <h1 className="article-title">{post.title}</h1>
+
+            {post.excerpt && <p className="article-lead">{post.excerpt}</p>}
+
+            <div className="article-byline">
+              <span>Oleh <strong>{post.author}</strong></span>
+            </div>
+
+            {isValidCoverImage(post.image) && (
+              <figure className="article-cover">
+                <img
+                  src={post.image}
+                  alt={post.title}
+                  fetchPriority="high"
+                />
+              </figure>
+            )}
           </header>
 
-          {/* Article Content */}
-          <div className="post-content">
-            <div className="content-wrapper markdown-body">
-              <ReactMarkdown>{post.content}</ReactMarkdown>
-            </div>
+          <div className="article-body">
+            <ReactMarkdown>{post.content}</ReactMarkdown>
+          </div>
 
-            {/* In-Article Native Ad — blends organically into reading flow */}
-            <div className="post-ad-section">
-              <div className="ad-separator">
-                <div className="separator-line"></div>
-                <span className="separator-text">Advertisement</span>
-                <div className="separator-line"></div>
-              </div>
+          {userConsent && (
+            <div className="article-ad-slot">
               <GoogleAdSense
                 userConsent={userConsent}
                 unitType="in-article"
-                style={{ margin: '36px 0' }}
+                style={{ margin: '24px 0' }}
                 className="post-content-ad"
+                variant="minimal"
+                adLabel="Iklan"
               />
             </div>
-          </div>
+          )}
 
-          {/* Article Footer */}
-          <footer className="post-footer">
-            <div className="social-share">
-              <h3>Share this article</h3>
-              <div className="share-buttons">
-                <button onClick={() => handleShare('twitter')} className="share-btn twitter">
-                  <span>Twitter</span>
+          <footer className="article-footer">
+            {post.tags && post.tags.length > 0 && (
+              <div className="article-tags">
+                {post.tags.map((tag) => (
+                  <span key={tag} className="article-tag">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            <div className="article-share">
+              <span className="article-share__label">Bagikan catatan ini:</span>
+              <div className="article-share__actions">
+                <button type="button" onClick={() => handleShare('whatsapp')} className="article-share-btn">
+                  WhatsApp
                 </button>
-                <button onClick={() => handleShare('facebook')} className="share-btn facebook">
-                  <span>Facebook</span>
+                <button type="button" onClick={() => handleShare('linkedin')} className="article-share-btn">
+                  LinkedIn
                 </button>
-                <button onClick={() => handleShare('linkedin')} className="share-btn linkedin">
-                  <span>LinkedIn</span>
+                <button type="button" onClick={() => handleShare('twitter')} className="article-share-btn">
+                  X / Twitter
                 </button>
-                <button onClick={() => handleShare('whatsapp')} className="share-btn whatsapp">
-                  <span>WhatsApp</span>
-                </button>
-                <button onClick={copyToClipboard} className="share-btn copy">
-                  <span>Copy Link</span>
+                <button type="button" onClick={handleCopyLink} className="article-share-btn">
+                  {copied ? 'Tautan disalin' : 'Salin tautan'}
                 </button>
               </div>
             </div>
           </footer>
         </article>
 
-        {/* Multiplex Recommendation Grid — after article, before related posts */}
-        <div className="post-multiplex-section" style={{ margin: '0 0 24px' }}>
-          <GoogleAdSense
-            userConsent={userConsent}
-            unitType="multiplex"
-            className="post-multiplex-ad"
-            adLabel="Advertisement"
-          />
-        </div>
-
-        {/* Related Posts */}
         {relatedPosts.length > 0 && (
-          <section className="related-posts">
-            <div className="section-header">
-              <h2>Related Articles</h2>
-              <p>Discover more insights on similar topics</p>
+          <section className="article-related">
+            <div className="article-related__header">
+              <h2>Catatan Lainnya</h2>
+              <Link to="/blogs">Lihat semua →</Link>
             </div>
-            <div className="related-posts-grid">
-              {relatedPosts.map((relatedPost) => (
-                <article key={relatedPost.id} className="related-post-card">
-                  <div className="related-post-image">
-                    <img src={relatedPost.image} alt={relatedPost.title} loading="lazy" />
-                    <div className="related-post-overlay"></div>
-                    <div className="related-post-category">{relatedPost.category}</div>
-                  </div>
-                  <div className="related-post-content">
-                    <h3
-                      className="related-post-title"
-                      onClick={() => navigate(`/blog/${relatedPost.id}`)}
-                    >
-                      {relatedPost.title}
-                    </h3>
-                    <p className="related-post-excerpt">{relatedPost.excerpt}</p>
-                    <div className="related-post-meta">
-                      <span className="related-post-date">{formatDate(relatedPost.date)}</span>
-                      <span className="related-post-read-time">{relatedPost.readTime}</span>
-                    </div>
-                  </div>
-                </article>
+            <div className="article-related__grid">
+              {relatedPosts.map((item) => (
+                <Link key={item.id} to={`/blog/${item.id}`} className="article-related-card">
+                  <span className="article-related-card__kicker">{item.category}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.excerpt}</p>
+                  <span className="article-related-card__date">{formatDate(item.date)}</span>
+                </Link>
               ))}
             </div>
           </section>
         )}
       </div>
-    </div>
+    </main>
   )
 }
 

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import './Blogs.css'
 import GoogleAdSense from './GoogleAdSense'
 import { useAds } from '../hooks/useAds'
@@ -8,6 +8,7 @@ import { BlogService } from '../services/blogService'
 
 export interface PostData {
   id: string
+  slug?: string
   title: string
   date: string
   excerpt: string
@@ -18,8 +19,14 @@ export interface PostData {
   tags: string[]
 }
 
+const isValidCoverImage = (src?: string): boolean => {
+  if (!src) return false
+  const lower = src.toLowerCase()
+  if (lower.endsWith('favicon.ico') || lower.includes('default-blog.jpg')) return false
+  return true
+}
+
 const Blogs: React.FC = () => {
-  const navigate = useNavigate()
   const [posts, setPosts] = useState<PostData[]>([])
   const [loading, setLoading] = useState<boolean>(true)
   const [currentPage, setCurrentPage] = useState<number>(1)
@@ -30,14 +37,13 @@ const Blogs: React.FC = () => {
   const { userConsent } = useAds()
 
   useSEO({
-    title: 'Blog & Wawasan Teknologi - Kancio Development',
+    title: 'Catatan & Artikel — Kancio',
     description:
-      'Artikel terkini seputar transformasi digital, otomatisasi AI, ERP Apotek, sistem PPOB, dan arsitektur software enterprise.',
-    keywords: 'blog kancio, artikel teknologi, sistem erp apotek, integrasi ai, software house indonesia',
+      'Catatan produk, panduan operasional apotek, transaksi digital, dan tulisan seputar rekayasa perangkat lunak dari tim Kancio.',
+    keywords: 'catatan kancio, artikel operasional apotek, fefo, ppob, rekayasa perangkat lunak',
     canonicalUrl: 'https://kancio.com/blogs',
   })
 
-  // Create slug from post ID or title
   const createSlug = useCallback((post: PostData): string => {
     return (post.slug || post.id)
       .toLowerCase()
@@ -46,22 +52,12 @@ const Blogs: React.FC = () => {
       .replace(/^-+|-+$/g, '')
   }, [])
 
-  // Navigate to individual post page
-  const handlePostClick = useCallback(
-    (post: PostData) => {
-      const slug = createSlug(post)
-      navigate(`/blog/${slug}`)
-    },
-    [navigate, createSlug]
-  )
-
-  // Load posts
   useEffect(() => {
     const loadPosts = async () => {
       try {
         setLoading(true)
-        const firestorePosts = await BlogService.getPublishedPosts()
-        setPosts(firestorePosts)
+        const publishedPosts = await BlogService.getPublishedPosts()
+        setPosts(publishedPosts)
       } catch (error) {
         console.error('Error loading posts:', error)
         setPosts([])
@@ -78,7 +74,7 @@ const Blogs: React.FC = () => {
       const date = new Date(dateString)
       return date.toLocaleDateString('id-ID', {
         year: 'numeric',
-        month: 'short',
+        month: 'long',
         day: 'numeric',
       })
     } catch {
@@ -86,13 +82,11 @@ const Blogs: React.FC = () => {
     }
   }
 
-  // Extract unique categories
   const categories = useMemo(() => {
     const unique = Array.from(new Set(posts.map((p) => p.category).filter(Boolean)))
     return ['all', ...unique]
   }, [posts])
 
-  // Sort and filter posts
   const filteredPosts = useMemo(() => {
     return posts
       .filter((post) => {
@@ -111,21 +105,16 @@ const Blogs: React.FC = () => {
       .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
   }, [posts, selectedCategory, searchQuery])
 
-  // Featured Post (first post when no active search)
   const featuredPost = useMemo(() => {
     if (searchQuery || selectedCategory !== 'all' || filteredPosts.length === 0) return null
     return filteredPosts[0]
   }, [filteredPosts, searchQuery, selectedCategory])
 
-  // Grid posts (exclude featured if shown)
   const gridSourcePosts = useMemo(() => {
-    if (featuredPost) {
-      return filteredPosts.slice(1)
-    }
+    if (featuredPost) return filteredPosts.slice(1)
     return filteredPosts
   }, [filteredPosts, featuredPost])
 
-  // Pagination logic
   const { totalPages, currentPosts } = useMemo(() => {
     const total = Math.ceil(gridSourcePosts.length / postsPerPage) || 1
     const startIndex = (currentPage - 1) * postsPerPage
@@ -135,48 +124,47 @@ const Blogs: React.FC = () => {
 
   const handlePageChange = useCallback((page: number) => {
     setCurrentPage(page)
-    const el = document.querySelector('.blogs-content')
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
+    document.querySelector('.blogs-list-section')?.scrollIntoView({ behavior: 'smooth' })
   }, [])
 
   return (
-    <div className="blogs-page">
-      {/* Background Ambience */}
-      <div className="blogs-ambient-glow" />
-
-      {/* ===== HERO SECTION ===== */}
+    <main className="blogs-page">
+      {/* Header & Pencarian */}
       <section className="blogs-hero">
         <div className="container">
-          <div className="hero-content">
-            <div className="hero-badge">
-              <span className="badge-icon">📚</span>
-              <span>Wawasan &amp; Inovasi Digital</span>
-            </div>
-            <h1>Artikel &amp; Riset Teknologi Terkini</h1>
-            <p>
-              Temukan tren teknologi mutakhir, strategi otomatisasi AI, manajemen sistem apotek ERP,
-              hingga solusi digitalisasi bisnis skala enterprise.
+          <nav className="blogs-breadcrumb" aria-label="Breadcrumb">
+            <Link to="/">Beranda</Link>
+            <span aria-hidden="true">/</span>
+            <span>Catatan</span>
+          </nav>
+
+          <div className="blogs-hero__inner">
+            <span className="section-kicker">Catatan &amp; Artikel · Kancio</span>
+            <h1 className="blogs-hero__title">Catatan produk, rekayasa, dan operasional.</h1>
+            <p className="blogs-hero__desc">
+              Tulisan seputar pengalaman membangun perangkat lunak dari persoalan lapangan, pengelolaan stok obat di apotek, transaksi produk digital, dan praktik kerja tim Kancio.
             </p>
 
-            {/* Search & Filter Bar */}
-            <div className="search-container">
-              <div className="search-input-wrapper">
+            <div className="blogs-controls">
+              <div className="blogs-search">
                 <svg
-                  className="search-icon"
-                  width="18"
-                  height="18"
+                  className="blogs-search__icon"
+                  width="17"
+                  height="17"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="2"
+                  aria-hidden="true"
                 >
                   <circle cx="11" cy="11" r="8" />
                   <path d="m21 21-4.35-4.35" />
                 </svg>
                 <input
-                  type="text"
-                  className="search-input"
-                  placeholder="Cari artikel, topik, atau kata kunci..."
+                  type="search"
+                  className="blogs-search__input"
+                  placeholder="Cari judul, topik, atau kata kunci..."
+                  aria-label="Cari catatan atau artikel"
                   value={searchQuery}
                   onChange={(e) => {
                     setSearchQuery(e.target.value)
@@ -185,235 +173,189 @@ const Blogs: React.FC = () => {
                 />
                 {searchQuery && (
                   <button
-                    className="search-clear-btn"
+                    type="button"
+                    className="blogs-search__clear"
                     onClick={() => setSearchQuery('')}
                     aria-label="Hapus pencarian"
                   >
-                    ✕
+                    ×
                   </button>
                 )}
               </div>
-            </div>
 
-            {/* Category Filter Pills */}
-            <div className="blog-category-tabs" role="tablist">
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  role="tab"
-                  aria-selected={selectedCategory === cat}
-                  className={`category-tab-btn ${selectedCategory === cat ? 'category-tab-btn--active' : ''}`}
-                  onClick={() => {
-                    setSelectedCategory(cat)
-                    setCurrentPage(1)
-                  }}
-                >
-                  {cat === 'all' ? 'Semua Topik' : cat}
-                </button>
-              ))}
+              <div className="blogs-tabs" role="tablist" aria-label="Filter kategori catatan">
+                {categories.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    role="tab"
+                    aria-selected={selectedCategory === cat}
+                    className={`blogs-tab ${selectedCategory === cat ? 'blogs-tab--active' : ''}`}
+                    onClick={() => {
+                      setSelectedCategory(cat)
+                      setCurrentPage(1)
+                    }}
+                  >
+                    {cat === 'all' ? 'Semua Topik' : cat}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ===== FEATURED ARTICLE SPOTLIGHT ===== */}
-      {featuredPost && (
-        <section className="featured-section">
+      {/* Artikel Pilihan */}
+      {featuredPost && !loading && (
+        <section className="blogs-featured">
           <div className="container">
-            <div className="featured-card" onClick={() => handlePostClick(featuredPost)}>
-              <div className="featured-card__image-wrap">
-                <img
-                  src={featuredPost.image}
-                  alt={featuredPost.title}
-                  className="featured-card__img"
-                  loading="eager"
-                />
-                <div className="featured-card__badge-wrap">
-                  <span className="featured-pill">⭐ Featured Story</span>
-                  <span className="category-pill">{featuredPost.category}</span>
-                </div>
-              </div>
-              <div className="featured-card__body">
-                <div className="featured-meta">
-                  <span className="featured-meta-item">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                      <line x1="16" y1="2" x2="16" y2="6" />
-                      <line x1="8" y1="2" x2="8" y2="6" />
-                      <line x1="3" y1="10" x2="21" y2="10" />
-                    </svg>
-                    {formatDate(featuredPost.date)}
-                  </span>
-                  <span className="featured-meta-divider">•</span>
-                  <span className="featured-meta-item">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <circle cx="12" cy="12" r="10" />
-                      <polyline points="12,6 12,12 16,14" />
-                    </svg>
-                    {featuredPost.readTime}
-                  </span>
-                </div>
-                <h2 className="featured-title">{featuredPost.title}</h2>
-                <p className="featured-excerpt">{featuredPost.excerpt}</p>
-                <div className="featured-footer">
-                  <div className="featured-author">
-                    <div className="author-avatar-badge">✍️</div>
-                    <span className="author-name">{featuredPost.author}</span>
+            <Link to={`/blog/${createSlug(featuredPost)}`} className="featured-editorial-card">
+              <div className="featured-editorial-card__media">
+                {isValidCoverImage(featuredPost.image) ? (
+                  <img
+                    src={featuredPost.image}
+                    alt={featuredPost.title}
+                    fetchPriority="high"
+                  />
+                ) : (
+                  <div className="blogs-cover-placeholder" aria-hidden="true">
+                    <span>{featuredPost.category || 'Catatan Kancio'}</span>
                   </div>
-                  <span className="featured-cta">
-                    Baca Selengkapnya
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                      <line x1="5" y1="12" x2="19" y2="12" />
-                      <polyline points="12 5 19 12 12 19" />
-                    </svg>
-                  </span>
+                )}
+              </div>
+
+              <div className="featured-editorial-card__body">
+                <div className="blogs-meta">
+                  <span className="blogs-meta__kicker">Catatan Terbaru · {featuredPost.category}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{formatDate(featuredPost.date)}</span>
+                  {featuredPost.readTime && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span>{featuredPost.readTime}</span>
+                    </>
+                  )}
+                </div>
+
+                <h2 className="featured-editorial-card__title">{featuredPost.title}</h2>
+                <p className="featured-editorial-card__excerpt">{featuredPost.excerpt}</p>
+
+                <div className="featured-editorial-card__footer">
+                  <span className="blogs-author">Oleh {featuredPost.author}</span>
+                  <span className="blogs-read-link">Baca selengkapnya →</span>
                 </div>
               </div>
-            </div>
+            </Link>
           </div>
         </section>
       )}
 
-      {/* ===== BLOGS CONTENT / GRID ===== */}
-      <section className="blogs-content">
+      {/* Daftar Artikel */}
+      <section className="blogs-list-section">
         <div className="container">
-          {/* Section Header */}
-          <div className="content-header">
-            <div className="content-header__left">
-              <h2>{searchQuery ? `Hasil Pencarian: "${searchQuery}"` : 'Semua Publikasi'}</h2>
-              <p>Menampilkan {filteredPosts.length} artikel bermanfaat</p>
-            </div>
+          <div className="blogs-list-header">
+            <h2>{searchQuery ? `Hasil pencarian untuk "${searchQuery}"` : 'Publikasi Lainnya'}</h2>
+            <span className="blogs-count">{filteredPosts.length} catatan</span>
           </div>
 
-          {/* Loading State */}
           {loading ? (
-            <div className="loading-container">
-              <div className="loading-content">
-                <div className="loading-spinner">
-                  <div className="spinner-ring" />
-                  <div className="spinner-ring" />
-                </div>
-                <h3>Memuat artikel...</h3>
-                <p>Mengambil wawasan terbaru untuk Anda</p>
-              </div>
+            <div className="blogs-state">
+              <p>Memuat catatan…</p>
             </div>
           ) : filteredPosts.length === 0 ? (
-            <div className="no-results">
-              <div className="no-results-content">
-                <div className="no-results-icon">🔍</div>
-                <h3>Tidak Ada Artikel Ditemukan</h3>
-                <p>Coba kata kunci lain atau pilih kategori yang berbeda.</p>
-                <button
-                  className="btn btn--secondary btn--sm"
-                  onClick={() => {
-                    setSearchQuery('')
-                    setSelectedCategory('all')
-                  }}
-                >
-                  Reset Filter
-                </button>
-              </div>
+            <div className="blogs-state">
+              <h3>Tidak ada catatan yang cocok</h3>
+              <p>Coba kata kunci lain atau tampilkan semua topik.</p>
+              <button
+                type="button"
+                className="btn btn--secondary btn--sm"
+                onClick={() => {
+                  setSearchQuery('')
+                  setSelectedCategory('all')
+                }}
+              >
+                Tampilkan semua catatan
+              </button>
             </div>
           ) : (
             <>
-              {/* Posts Grid */}
-              <div className="blogs-grid" role="main" aria-label="Blog posts">
+              <div className="blogs-grid">
                 {currentPosts.map((post) => (
-                  <article
+                  <Link
                     key={post.id}
-                    className="blog-card"
-                    onClick={() => handlePostClick(post)}
+                    to={`/blog/${createSlug(post)}`}
+                    className="blog-editorial-card"
                   >
-                    <div className="blog-card-inner">
-                      <div className="blog-image-container">
-                        <img
-                          src={post.image}
-                          alt={post.title}
-                          className="blog-image"
-                          loading="lazy"
-                        />
-                        <div className="blog-overlay" />
-                        <span className="blog-category-badge">{post.category}</span>
+                    <div className="blog-editorial-card__media">
+                      {isValidCoverImage(post.image) ? (
+                        <img src={post.image} alt={post.title} loading="lazy" />
+                      ) : (
+                        <div className="blogs-cover-placeholder" aria-hidden="true">
+                          <span>{post.category || 'Kancio'}</span>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="blog-editorial-card__body">
+                      <div className="blogs-meta">
+                        <span className="blogs-meta__kicker">{post.category}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{formatDate(post.date)}</span>
                       </div>
 
-                      <div className="blog-content">
-                        <div className="blog-meta">
-                          <span className="blog-date">
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                              <line x1="16" y1="2" x2="16" y2="6" />
-                              <line x1="8" y1="2" x2="8" y2="6" />
-                              <line x1="3" y1="10" x2="21" y2="10" />
-                            </svg>
-                            {formatDate(post.date)}
-                          </span>
-                          <span className="blog-read-time">
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                              <circle cx="12" cy="12" r="10" />
-                              <polyline points="12,6 12,12 16,14" />
-                            </svg>
-                            {post.readTime}
-                          </span>
-                        </div>
+                      <h3 className="blog-editorial-card__title">{post.title}</h3>
+                      <p className="blog-editorial-card__excerpt">{post.excerpt}</p>
 
-                        <h3 className="blog-title">{post.title}</h3>
-                        <p className="blog-excerpt">{post.excerpt}</p>
-
-                        <div className="blog-tags">
-                          {post.tags?.slice(0, 3).map((tag, tagIdx) => (
-                            <span key={tagIdx} className="blog-tag">
-                              #{tag}
+                      {post.tags && post.tags.length > 0 && (
+                        <div className="blogs-tags">
+                          {post.tags.slice(0, 3).map((tag) => (
+                            <span key={tag} className="blogs-tag">
+                              {tag}
                             </span>
                           ))}
                         </div>
+                      )}
 
-                        <div className="blog-footer">
-                          <div className="blog-author">
-                            <span className="author-name">👤 {post.author}</span>
-                          </div>
-                          <span className="read-more-btn">
-                            Baca
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                              <line x1="5" y1="12" x2="19" y2="12" />
-                              <polyline points="12 5 19 12 12 19" />
-                            </svg>
-                          </span>
-                        </div>
+                      <div className="blog-editorial-card__footer">
+                        <span className="blogs-author">{post.author}</span>
+                        <span className="blogs-read-link">Baca →</span>
                       </div>
                     </div>
-                  </article>
+                  </Link>
                 ))}
               </div>
 
-              {/* Display Ad \u2014 between blog grid and pagination */}
-              <div className="blog-ad-wrapper">
-                <GoogleAdSense
-                  userConsent={userConsent}
-                  unitType="display"
-                  className="blog-grid-ad"
-                  variant="minimal"
-                  adLabel="Advertisement"
-                />
-              </div>
+              {userConsent && (
+                <div className="blogs-ad-slot">
+                  <GoogleAdSense
+                    userConsent={userConsent}
+                    unitType="display"
+                    className="blog-grid-ad"
+                    variant="minimal"
+                    adLabel="Iklan"
+                  />
+                </div>
+              )}
 
-              {/* Pagination */}
               {totalPages > 1 && (
-                <div className="pagination">
+                <nav className="blogs-pagination" aria-label="Navigasi halaman catatan">
                   <button
+                    type="button"
                     onClick={() => handlePageChange(currentPage - 1)}
                     disabled={currentPage === 1}
-                    className="pagination-btn prev"
-                    aria-label="Halaman Sebelumnya"
+                    className="btn btn--secondary btn--sm"
                   >
                     ← Sebelumnya
                   </button>
 
-                  <div className="pagination-numbers">
+                  <div className="blogs-pagination__numbers">
                     {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
                       <button
                         key={pageNum}
+                        type="button"
                         onClick={() => handlePageChange(pageNum)}
-                        className={`pagination-number ${currentPage === pageNum ? 'active' : ''}`}
+                        aria-current={currentPage === pageNum ? 'page' : undefined}
+                        className={`blogs-page-num ${currentPage === pageNum ? 'blogs-page-num--active' : ''}`}
                       >
                         {pageNum}
                       </button>
@@ -421,20 +363,20 @@ const Blogs: React.FC = () => {
                   </div>
 
                   <button
+                    type="button"
                     onClick={() => handlePageChange(currentPage + 1)}
                     disabled={currentPage === totalPages}
-                    className="pagination-btn next"
-                    aria-label="Halaman Selanjutnya"
+                    className="btn btn--secondary btn--sm"
                   >
                     Selanjutnya →
                   </button>
-                </div>
+                </nav>
               )}
             </>
           )}
         </div>
       </section>
-    </div>
+    </main>
   )
 }
 
