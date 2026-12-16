@@ -1,189 +1,178 @@
 import React, { useState } from 'react'
-
-import GoogleAdSense from '../../components/GoogleAdSense'
-import { useAds } from '../../hooks/useAds'
+import { Link } from 'react-router-dom'
 import { useSEO } from '../../hooks/useSEO'
-import './ServicePage.css'
+import './EditorialServicePage.css'
 
 const auditQuestions = [
   {
-    id: 'infra',
-    question: '1. Bagaimana status infrastruktur server & hosting sistem Anda saat ini?',
-    options: [
-      { text: 'Server lokal / shared hosting tanpa backup otomatis', score: 10 },
-      { text: 'Cloud VPS tunggal dengan backup manual berkala', score: 20 },
-      { text: 'Cloud terdistribusi (Docker / K8s / Serverless) dengan auto-scaling', score: 30 },
-    ],
-  },
-  {
     id: 'data',
-    question: '2. Bagaimana pengelolaan & sinkronisasi database operasional Anda?',
+    question: '1. Bagaimana pencatatan transaksi dan stok Anda dijalankan saat ini?',
     options: [
-      { text: 'Masih banyak catatan manual di Excel / kertas terpisah', score: 10 },
-      { text: 'Database terpusat namun belum ada API terpadu & caching', score: 20 },
-      { text: 'Arsitektur database relasional/NoSQL modern dengan real-time sync', score: 30 },
+      { text: 'Sebagian besar masih di buku catatan atau file spreadsheet terpisah', score: 1 },
+      { text: 'Sudah memakai aplikasi, namun data antar-bagian belum saling terhubung', score: 2 },
+      { text: 'Sudah terpusat di satu sistem dan rutin diperiksa berkala', score: 3 },
     ],
   },
   {
-    id: 'automation',
-    question: '3. Apakah alur bisnis Anda sudah memanfaatkan otomatisasi atau AI?',
+    id: 'backup',
+    question: '2. Bagaimana kondisi penyimpanan data dan cadangan (backup) sistem Anda?',
     options: [
-      { text: 'Belum sama sekali, sebagian besar proses masih manual', score: 10 },
-      { text: 'Menggunakan bot dasar / form otomatis sederhana', score: 20 },
-      { text: 'Terintegrasi AI LLM, webhook realtime & pipeline otomatis', score: 30 },
+      { text: 'Tersimpan di satu komputer lokal tanpa backup terjadwal', score: 1 },
+      { text: 'Sudah memakai server/cloud namun backup masih dilakukan manual', score: 2 },
+      { text: 'Backup terjadwal otomatis dan prosedur pemulihan sudah diuji', score: 3 },
+    ],
+  },
+  {
+    id: 'team',
+    question: '3. Seberapa mudah staf baru mempelajari alur sistem operasional Anda?',
+    options: [
+      { text: 'Masih sangat bergantung pada satu atau dua orang lama', score: 1 },
+      { text: 'Ada alur kerja dasar, tetapi panduan tertulis belum lengkap', score: 2 },
+      { text: 'Alur jelas, terdokumentasi, dan staf baru cepat beradaptasi', score: 3 },
     ],
   },
 ]
 
 const consultingPillars = [
   {
-    icon: '🔍',
-    title: 'Technology & Architecture Audit',
-    desc: 'Evaluasi menyeluruh terhadap kode sumber, efisiensi database, kerentanan keamanan, dan hambatan bottleneck sistem Anda.',
+    kicker: 'Audit Operasional',
+    title: 'Evaluasi Sistem & Alur Kerja',
+    desc: 'Meninjau bagaimana staf bekerja di kasir, gudang, dan administrasi untuk menemukan titik hambatan, duplikasi input, dan celah ketidaksesuaian data.',
   },
   {
-    icon: '🗺️',
-    title: 'Digital Transformation Roadmap',
-    desc: 'Penyusunan rencana kerja strategis tahapan modernisasi sistem 1-3 tahun yang selaras dengan kapasitas anggaran dan target bisnis.',
+    kicker: 'Migrasi Sistem',
+    title: 'Pendampingan Perpindahan Sistem Lama',
+    desc: 'Merencanakan pembersihan data master, migrasi saldo awal stok, serta masa transisi dari pencatatan lama agar pelayanan harian tetap berjalan.',
   },
   {
-    icon: '⚡',
-    title: 'Legacy System Modernization',
-    desc: 'Migrasi aman dari aplikasi warisan lama ke arsitektur cloud modern tanpa mengganggu operasional harian yang sedang berjalan.',
+    kicker: 'Perencanaan',
+    title: 'Prioritas Pengembangan Bertahap',
+    desc: 'Menyusun urutan perbaikan yang realistis sesuai kapasitas tim dan anggaran—membedakan mana yang perlu dibeli, diperbaiki, atau dibangun sendiri.',
   },
   {
-    icon: '🤝',
-    title: 'CTO Advisory & Team Mentoring',
-    desc: 'Pendampingan langsung bagi pimpinan perusahaan dalam pengambilan keputusan teknologi, evaluasi vendor, dan standarisasi rekayasa internal.',
+    kicker: 'Pelatihan',
+    title: 'Dokumentasi & Pendampingan Staf',
+    desc: 'Menyusun panduan operasional praktis dan mendampingi tim di lapangan agar sistem benar-benar dipakai secara konsisten.',
   },
 ]
 
 const ConsultingPage: React.FC = () => {
-  const { userConsent } = useAds()
-
-  // Interactive Digital Maturity Quiz State
-  const [answers, setAnswers] = useState<{ [key: string]: number }>({
-    infra: 10,
-    data: 10,
-    automation: 10,
+  const [answers, setAnswers] = useState<Record<string, number>>({
+    data: 1,
+    backup: 1,
+    team: 1,
   })
 
-  // 30-Min Discovery Meeting Scheduler
   const [booking, setBooking] = useState({
     name: '',
     company: '',
     preferredDate: '',
     preferredTime: '10:00 WIB',
-    topic: 'Tech Audit & Strategic Consulting',
+    notes: '',
   })
-  const [bookingSent, setBookingSent] = useState(false)
 
-  const totalScore = (answers.infra || 0) + (answers.data || 0) + (answers.automation || 0)
-  const scorePercent = Math.round((totalScore / 90) * 100)
+  const totalScore = (answers.data || 1) + (answers.backup || 1) + (answers.team || 1)
 
-  let maturityLevel = 'Fase Awal (Perlu Fondasi Digital)'
-  let recommendation = 'Prioritaskan migrasi database terpusat dan setup cloud hosting terkelola untuk mencegah risiko kehilangan data.'
-  if (scorePercent > 75) {
-    maturityLevel = 'Modern & Siap Skala Enterprise'
-    recommendation = 'Fokus pada integrasi AI prediktif, optimasi efisiensi biaya cloud, dan ekspansi multi-platform.'
-  } else if (scorePercent > 45) {
-    maturityLevel = 'Berkembang (Tahap Transisi)'
-    recommendation = 'Otomatisasi alur komunikasi pelanggan dan implementasikan caching layer untuk mempercepat performa sistem.'
+  let readinessLabel = 'Tahap Dasar — Perlu Fondasi Pencatatan'
+  let recommendation =
+    'Prioritaskan pemusatan data transaksi dan stok, penjadwalan backup otomatis, serta dokumentasi alur kerja inti agar operasional tidak bergantung pada satu perangkat atau satu orang.'
+
+  if (totalScore >= 8) {
+    readinessLabel = 'Siap Pengembangan Lanjut'
+    recommendation =
+      'Fondasi pencatatan dan tim Anda sudah tertata. Fokus berikutnya dapat diarahkan ke integrasi antar-sistem, pemantauan anomali data, atau ekspansi cabang.'
+  } else if (totalScore >= 5) {
+    readinessLabel = 'Tahap Transisi — Perlu Penyatuan Alur'
+    recommendation =
+      'Fokus pada penyatuan data antar-bagian, pembersihan data master, dan penyusunan panduan tertulis agar migrasi serta penambahan staf berjalan lebih mulus.'
   }
 
   const handleBookingSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    if (!booking.name) return
+    if (!booking.name.trim()) return
 
-    const waMsg = encodeURIComponent(
-      `Halo Tim Konsultan Kancio Development,\n\nSaya ingin konsultasi Tech Audit & Roadmap:\n- Nama: ${booking.name}\n- Perusahaan: ${booking.company || '-'}\n- Tanggal Pilihan: ${booking.preferredDate || 'Fleksibel'}\n- Waktu: ${booking.preferredTime}\n- Skor Audit: ${scorePercent}/100 (${maturityLevel})\n- Topik: ${booking.topic}`
+    const lines = [
+      'Halo tim Kancio,',
+      '',
+      'Saya ingin menjadwalkan sesi konsultasi & pendampingan implementasi:',
+      `- Nama: ${booking.name.trim()}`,
+      `- Usaha / Organisasi: ${booking.company.trim() || '-'}`,
+      `- Perkiraan Jadwal: ${booking.preferredDate || 'Fleksibel'} (${booking.preferredTime})`,
+      `- Kondisi Awal: ${readinessLabel}`,
+      booking.notes.trim() ? `- Catatan: ${booking.notes.trim()}` : '- Catatan: Ingin membahas penataan alur kerja & migrasi sistem.',
+    ]
+    window.open(
+      `https://wa.me/6282325600996?text=${encodeURIComponent(lines.join('\n'))}`,
+      '_blank',
+      'noopener,noreferrer'
     )
-    window.open(`https://wa.me/6282325600996?text=${waMsg}`, '_blank')
-    setBookingSent(true)
   }
 
   useSEO({
-    title: 'Digital Transformation & Tech Architecture Consulting - Kancio',
+    title: 'Konsultasi & Pendampingan Implementasi Sistem — Kancio',
     description:
-      'Layanan konsultasi arsitektur perangkat lunak, audit teknologi, modernisasi sistem warisan (legacy), dan advisory CTO independen.',
+      'Pendampingan evaluasi alur kerja, perencanaan migrasi dari sistem lama, penyusunan prioritas pengembangan, dan pelatihan staf operasional.',
     keywords:
-      'konsultan it indonesia, audit arsitektur software, digital transformation consulting, cto as a service, kancio consulting',
+      'konsultasi sistem bisnis, migrasi aplikasi, audit alur kerja operasional, pelatihan staf sistem, kancio',
     canonicalUrl: 'https://kancio.com/services/consulting',
   })
 
   return (
-    <div className="product-page services-page cyber-services-theme">
-      {/* ===== HERO ===== */}
-      <section className="services-hero">
-        <div className="services-hero__bg" />
-        <div className="services-grid-overlay" />
-
+    <main className="es-page">
+      {/* Hero */}
+      <section className="es-hero">
         <div className="container">
-          <div className="services-hero__content">
-            <div className="hero-badge-pill">
-              <span className="live-dot-cyan" />
-              <span>STRATEGIC IT ADVISORY &amp; ARCHITECTURE AUDIT</span>
-            </div>
+          <nav className="es-breadcrumb" aria-label="Breadcrumb">
+            <Link to="/">Beranda</Link>
+            <span aria-hidden="true">/</span>
+            <Link to="/services">Layanan</Link>
+            <span aria-hidden="true">/</span>
+            <span>Konsultasi &amp; Implementasi</span>
+          </nav>
 
-            <h1 className="services-hero__title">
-              Investasi Teknologi Tepat Sasaran <br />
-              <span className="text-gradient-cyan">Bebas Kendala Teknis &amp; Skalabilitas</span>
+          <div className="es-hero__inner">
+            <span className="section-kicker">Dukungan Implementasi · Konsultasi</span>
+            <h1 className="es-hero__title">
+              Menata alur kerja dan arsitektur sebelum menulis baris kode pertama.
             </h1>
-
-            <p className="services-hero__desc">
-              Kami mendampingi pimpinan bisnis dan tim teknologi dalam merancang roadmap digital, memilih arsitektur terbaik, dan memodernisasi sistem tanpa mengganggu kelangsungan operasional.
+            <p className="es-hero__desc">
+              Banyak proyek perangkat lunak tersendat bukan karena teknologinya, melainkan karena alur kerja dan proses migrasi staf belum siap. Kami mendampingi pemetaan kebutuhan hingga tim Anda benar-benar nyaman memakai sistem baru.
             </p>
-
-            <div className="services-hero__cta">
-              <a href="#audit" className="btn btn--primary btn--large cyber-btn-primary">
-                🧪 Coba Self-Audit Kematangan Digital <span className="btn__icon">→</span>
+            <div className="es-hero__actions">
+              <a href="#evaluasi" className="btn btn--primary btn--large">
+                Cek Kesiapan Sistem Anda
               </a>
-              <a href="#schedule" className="btn btn--secondary btn--large cyber-btn-secondary">
-                📅 Jadwalkan Sesi Konsultasi 30-Min
+              <a href="#diskusi" className="btn btn--secondary btn--large">
+                Jadwalkan Diskusi
               </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ===== ADVERTISEMENT ===== */}
-      <div className="content-break-ad">
-        <GoogleAdSense
-          userConsent={userConsent}
-          unitType="display"
-          variant="minimal"
-          adLabel="Advertisement"
-          showLoadingAnimation={true}
-          className="product-page-ad"
-        />
-      </div>
-
-      {/* ===== INTERACTIVE DIGITAL MATURITY & AUDIT ASSESSMENT ===== */}
-      <section className="section" id="audit" style={{ padding: '60px 0' }}>
+      {/* Evaluasi Mandiri */}
+      <section className="es-section es-section--alt" id="evaluasi">
         <div className="container">
-          <div className="section-header">
-            <div className="badge cyber-pulse-badge">Interactive Audit Gauge</div>
-            <h2>
-              Self-Assessment Kesiapan Digital Bisnis <br />
-              <span className="text-gradient-cyan">Dapatkan Skor Kematangan Sistem Anda</span>
-            </h2>
-            <p>Jawab 3 pertanyaan singkat untuk melihat skor kesiapan infrastruktur dan rekomendasi mitigasi risiko dari tim konsultan Kancio.</p>
+          <div className="es-section__header">
+            <span className="section-kicker">Evaluasi Singkat</span>
+            <h2>Gambaran kesiapan sistem operasional Anda saat ini.</h2>
+            <p>
+              Jawab tiga pertanyaan berikut untuk memetakan prioritas pembenahan yang paling relevan dengan kondisi usaha Anda.
+            </p>
           </div>
 
-          <div className="estimator-container glass-panel">
-            <div className="estimator-grid">
-              {/* Left Column: Quiz Questions */}
-              <div className="estimator-config">
+          <div className="es-workspace">
+            <div className="es-workspace__grid">
+              <div>
                 {auditQuestions.map((q) => (
-                  <div key={q.id} className="config-group" style={{ marginBottom: '14px' }}>
-                    <label className="config-lbl quiz-question-lbl">
-                      {q.question}
-                    </label>
-                    <div className="options-pill-grid" style={{ gridTemplateColumns: '1fr', marginTop: '6px' }}>
-                      {q.options.map((opt, idx) => (
+                  <div key={q.id} className="es-group">
+                    <span className="es-group__label">{q.question}</span>
+                    <div className="es-options es-options--stack">
+                      {q.options.map((opt) => (
                         <button
-                          key={idx}
-                          className={`opt-btn ${answers[q.id] === opt.score ? 'opt-btn--active' : ''}`}
+                          key={opt.text}
+                          type="button"
+                          className={`es-option-btn ${answers[q.id] === opt.score ? 'es-option-btn--active' : ''}`}
                           onClick={() => setAnswers({ ...answers, [q.id]: opt.score })}
                         >
                           {opt.text}
@@ -194,174 +183,147 @@ const ConsultingPage: React.FC = () => {
                 ))}
               </div>
 
-              {/* Right Column: Score Meter */}
-              <div className="estimator-output">
-                <div className="output-card glass-panel">
-                  <span className="output-tag">Hasil Evaluasi Kematangan Digital</span>
-
-                  <div className="output-timeline-box">
-                    <span className="lbl">Skor Kesiapan Infrastruktur:</span>
-                    <strong className="timeline-val text-gradient-cyan">
-                      {scorePercent} / 100
-                    </strong>
-                    <span className="sub">Level: {maturityLevel}</span>
-                  </div>
-
-                  <div className="deliverables-summary">
-                    <span className="deliv-title">Rekomendasi Roadmap Teknis:</span>
-                    <p className="quiz-recommendation-desc">
-                      {recommendation}
-                    </p>
-                  </div>
-
-                  <div className="output-cta-box">
-                    <a href="#schedule" className="btn btn--primary btn-block cyber-btn-primary">
-                      ⚡ Bahas Rencana Modernisasi Bersama Konsultan
-                    </a>
-                  </div>
+              <div className="es-summary">
+                <span className="es-summary__kicker">Ringkasan Kondisi</span>
+                <div className="es-summary__metric" style={{ fontSize: '1.45rem' }}>
+                  {readinessLabel}
                 </div>
+
+                <div className="es-summary__block">
+                  <span className="es-summary__block-title">Langkah awal yang disarankan</span>
+                  <p className="es-summary__sub" style={{ marginBottom: 0 }}>
+                    {recommendation}
+                  </p>
+                </div>
+
+                <p className="es-summary__note">
+                  Hasil ini dapat dijadikan bahan awal saat kita berdiskusi mengenai prioritas perbaikan di usaha Anda.
+                </p>
+
+                <a href="#diskusi" className="btn btn--primary" style={{ width: '100%' }}>
+                  Bahas Langkah Berikutnya
+                </a>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ===== 4 CONSULTING PILLARS ===== */}
-      <section className="section" style={{ padding: '60px 0' }}>
+      {/* Fokus Pendampingan */}
+      <section className="es-section">
         <div className="container">
-          <div className="section-header">
-            <div className="badge cyber-pulse-badge">Pilar Pendampingan</div>
-            <h2>Layanan Konsultasi Komprehensif</h2>
-            <p>Membantu perusahaan mengambil keputusan arsitektur dan investasi teknologi yang tepat.</p>
+          <div className="es-section__header">
+            <span className="section-kicker">Fokus Pendampingan</span>
+            <h2>Empat hal yang biasa kami bantu di lapangan.</h2>
           </div>
 
-          <div className="pillars-grid">
-            {consultingPillars.map((p, i) => (
-              <div key={i} className="pillar-card glass-panel">
-                <div className="pillar-header">
-                  <div className="pillar-icon-box" style={{ background: 'rgba(6, 182, 212, 0.15)' }}>
-                    {p.icon}
-                  </div>
-                  <span className="pillar-badge pillar-badge--cyan">Strategic</span>
-                </div>
-                <h3 className="pillar-title">{p.title}</h3>
-                <p className="pillar-desc">{p.desc}</p>
-              </div>
+          <div className="es-grid-2">
+            {consultingPillars.map((pillar) => (
+              <article key={pillar.title} className="es-card">
+                <span className="es-card__kicker">{pillar.kicker}</span>
+                <h3 className="es-card__title">{pillar.title}</h3>
+                <p className="es-card__desc" style={{ marginBottom: 0 }}>
+                  {pillar.desc}
+                </p>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ===== 30-MIN DISCOVERY CALL SCHEDULER ===== */}
-      <section className="section services-rfq-section" id="schedule">
+      {/* Jadwalkan Diskusi */}
+      <section className="es-section es-section--alt" id="diskusi">
         <div className="container">
-          <div className="rfq-card glass-panel">
-            <div className="rfq-grid">
-              <div className="rfq-intro">
-                <div className="badge cyber-pulse-badge">📅 Jadwalkan Sesi</div>
-                <h2>Konsultasikan Roadmap Teknologi Anda</h2>
-                <p>
-                  Diskusikan arsitektur dan hambatan teknis bisnis Anda langsung bersama Senior IT Consultant Kancio tanpa komitmen finansial di muka.
-                </p>
+          <div className="es-form-grid">
+            <div>
+              <span className="section-kicker">Jadwalkan Sesi</span>
+              <h2>Diskusikan kendala sistem atau rencana migrasi Anda.</h2>
+              <p>
+                Sesi awal berlangsung sekitar 30 menit melalui WhatsApp atau Google Meet untuk memahami konteks bisnis Anda sebelum menentukan bentuk pendampingan yang sesuai.
+              </p>
 
-                <div className="rfq-perks">
-                  <div className="perk-row">
-                    <span className="p-icon">🛡️</span>
-                    <div>
-                      <strong>Analisis Keamanan &amp; Skalabilitas</strong>
-                      <span>Identifikasi potensi bottleneck sebelum sistem mengalami downtime.</span>
-                    </div>
-                  </div>
-                  <div className="perk-row">
-                    <span className="p-icon">📋</span>
-                    <div>
-                      <strong>Rangkuman Rekomendasi Tertulis</strong>
-                      <span>Dapatkan checklist perbaikan konkret pasca sesi konsultasi.</span>
-                    </div>
-                  </div>
+              <div className="es-points">
+                <div className="es-point">
+                  <h4>Berangkat dari praktik nyata</h4>
+                  <p>Saran yang kami berikan disusun dari pengalaman langsung mendampingi operasional harian, bukan teori semata.</p>
+                </div>
+                <div className="es-point">
+                  <h4>Catatan rangkuman tertulis</h4>
+                  <p>Setelah diskusi, Anda akan menerima poin-poin langkah perbaikan yang dapat langsung ditindaklanjuti.</p>
                 </div>
               </div>
+            </div>
 
-              <div className="rfq-form-wrap">
-                {bookingSent ? (
-                  <div className="rfq-success-state animate-fade-in">
-                    <div className="success-emoji">🎉</div>
-                    <h3>Permintaan Jadwal Terkirim!</h3>
-                    <p>
-                      Kami telah mengarahkan Anda ke WhatsApp Kancio untuk konfirmasi link Google Meet sesi konsultasi strategis.
-                    </p>
-                    <button
-                      className="btn btn--secondary cyber-btn-secondary"
-                      onClick={() => setBookingSent(false)}
-                    >
-                      Pilih Jadwal Lain
-                    </button>
+            <div className="es-form-card">
+              <form onSubmit={handleBookingSubmit} className="es-form">
+                <div className="es-field">
+                  <label htmlFor="cons-name">Nama Anda</label>
+                  <input
+                    id="cons-name"
+                    type="text"
+                    required
+                    placeholder="Misalnya: Dian Prasetyo"
+                    value={booking.name}
+                    onChange={(e) => setBooking({ ...booking, name: e.target.value })}
+                  />
+                </div>
+
+                <div className="es-field">
+                  <label htmlFor="cons-company">Nama usaha / organisasi (opsional)</label>
+                  <input
+                    id="cons-company"
+                    type="text"
+                    placeholder="Misalnya: PT Surya Logistik"
+                    value={booking.company}
+                    onChange={(e) => setBooking({ ...booking, company: e.target.value })}
+                  />
+                </div>
+
+                <div className="es-form__row">
+                  <div className="es-field">
+                    <label htmlFor="cons-date">Pilihan tanggal (opsional)</label>
+                    <input
+                      id="cons-date"
+                      type="date"
+                      value={booking.preferredDate}
+                      onChange={(e) => setBooking({ ...booking, preferredDate: e.target.value })}
+                    />
                   </div>
-                ) : (
-                  <form onSubmit={handleBookingSubmit} className="rfq-form">
-                    <h3 className="form-heading">Formulir Booking Consulting Call</h3>
+                  <div className="es-field">
+                    <label htmlFor="cons-time">Waktu diskusi</label>
+                    <select
+                      id="cons-time"
+                      value={booking.preferredTime}
+                      onChange={(e) => setBooking({ ...booking, preferredTime: e.target.value })}
+                    >
+                      <option value="10:00 WIB">10:00 WIB</option>
+                      <option value="14:00 WIB">14:00 WIB</option>
+                      <option value="16:00 WIB">16:00 WIB</option>
+                      <option value="19:30 WIB">19:30 WIB</option>
+                    </select>
+                  </div>
+                </div>
 
-                    <div className="form-group">
-                      <label>Nama Lengkap</label>
-                      <input
-                        type="text"
-                        required
-                        placeholder="Contoh: Dian Prasetyo"
-                        value={booking.name}
-                        onChange={(e) => setBooking({ ...booking, name: e.target.value })}
-                      />
-                    </div>
+                <div className="es-field">
+                  <label htmlFor="cons-notes">Topik utama yang ingin dibahas (opsional)</label>
+                  <textarea
+                    id="cons-notes"
+                    rows={3}
+                    placeholder="Contoh: Kami ingin memindahkan pencatatan stok dari Excel ke sistem terpusat tanpa mengganggu operasional."
+                    value={booking.notes}
+                    onChange={(e) => setBooking({ ...booking, notes: e.target.value })}
+                  />
+                </div>
 
-                    <div className="form-group">
-                      <label>Nama Perusahaan</label>
-                      <input
-                        type="text"
-                        placeholder="Contoh: PT Surya Logistik"
-                        value={booking.company}
-                        onChange={(e) => setBooking({ ...booking, company: e.target.value })}
-                      />
-                    </div>
-
-                    <div className="form-row">
-                      <div className="form-group">
-                        <label>Pilihan Hari / Tanggal</label>
-                        <input
-                          type="date"
-                          value={booking.preferredDate}
-                          onChange={(e) =>
-                            setBooking({ ...booking, preferredDate: e.target.value })
-                          }
-                        />
-                      </div>
-
-                      <div className="form-group">
-                        <label>Waktu Pertemuan</label>
-                        <select
-                          value={booking.preferredTime}
-                          onChange={(e) =>
-                            setBooking({ ...booking, preferredTime: e.target.value })
-                          }
-                        >
-                          <option value="10:00 WIB">10:00 WIB (Pagi)</option>
-                          <option value="14:00 WIB">14:00 WIB (Siang)</option>
-                          <option value="16:00 WIB">16:00 WIB (Sore)</option>
-                          <option value="19:30 WIB">19:30 WIB (Malam)</option>
-                        </select>
-                      </div>
-                    </div>
-
-                    <button type="submit" className="btn btn--primary btn-block cyber-btn-primary">
-                      ⚡ Jadwalkan Sesi via WhatsApp &amp; Google Meet
-                    </button>
-                  </form>
-                )}
-              </div>
+                <button type="submit" className="btn btn--primary" style={{ width: '100%' }}>
+                  Lanjutkan ke WhatsApp Kancio ↗
+                </button>
+              </form>
             </div>
           </div>
         </div>
       </section>
-
-    </div>
+    </main>
   )
 }
 

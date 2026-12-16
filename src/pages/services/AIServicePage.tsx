@@ -1,253 +1,211 @@
 import React, { useState } from 'react'
-
-import GoogleAdSense from '../../components/GoogleAdSense'
-import { useAds } from '../../hooks/useAds'
+import { Link } from 'react-router-dom'
 import { useSEO } from '../../hooks/useSEO'
-import './ServicePage.css'
+import './EditorialServicePage.css'
 
 const aiCapabilities = [
   {
-    icon: '💬',
-    title: 'Contextual AI Chatbot & Agent',
-    desc: 'Asisten pintar terintegrasi WhatsApp & Web yang memahami konteks SOP perusahaan, katalog produk, dan histori interaksi pelanggan.',
+    kicker: 'Dokumen & Input',
+    title: 'Pembacaan Faktur & Nota (OCR)',
+    desc: 'Membantu mengubah foto faktur pembelian, nota supplier, atau dokumen rutin menjadi draf data terstruktur yang siap diperiksa staf sebelum disimpan.',
   },
   {
-    icon: '📄',
-    title: 'Intelligent OCR & Document Extraction',
-    desc: 'Ekstraksi otomatis struk nota, faktur pajak, KTP, dan resep obat dengan akurasi tinggi dan validasi otomatis ke database ERP.',
+    kicker: 'Pengawasan Harga',
+    title: 'Deteksi Perubahan Harga Beli',
+    desc: 'Membandingkan harga beli baru dari supplier terhadap riwayat faktur sebelumnya agar lonjakan harga yang tidak biasa segera terlihat oleh pemilik.',
   },
   {
-    icon: '🛡️',
-    title: 'Real-Time Anomaly & Fraud Detection',
-    desc: 'Audit otomatis transaksi anomali, deteksi markup harga mencurigakan, dan monitoring pola belanja tidak wajar secara instan.',
+    kicker: 'Layanan Informasi',
+    title: 'Asisten Informasi Pelanggan',
+    desc: 'Menjawab pertanyaan umum pelanggan melalui WhatsApp atau web berdasarkan katalog produk dan ketentuan layanan yang Anda tentukan sendiri.',
   },
   {
-    icon: '🔍',
-    title: 'Custom Vector Search & Semantic RAG',
-    desc: 'Pencarian dokumen dan arsip internal berbasis makna (semantic search) menggunakan embedding dan Retrieval-Augmented Generation (RAG).',
+    kicker: 'Arsip Internal',
+    title: 'Pencarian Dokumen & SOP',
+    desc: 'Memudahkan staf mencari panduan kerja, kebijakan internal, atau arsip catatan lama tanpa harus membuka puluhan berkas secara manual.',
   },
   {
-    icon: '📈',
-    title: 'Predictive Demand & Stock Forecasting',
-    desc: 'Model prediksi kebutuhan stok dan tren penjualan untuk meminimalkan deadstock dan kehabisan barang di masa mendatang.',
+    kicker: 'Persediaan',
+    title: 'Analisis Pola Permintaan Stok',
+    desc: 'Merangkum pergerakan barang dari riwayat penjualan sebagai bahan pertimbangan saat menyusun daftar pembelian ulang.',
   },
   {
-    icon: '⚡',
-    title: 'Autonomous Workflow Automation',
-    desc: 'Otomatisasi pengiriman laporan harian, penagihan piutang via WhatsApp, dan sinkronisasi data antar sistem tanpa campur tangan manual.',
+    kicker: 'Administrasi',
+    title: 'Otomasi Tugas Rutin',
+    desc: 'Menyusun ringkasan laporan harian, pengingat jatuh tempo, atau pengecekan kelengkapan data agar pekerjaan administratif tidak menumpuk.',
   },
 ]
 
-const aiSimulations = [
-  {
-    id: 'ocr',
-    title: '📄 Scan OCR Nota & Struk',
-    inputDesc: 'Gambar Struk Belanja Retail (Input Simulasi):',
-    inputSample: '[Foto Nota Pembelian Toko Maju Jaya: 2x Paracetamol @15.000, 1x Amoxicillin @28.000. Total Rp 58.000]',
-    outputData: {
-      status: '✅ Berhasil Diekstrak (Akurasi 99.4%)',
-      supplier: 'Toko Maju Jaya',
-      items: [
-        { name: 'Paracetamol 500mg', qty: 2, price: 15000, subtotal: 30000 },
-        { name: 'Amoxicillin 500mg', qty: 1, price: 28000, subtotal: 28000 },
-      ],
-      grandTotal: 'Rp 58.000',
-      action: 'Otomatis Masuk Buku Kas & Update Stok ERP',
-    },
-  },
-  {
-    id: 'bot',
-    title: '💬 AI Customer Support (WhatsApp)',
-    inputDesc: 'Pesan Masuk dari Pelanggan:',
-    inputSample: '"Halo min, apakah obat Cefixime 100mg masih ada stoknya dan berapa harganya?"',
-    outputData: {
-      status: '🤖 Respon Instan (0.8 Detik)',
-      reply:
-        '"Halo Kak! Obat Cefixime 100mg tersedia di Apotek Kancio (Stok: 24 Strip) dengan harga Rp 35.000/strip. Apakah ingin direservasi untuk diambil langsung via Click & Collect?"',
-      intent: 'Cek Stok & Harga Obat',
-      sentiment: 'Positif / Tertarik Membeli',
-    },
-  },
+const workflowExamples = [
   {
     id: 'anomaly',
-    title: '🛡️ Audit Markup & Anomali HPP',
-    inputDesc: 'Data Faktur Masuk dari PBF Supplier:',
-    inputSample: 'Faktur PBF ABC: Betahistine 6mg naik dari Rp 18.000 menjadi Rp 24.500 (+36.1%)',
-    outputData: {
-      status: '⚠️ Peringatan Anomali Terdeteksi!',
-      alert: 'Kenaikan HPP Melebihi Batas Toleransi (+36.1% vs Rata-rata Pasar)',
-      recommendation: 'Tahan pembayaran faktur sementara & rekomendasikan PBF alternatif XYZ (Rp 18.500)',
-      potentialSavings: 'Rp 1.200.000 / Bulan',
-    },
+    label: 'Deteksi Harga Beli PBF',
+    context: 'Contoh alur pemeriksaan faktur masuk di operasional apotek:',
+    inputTitle: 'Data faktur yang masuk',
+    inputSample:
+      'Faktur pembelian mencatat item Betahistine 6mg seharga Rp 24.500/box. Riwayat 3 faktur terakhir dari PBF tercatat di kisaran Rp 18.000–Rp 18.500/box.',
+    processTitle: 'Yang dilakukan sistem',
+    processSteps: [
+      'Membandingkan harga satuan pada draf faktur terhadap riwayat pembelian sebelumnya.',
+      'Menandai item yang melampaui batas selisih wajar sebelum faktur disetujui masuk stok.',
+      'Menampilkan catatan perbandingan supplier lain yang pernah digunakan.',
+    ],
+    outputSummary: 'Pemilik mendapat tanda peringatan sebelum menyetujui faktur, bukan baru menyadari perubahan harga di akhir bulan.',
+  },
+  {
+    id: 'ocr',
+    label: 'Pembacaan Nota & Faktur (OCR)',
+    context: 'Contoh alur ekstraksi data dari foto dokumen pembelian:',
+    inputTitle: 'Dokumen yang diunggah staf',
+    inputSample:
+      'Foto faktur pembelian dari distributor berisi nama supplier, nomor faktur, daftar item obat, jumlah, dan harga satuan.',
+    processTitle: 'Yang dilakukan sistem',
+    processSteps: [
+      'Membaca teks tabel pada gambar menjadi baris item terstruktur.',
+      'Mencocokkan nama item dengan master produk yang sudah ada di database.',
+      'Menyajikan draf untuk ditinjau dan dikonfirmasi staf sebelum masuk kartu stok.',
+    ],
+    outputSummary: 'Mengurangi waktu ketik ulang manual sambil tetap mempertahankan pemeriksaan manusia sebelum data disimpan.',
+  },
+  {
+    id: 'assistant',
+    label: 'Asisten Informasi Operasional',
+    context: 'Contoh alur respons pertanyaan rutin pelanggan atau staf:',
+    inputTitle: 'Pertanyaan yang masuk',
+    inputSample:
+      '"Apakah apotek buka sampai malam, dan bagaimana cara mengecek ketersediaan obat sebelum datang?"',
+    processTitle: 'Yang dilakukan sistem',
+    processSteps: [
+      'Mengambil jawaban hanya dari dokumen jam operasional dan panduan resmi yang telah disetujui.',
+      'Mengarahkan pertanyaan di luar cakupan (seperti konsultasi klinis) langsung ke apoteker atau staf.',
+      'Mencatat riwayat pertanyaan yang paling sering muncul untuk perbaikan panduan.',
+    ],
+    outputSummary: 'Pertanyaan berulang terjawab konsisten, sementara keputusan medis dan kasus khusus tetap ditangani staf.',
   },
 ]
 
 const AIServicePage: React.FC = () => {
-  const { userConsent } = useAds()
-  const [activeSim, setActiveSim] = useState(0)
-
-  // Booking Meeting
+  const [activeExample, setActiveExample] = useState(0)
   const [booking, setBooking] = useState({
     name: '',
     company: '',
     preferredDate: '',
     preferredTime: '14:00 WIB',
-    topic: 'Integrasi AI & Otomasi Bisnis',
+    notes: '',
   })
-  const [bookingSent, setBookingSent] = useState(false)
+
+  const example = workflowExamples[activeExample]
 
   const handleBookingSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    if (!booking.name) return
+    if (!booking.name.trim()) return
 
-    const waMsg = encodeURIComponent(
-      `Halo Tim AI Kancio Development,\n\nSaya ingin konsultasi AI Integration & Automation:\n- Nama: ${booking.name}\n- Perusahaan: ${booking.company || '-'}\n- Tanggal Pilihan: ${booking.preferredDate || 'Fleksibel'}\n- Waktu: ${booking.preferredTime}\n- Topik Diskusi: ${booking.topic}`
+    const lines = [
+      'Halo tim Kancio,',
+      '',
+      'Saya ingin berdiskusi mengenai integrasi AI untuk operasional bisnis:',
+      `- Nama: ${booking.name.trim()}`,
+      `- Usaha / Organisasi: ${booking.company.trim() || '-'}`,
+      `- Perkiraan Jadwal: ${booking.preferredDate || 'Fleksibel'} (${booking.preferredTime})`,
+      booking.notes.trim() ? `- Kebutuhan: ${booking.notes.trim()}` : '- Kebutuhan: Evaluasi alur kerja yang dapat dibantu AI.',
+    ]
+    window.open(
+      `https://wa.me/6282325600996?text=${encodeURIComponent(lines.join('\n'))}`,
+      '_blank',
+      'noopener,noreferrer'
     )
-    window.open(`https://wa.me/6282325600996?text=${waMsg}`, '_blank')
-    setBookingSent(true)
   }
 
   useSEO({
-    title: 'AI Integration & Intelligent Automation Services - Kancio',
+    title: 'Integrasi AI Praktis untuk Operasional Bisnis — Kancio',
     description:
-      'Layanan integrasi AI untuk otomatisasi operasional bisnis: Chatbot WhatsApp pintar, OCR ekstraksi dokumen otomatis, deteksi anomali data, dan RAG semantic search.',
+      'Layanan integrasi AI praktis dari Kancio: pembacaan dokumen faktur (OCR), deteksi perubahan harga beli yang tidak biasa, pencarian dokumen internal, dan asisten informasi operasional.',
     keywords:
-      'jasa integrasi ai, chatbot whatsapp ai, ai ocr nota struk, ai anomaly detection, konsultan ai indonesia, kancio ai integration',
+      'integrasi ai praktis, ocr faktur, deteksi anomali harga beli, asisten whatsapp operasional, kancio',
     canonicalUrl: 'https://kancio.com/services/ai-integration',
   })
 
-  const sim = aiSimulations[activeSim]
-
   return (
-    <div className="product-page services-page cyber-services-theme">
-      {/* ===== HERO ===== */}
-      <section className="services-hero">
-        <div className="services-hero__bg" />
-        <div className="services-grid-overlay" />
-
+    <main className="es-page">
+      {/* Hero */}
+      <section className="es-hero">
         <div className="container">
-          <div className="services-hero__content">
-            <div className="hero-badge-pill">
-              <span className="live-dot-cyan" />
-              <span>AI INTEGRATION &amp; WORKFLOW AUTOMATION</span>
-            </div>
+          <nav className="es-breadcrumb" aria-label="Breadcrumb">
+            <Link to="/">Beranda</Link>
+            <span aria-hidden="true">/</span>
+            <Link to="/services">Layanan</Link>
+            <span aria-hidden="true">/</span>
+            <span>Integrasi AI Praktis</span>
+          </nav>
 
-            <h1 className="services-hero__title">
-              Otomasi Cerdas Bisnis Anda <br />
-              <span className="text-gradient-cyan">Dengan Kecerdasan Buatan Terapan</span>
+          <div className="es-hero__inner">
+            <span className="section-kicker">Kapabilitas Rekayasa · Integrasi AI</span>
+            <h1 className="es-hero__title">
+              Menerapkan AI hanya pada bagian pekerjaan yang manfaatnya konkret.
             </h1>
-
-            <p className="services-hero__desc">
-              Tingkatkan efisiensi kerja tim Anda hingga 10x lipat dengan AI yang memahami dokumen, merespon pelanggan secara kontekstual 24 jam, dan mengaudit data operasional tanpa henti.
+            <p className="es-hero__desc">
+              Kami tidak memasang AI sebagai hiasan tampilan. Kami menggunakannya untuk membantu tugas spesifik yang menyita waktu—seperti membaca faktur pembelian, menandai lonjakan harga supplier, dan menjawab pertanyaan rutin berdasarkan data Anda.
             </p>
-
-            <div className="services-hero__cta">
-              <a href="#ai-sim" className="btn btn--primary btn--large cyber-btn-primary">
-                🧪 Coba Live AI Simulator <span className="btn__icon">→</span>
+            <div className="es-hero__actions">
+              <a href="#contoh-alur" className="btn btn--primary btn--large">
+                Lihat Contoh Alur Kerja
               </a>
-              <a href="#schedule" className="btn btn--secondary btn--large cyber-btn-secondary">
-                📅 Jadwalkan 30-Min AI Discovery Call
+              <a href="#diskusi" className="btn btn--secondary btn--large">
+                Diskusikan Kebutuhan Anda
               </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ===== ADVERTISEMENT ===== */}
-      <div className="content-break-ad">
-        <GoogleAdSense
-          userConsent={userConsent}
-          unitType="display"
-          variant="minimal"
-          adLabel="Advertisement"
-          showLoadingAnimation={true}
-          className="product-page-ad"
-        />
-      </div>
-
-      {/* ===== INTERACTIVE LIVE AI SIMULATOR ===== */}
-      <section className="section" id="ai-sim" style={{ padding: '60px 0' }}>
+      {/* Contoh Alur Kerja */}
+      <section className="es-section es-section--alt" id="contoh-alur">
         <div className="container">
-          <div className="section-header">
-            <div className="badge cyber-pulse-badge">Live AI Simulator</div>
-            <h2>
-              Uji Cara Kerja AI Dalam Bisnis Nyata <br />
-              <span className="text-gradient-cyan">Simulasi Ekstraksi, Chatbot &amp; Audit Anomali</span>
-            </h2>
-            <p>Pilih modul AI di bawah untuk melihat proses input dan hasil inferensi AI secara langsung.</p>
+          <div className="es-section__header">
+            <span className="section-kicker">Ilustrasi Alur Kerja</span>
+            <h2>Bagaimana AI bekerja berdampingan dengan staf Anda.</h2>
+            <p>
+              Pilih skenario di bawah untuk melihat contoh input, proses yang dijalankan sistem, dan peran verifikasi manusia sebelum data disimpan.
+            </p>
           </div>
 
-          <div className="estimator-container glass-panel">
-            {/* Simulation Tabs */}
-            <div className="solution-filter-tabs glass-panel" style={{ margin: '0 auto 24px', display: 'flex' }}>
-              {aiSimulations.map((item, idx) => (
+          <div className="es-workspace">
+            <div className="es-tabs" role="tablist" aria-label="Contoh skenario penerapan AI">
+              {workflowExamples.map((item, idx) => (
                 <button
                   key={item.id}
-                  className={`filter-tab ${idx === activeSim ? 'filter-tab--active' : ''}`}
-                  onClick={() => setActiveSim(idx)}
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === activeExample}
+                  className={`es-tab ${idx === activeExample ? 'es-tab--active' : ''}`}
+                  onClick={() => setActiveExample(idx)}
                 >
-                  {item.title}
+                  {item.label}
                 </button>
               ))}
             </div>
 
-            <div className="estimator-grid">
-              {/* Left Column: Sample Input */}
-              <div className="estimator-config">
-                <h3 className="config-title">1. Input Data Operasional</h3>
-                <span className="config-lbl">{sim.inputDesc}</span>
-                <div className="sim-sample-input">
-                  {sim.inputSample}
-                </div>
-
-                <div style={{ marginTop: '16px' }}>
-                  <span className="config-lbl">Kecepatan Inferensi Model:</span>
-                  <div style={{ color: '#10b981', fontSize: '0.85rem', fontWeight: '700', marginTop: '4px' }}>
-                    ⚡ Sub-Second Latency (0.4 - 0.9 Detik)
-                  </div>
-                </div>
+            <div className="es-workspace__grid">
+              <div>
+                <p className="es-card__desc" style={{ marginBottom: '1rem' }}>
+                  {example.context}
+                </p>
+                <span className="es-group__label">{example.inputTitle}</span>
+                <div className="es-sample-box">{example.inputSample}</div>
               </div>
 
-              {/* Right Column: AI Output */}
-              <div className="estimator-output">
-                <div className="output-card glass-panel">
-                  <span className="output-tag">Hasil Inferensi &amp; Ekstraksi AI</span>
-
-                  <div className="output-timeline-box">
-                    <span className="lbl">Status Pipeline:</span>
-                    <strong className="timeline-val text-gradient-cyan" style={{ fontSize: '1.15rem' }}>
-                      {sim.outputData.status}
-                    </strong>
-                  </div>
-
-                  {activeSim === 0 && (
-                    <div className="sim-output-details">
-                      <p><strong>Supplier:</strong> {sim.outputData.supplier}</p>
-                      <p><strong>Items Terdeteksi:</strong> 2 Produk ({sim.outputData.grandTotal})</p>
-                      <p style={{ color: '#0284c7', fontWeight: '600' }}>✓ {sim.outputData.action}</p>
-                    </div>
-                  )}
-
-                  {activeSim === 1 && (
-                    <div className="sim-output-details">
-                      <p><strong>Respon Bot:</strong> {sim.outputData.reply}</p>
-                      <p><strong>Klasifikasi Intent:</strong> <span style={{ color: '#059669', fontWeight: '600' }}>{sim.outputData.intent}</span></p>
-                    </div>
-                  )}
-
-                  {activeSim === 2 && (
-                    <div className="sim-output-details">
-                      <p style={{ color: '#dc2626' }}><strong>Peringatan:</strong> {sim.outputData.alert}</p>
-                      <p><strong>Rekomendasi:</strong> {sim.outputData.recommendation}</p>
-                      <p style={{ color: '#059669', fontWeight: '600' }}><strong>Potensi Efisiensi:</strong> {sim.outputData.potentialSavings}</p>
-                    </div>
-                  )}
-
-                  <div className="output-cta-box">
-                    <a href="#schedule" className="btn btn--primary btn-block cyber-btn-primary">
-                      ⚡ Integrasikan AI Ini ke Sistem Anda
-                    </a>
-                  </div>
+              <div className="es-summary">
+                <span className="es-summary__kicker">{example.processTitle}</span>
+                <ul className="es-list" style={{ marginTop: '0.75rem' }}>
+                  {example.processSteps.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ul>
+                <div className="es-summary__block">
+                  <span className="es-summary__block-title">Manfaat operasional</span>
+                  <p className="es-summary__sub" style={{ marginBottom: 0 }}>
+                    {example.outputSummary}
+                  </p>
                 </div>
               </div>
             </div>
@@ -255,142 +213,124 @@ const AIServicePage: React.FC = () => {
         </div>
       </section>
 
-      {/* ===== 6 CORE AI CAPABILITIES ===== */}
-      <section className="section" style={{ padding: '60px 0' }}>
+      {/* Ruang Lingkup */}
+      <section className="es-section">
         <div className="container">
-          <div className="section-header">
-            <div className="badge cyber-pulse-badge">Fitur &amp; Kemampuan AI</div>
-            <h2>Kecerdasan Buatan Siap Pakai Untuk Bisnis</h2>
-            <p>Solusi AI yang dirancang khusus untuk meningkatkan omzet dan memangkas waktu kerja manual.</p>
+          <div className="es-section__header">
+            <span className="section-kicker">Cakupan Implementasi</span>
+            <h2>Enam area penerapan yang paling sering dibutuhkan.</h2>
+            <p>
+              Setiap implementasi dirancang dengan batas tanggung jawab yang jelas dan selalu menyertakan jejak audit agar hasil sistem bisa diperiksa kembali.
+            </p>
           </div>
 
-          <div className="pillars-grid">
-            {aiCapabilities.map((cap, i) => (
-              <div key={i} className="pillar-card glass-panel">
-                <div className="pillar-header">
-                  <div className="pillar-icon-box" style={{ background: 'rgba(6, 182, 212, 0.15)' }}>
-                    {cap.icon}
-                  </div>
-                  <span className="pillar-badge pillar-badge--cyan">AI-Powered</span>
-                </div>
-                <h3 className="pillar-title">{cap.title}</h3>
-                <p className="pillar-desc">{cap.desc}</p>
-              </div>
+          <div className="es-grid-3">
+            {aiCapabilities.map((cap) => (
+              <article key={cap.title} className="es-card">
+                <span className="es-card__kicker">{cap.kicker}</span>
+                <h3 className="es-card__title">{cap.title}</h3>
+                <p className="es-card__desc" style={{ marginBottom: 0 }}>
+                  {cap.desc}
+                </p>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ===== 30-MIN DISCOVERY CALL SCHEDULER ===== */}
-      <section className="section services-rfq-section" id="schedule">
+      {/* Diskusi */}
+      <section className="es-section es-section--alt" id="diskusi">
         <div className="container">
-          <div className="rfq-card glass-panel">
-            <div className="rfq-grid">
-              <div className="rfq-intro">
-                <div className="badge cyber-pulse-badge">📅 Jadwalkan Sesi</div>
-                <h2>Konsultasi AI Integration Bersama Expert</h2>
-                <p>
-                  Diskusikan alur kerja manual yang ingin Anda otomatisasi. Tim kami akan menyiapkan live POC (Proof of Concept) dan estimasi implementasi.
-                </p>
+          <div className="es-form-grid">
+            <div>
+              <span className="section-kicker">Evaluasi Kelayakan</span>
+              <h2>Periksa apakah pekerjaan Anda memang membutuhkan AI.</h2>
+              <p>
+                Dalam banyak kasus, persoalan operasional bisa diselesaikan lebih cepat dan lebih murah dengan aturan sistem biasa. Kami akan menyampaikan secara jujur mana yang layak dibantu AI dan mana yang tidak.
+              </p>
 
-                <div className="rfq-perks">
-                  <div className="perk-row">
-                    <span className="p-icon">🤖</span>
-                    <div>
-                      <strong>Analisis Kelayakan Model AI</strong>
-                      <span>Ketahui model LLM / OCR yang paling efisien dan hemat biaya untuk bisnis Anda.</span>
-                    </div>
-                  </div>
-                  <div className="perk-row">
-                    <span className="p-icon">🔒</span>
-                    <div>
-                      <strong>Privasi Data Perusahaan Terjamin</strong>
-                      <span>Data bisnis Anda tidak pernah digunakan untuk melatih model publik.</span>
-                    </div>
-                  </div>
+              <div className="es-points">
+                <div className="es-point">
+                  <h4>Mulai dari uji coba kecil</h4>
+                  <p>Kami menyarankan validasi pada satu jenis dokumen atau satu alur kerja terlebih dahulu sebelum diperluas.</p>
+                </div>
+                <div className="es-point">
+                  <h4>Kontrol data tetap di tangan Anda</h4>
+                  <p>Data operasional dikelola sesuai kebijakan privasi dan tidak dipakai untuk melatih model publik.</p>
                 </div>
               </div>
+            </div>
 
-              <div className="rfq-form-wrap">
-                {bookingSent ? (
-                  <div className="rfq-success-state animate-fade-in">
-                    <div className="success-emoji">🎉</div>
-                    <h3>Permintaan Jadwal Terkirim!</h3>
-                    <p>
-                      Kami telah mengarahkan Anda ke WhatsApp Kancio untuk konfirmasi link Google Meet sesi konsultasi AI.
-                    </p>
-                    <button
-                      className="btn btn--secondary cyber-btn-secondary"
-                      onClick={() => setBookingSent(false)}
-                    >
-                      Jadwalkan Sesi Lain
-                    </button>
+            <div className="es-form-card">
+              <form onSubmit={handleBookingSubmit} className="es-form">
+                <div className="es-field">
+                  <label htmlFor="ai-name">Nama Anda</label>
+                  <input
+                    id="ai-name"
+                    type="text"
+                    required
+                    placeholder="Misalnya: Farhan Pratama"
+                    value={booking.name}
+                    onChange={(e) => setBooking({ ...booking, name: e.target.value })}
+                  />
+                </div>
+
+                <div className="es-field">
+                  <label htmlFor="ai-company">Nama usaha / organisasi (opsional)</label>
+                  <input
+                    id="ai-company"
+                    type="text"
+                    placeholder="Misalnya: PT Retail Sinergi"
+                    value={booking.company}
+                    onChange={(e) => setBooking({ ...booking, company: e.target.value })}
+                  />
+                </div>
+
+                <div className="es-form__row">
+                  <div className="es-field">
+                    <label htmlFor="ai-date">Pilihan tanggal (opsional)</label>
+                    <input
+                      id="ai-date"
+                      type="date"
+                      value={booking.preferredDate}
+                      onChange={(e) => setBooking({ ...booking, preferredDate: e.target.value })}
+                    />
                   </div>
-                ) : (
-                  <form onSubmit={handleBookingSubmit} className="rfq-form">
-                    <h3 className="form-heading">Formulir Booking AI Discovery Call</h3>
+                  <div className="es-field">
+                    <label htmlFor="ai-time">Waktu diskusi</label>
+                    <select
+                      id="ai-time"
+                      value={booking.preferredTime}
+                      onChange={(e) => setBooking({ ...booking, preferredTime: e.target.value })}
+                    >
+                      <option value="10:00 WIB">10:00 WIB</option>
+                      <option value="14:00 WIB">14:00 WIB</option>
+                      <option value="16:00 WIB">16:00 WIB</option>
+                      <option value="19:30 WIB">19:30 WIB</option>
+                    </select>
+                  </div>
+                </div>
 
-                    <div className="form-group">
-                      <label>Nama Lengkap</label>
-                      <input
-                        type="text"
-                        required
-                        placeholder="Contoh: Farhan Pratama"
-                        value={booking.name}
-                        onChange={(e) => setBooking({ ...booking, name: e.target.value })}
-                      />
-                    </div>
+                <div className="es-field">
+                  <label htmlFor="ai-notes">Pekerjaan yang ingin dibantu (opsional)</label>
+                  <textarea
+                    id="ai-notes"
+                    rows={3}
+                    placeholder="Contoh: Kami menerima puluhan faktur supplier setiap minggu dan ingin mempercepat input serta cek harga."
+                    value={booking.notes}
+                    onChange={(e) => setBooking({ ...booking, notes: e.target.value })}
+                  />
+                </div>
 
-                    <div className="form-group">
-                      <label>Perusahaan / Bisnis</label>
-                      <input
-                        type="text"
-                        placeholder="Contoh: PT Retail Sinergi"
-                        value={booking.company}
-                        onChange={(e) => setBooking({ ...booking, company: e.target.value })}
-                      />
-                    </div>
-
-                    <div className="form-row">
-                      <div className="form-group">
-                        <label>Pilihan Hari / Tanggal</label>
-                        <input
-                          type="date"
-                          value={booking.preferredDate}
-                          onChange={(e) =>
-                            setBooking({ ...booking, preferredDate: e.target.value })
-                          }
-                        />
-                      </div>
-
-                      <div className="form-group">
-                        <label>Waktu Pertemuan</label>
-                        <select
-                          value={booking.preferredTime}
-                          onChange={(e) =>
-                            setBooking({ ...booking, preferredTime: e.target.value })
-                          }
-                        >
-                          <option value="10:00 WIB">10:00 WIB (Pagi)</option>
-                          <option value="14:00 WIB">14:00 WIB (Siang)</option>
-                          <option value="16:00 WIB">16:00 WIB (Sore)</option>
-                          <option value="19:30 WIB">19:30 WIB (Malam)</option>
-                        </select>
-                      </div>
-                    </div>
-
-                    <button type="submit" className="btn btn--primary btn-block cyber-btn-primary">
-                      ⚡ Jadwalkan Sesi via WhatsApp &amp; Google Meet
-                    </button>
-                  </form>
-                )}
-              </div>
+                <button type="submit" className="btn btn--primary" style={{ width: '100%' }}>
+                  Lanjutkan ke WhatsApp Kancio ↗
+                </button>
+              </form>
             </div>
           </div>
         </div>
       </section>
-
-    </div>
+    </main>
   )
 }
 

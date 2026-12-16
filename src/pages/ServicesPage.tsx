@@ -1,19 +1,12 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-
-import GoogleAdSense from '../components/GoogleAdSense'
-import { useAds } from '../hooks/useAds'
 import { useSEO } from '../hooks/useSEO'
-import './services/ServicePage.css'
+import './services/EditorialServicePage.css'
 
 interface ServicePillar {
   id: string
+  tier: string
   title: string
-  tagline: string
-  icon: string
-  badge: string
-  badgeColor: string
-  gradient: string
   description: string
   deliverables: string[]
   idealFor: string
@@ -23,78 +16,66 @@ interface ServicePillar {
 const servicePillars: ServicePillar[] = [
   {
     id: 'custom-solutions',
-    title: 'Custom Digital Solutions & Enterprise Apps',
-    tagline: 'Aplikasi Web, Mobile & Desktop Skalabilitas Tinggi',
-    icon: '🚀',
-    badge: 'Core Service',
-    badgeColor: 'indigo',
-    gradient: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
+    tier: 'Layanan Rekayasa',
+    title: 'Pengembangan Perangkat Lunak Kustom',
     description:
-      'Kami merancang dan membangun aplikasi kustom yang disesuaikan secara presisi dengan alur bisnis unik Anda — dari arsitektur backend andal, database terdistribusi, hingga antarmuka pengguna responsif.',
+      'Kami membangun aplikasi web, mobile, dan sistem operasional internal yang mengikuti alur kerja nyata di lapangan—bukan memaksa tim Anda menyesuaikan diri dengan template generik.',
     deliverables: [
-      'Aplikasi Web Full-Stack & Portal Enterprise',
-      'Aplikasi Mobile Multi-Platform (iOS & Android)',
-      'Sistem ERP Internal & Dashboard Manajemen',
-      'Integrasi REST API, Webhook & Payment Gateway',
+      'Aplikasi web operasional dan portal internal perusahaan',
+      'Aplikasi mobile (Android & iOS) untuk kasir atau tim lapangan',
+      'Sistem pencatatan stok, kasir, dan pelaporan khusus industri',
+      'Integrasi API, payment gateway, printer struk, dan barcode scanner',
     ],
-    idealFor: 'Bisnis yang membutuhkan sistem operasional spesifik yang tidak dapat diakomodasi oleh software off-the-shelf konvensional.',
+    idealFor:
+      'Bisnis yang memiliki alur operasional spesifik yang tidak cukup ditangani oleh perangkat lunak siap pakai.',
     path: '/services/custom-solution',
   },
   {
     id: 'ai-integration',
-    title: 'AI Integration & Intelligent Automation',
-    tagline: 'Otomatisasi Cerdas Berbasis Kecerdasan Buatan',
-    icon: '🤖',
-    badge: 'Trending Tech',
-    badgeColor: 'cyan',
-    gradient: 'linear-gradient(135deg, #06b6d4, #10b981)',
+    tier: 'Kapabilitas Rekayasa',
+    title: 'Integrasi AI Praktis',
     description:
-      'Tingkatkan produktivitas bisnis Anda dengan integrasi Large Language Models (LLM), chatbot pintar customer support, computer vision, dan algoritma otomasi alur kerja tanpa henti.',
+      'Kami menerapkan AI pada bagian pekerjaan yang manfaatnya dapat langsung diuji—seperti mendeteksi perubahan harga beli yang tidak biasa, membaca dokumen faktur, atau membantu pencarian arsip internal.',
     deliverables: [
-      'Chatbot Asisten AI Kontekstual & WhatsApp Bot',
-      'Sistem Ekstraksi Dokumen & Scan OCR Cerdas',
-      'Audit Anomali Data & Deteksi Fraud Real-time',
-      'Pipeline Machine Learning & Predictive Analytics',
+      'Pembacaan faktur, nota, dan dokumen rutin (OCR)',
+      'Pemantauan anomali data dan perubahan harga beli supplier',
+      'Asisten informasi pelanggan berbasis katalog dan SOP',
+      'Otomasi pelaporan harian serta pengingat operasional',
     ],
-    idealFor: 'Perusahaan yang ingin mengotomatisasi pekerjaan repetitif, mempercepat respon pelanggan, dan mengambil keputusan berbasis data AI.',
+    idealFor:
+      'Tim yang ingin mengurangi pekerjaan input data berulang dan mempercepat pemeriksaan dokumen operasional.',
     path: '/services/ai-integration',
   },
   {
     id: 'consulting',
-    title: 'Digital Transformation & Tech Architecture Consulting',
-    tagline: 'Audit Teknologi & Roadmap Transformasi Digital',
-    icon: '💡',
-    badge: 'Strategic Advisory',
-    badgeColor: 'pink',
-    gradient: 'linear-gradient(135deg, #ec4899, #f97316)',
+    tier: 'Dukungan Implementasi',
+    title: 'Konsultasi & Pendampingan Implementasi',
     description:
-      'Pendampingan strategis dari perancangan arsitektur sistem, pemilihan teknologi modern, modernisasi warisan sistem lama (legacy migration), hingga audit keamanan aplikasi.',
+      'Pendampingan sebelum dan selama perubahan sistem: mengevaluasi alur kerja saat ini, merencanakan migrasi dari pencatatan lama, serta melatih staf agar operasional tidak bergantung pada satu orang.',
     deliverables: [
-      'Audit Arsitektur Sistem & Review Performa',
-      'Roadmap Transformasi Digital 1-3 Tahun',
-      'Perancangan Database & Skema Skalabilitas',
-      'Training & Mentoring Tim Teknis Internal',
+      'Evaluasi alur kerja kasir, gudang, dan administrasi',
+      'Rencana migrasi data dari spreadsheet atau aplikasi lama',
+      'Penentuan prioritas fitur bertahap sesuai anggaran',
+      'Dokumentasi panduan penggunaan dan pelatihan staf',
     ],
-    idealFor: 'Pimpinan bisnis dan CTO yang ingin memastikan investasi teknologi tepat sasaran, aman, dan siap menopang pertumbuhan skala besar.',
+    idealFor:
+      'Pemilik bisnis atau pengelola operasional yang ingin berpindah sistem tanpa mengganggu pelayanan harian.',
     path: '/services/consulting',
   },
   {
-    id: 'devops-sla',
-    title: 'Cloud Infrastructure, DevOps & 24/7 SLA Support',
-    tagline: 'Pemeliharaan Server, CI/CD & Keamanan Cloud',
-    icon: '☁️',
-    badge: 'Enterprise SLA',
-    badgeColor: 'emerald',
-    gradient: 'linear-gradient(135deg, #10b981, #059669)',
+    id: 'maintenance',
+    tier: 'Operasional Berkelanjutan',
+    title: 'Pemeliharaan & Infrastruktur Cloud',
     description:
-      'Jaminan stabilitas dan ketersediaan aplikasi bisnis Anda dengan manajemen cloud server, pipeline CI/CD otomatis, pemantauan performa real-time, dan Service Level Agreement (SLA) 99.9%.',
+      'Pengelolaan server, pencadangan data berkala, pembaruan keamanan, dan perbaikan kendala teknis agar aplikasi yang sudah berjalan tetap dapat diandalkan setiap hari.',
     deliverables: [
-      'Setup & Manajemen Cloud Infrastructure',
-      'Automated CI/CD Deployment Pipeline',
-      'Monitoring Performa, Backup & Disaster Recovery',
-      'Garansi Dukungan Perbaikan Bug & Patch Keamanan',
+      'Penyiapan lingkungan cloud dan alur rilis terstruktur',
+      'Jadwal pencadangan (backup) database berkala',
+      'Pemantauan kesehatan layanan dan penanganan kendala',
+      'Pembaruan berkala sesuai perkembangan operasional',
     ],
-    idealFor: 'Bisnis yang membutuhkan jaminan sistem berjalan tanpa henti 24/7 dengan respon darurat cepat dari tim teknis berpengalaman.',
+    idealFor:
+      'Organisasi yang belum memiliki tim infrastruktur internal namun membutuhkan sistem yang dirawat secara rutin.',
     path: '/services/custom-solution',
   },
 ]
@@ -102,628 +83,491 @@ const servicePillars: ServicePillar[] = [
 const processSteps = [
   {
     step: '01',
-    title: 'Discovery & Blueprinting',
-    icon: '🔍',
-    desc: 'Kami membedah alur kerja, kebutuhan pengguna, dan target bisnis Anda untuk menyusun dokumen spesifikasi teknis (SRS) dan wireframe arsitektur yang presisi.',
+    title: 'Pemetaan Masalah',
+    desc: 'Kami mengamati alur kerja aktual, kendala staf, dan data yang sudah ada untuk menyusun ruang lingkup yang jelas.',
   },
   {
     step: '02',
-    title: 'UI/UX Design & Prototype',
-    icon: '🎨',
-    desc: 'Desain visual interaktif dengan standar desain modern (Cyberpunk/Glassmorphism atau Clean SaaS) yang intuitif dan diuji coba langsung sebelum coding.',
+    title: 'Rancangan Alur & Tampilan',
+    desc: 'Menyusun struktur layar dan alur penggunaan yang sederhana agar mudah dipelajari di meja kerja.',
   },
   {
     step: '03',
-    title: 'Agile Sprint Development',
-    icon: '⚡',
-    desc: 'Pengembangan menggunakan arsitektur clean code dan sprint berkala dengan sesi demo progress mingguan agar Anda dapat memantau perkembangan secara transparan.',
+    title: 'Pengembangan Bertahap',
+    desc: 'Membangun modul per tahap dengan tinjauan berkala sehingga kemajuan dapat diperiksa secara langsung.',
   },
   {
     step: '04',
-    title: 'Quality Assurance & Security Audit',
-    icon: '🛡️',
-    desc: 'Pengujian mendalam mencakup automated testing, stress test beban tinggi, uji kompabilitas lintas perangkat, dan audit kerentanan keamanan.',
+    title: 'Pengujian Lapangan',
+    desc: 'Menguji alur transaksi, validasi data, dan skenario kesalahan sebelum digunakan di operasional penuh.',
   },
   {
     step: '05',
-    title: 'Cloud Deployment & SLA Maintenance',
-    icon: '🚀',
-    desc: 'Peluncuran produksi ke server cloud, migrasi data awal, pelatihan staf pengguna, dan garansi pemeliharaan teknis berkesinambungan.',
+    title: 'Peluncuran & Pendampingan',
+    desc: 'Membantu migrasi data awal, pelatihan pengguna, serta masa garansi perbaikan kendala pasca rilis.',
   },
 ]
 
 const faqs = [
   {
-    question: 'Berapa lama estimasi waktu pengerjaan sebuah aplikasi kustom?',
+    question: 'Berapa lama perkiraan waktu pengerjaan aplikasi kustom?',
     answer:
-      'Waktu pengerjaan bergantung pada kompleksitas dan ruang lingkup proyek. Untuk aplikasi MVP atau modul spesifik biasanya berkisar antara 4-8 minggu, sedangkan sistem ERP enterprise komprehensif berkisar antara 8-16 minggu dengan metode sprint terukur.',
+      'Bergantung pada ruang lingkupnya. Modul spesifik atau versi awal (MVP) umumnya memerlukan 4–8 minggu, sedangkan sistem operasional yang mencakup banyak divisi biasanya dikerjakan bertahap selama 8–16 minggu.',
   },
   {
-    question: 'Apakah source code dan database sepenuhnya menjadi milik klien?',
+    question: 'Apakah kode sumber dan database menjadi milik klien?',
     answer:
-      'Ya! Setelah serah terima proyek selesai, seluruh source code, hak kekayaan intelektual (IP), dan kepemilikan database sepenuhnya dialihkan kepada pihak klien.',
+      'Ya. Setelah serah terima proyek selesai sesuai kesepakatan, kode sumber, hak atas aplikasi kustom, dan kepemilikan database diserahkan kepada klien.',
   },
   {
-    question: 'Bagaimana model pembayaran dan garansi pengerjaannya?',
+    question: 'Bagaimana skema pembayaran dan dukungan setelah rilis?',
     answer:
-      'Kami menerapkan model pembayaran bertahap berbasis milestone (Termin DP, Sprint Milestones, dan Final Acceptance). Seluruh proyek dilengkapi masa garansi pemeliharaan (warranty period) bebas biaya untuk perbaikan bug.',
+      'Pembayaran dilakukan bertahap berdasarkan pencapaian tahap kerja (milestone). Setiap proyek menyertakan masa garansi perbaikan bug pasca peluncuran, dengan opsi pemeliharaan lanjutan bila dibutuhkan.',
   },
   {
-    question: 'Bisakah sistem yang dibangun diintegrasikan dengan hardware atau API pihak ketiga?',
+    question: 'Apakah sistem dapat terhubung dengan perangkat atau layanan yang sudah dipakai?',
     answer:
-      'Tentu saja. Kami berpengalaman mengintegrasikan sistem dengan thermal printer, barcode scanner, payment gateway (Midtrans, Xendit), WhatsApp Gateway, BPJS API, serta webhook pihak ketiga lainnya.',
+      'Bisa. Kami biasa mengintegrasikan aplikasi dengan printer struk thermal/Bluetooth, barcode scanner, payment gateway, WhatsApp, maupun API pihak ketiga sesuai dokumentasi penyedianya.',
   },
 ]
 
-const ServicesPage: React.FC = () => {
-  const { userConsent } = useAds()
+const addonOptions = [
+  { id: 'auth', label: 'Hak akses & peran pengguna (role)' },
+  { id: 'payment', label: 'Integrasi pembayaran / QRIS' },
+  { id: 'ai', label: 'Pembacaan dokumen OCR / AI' },
+  { id: 'notif', label: 'Notifikasi WhatsApp / email otomatis' },
+  { id: 'report', label: 'Ekspor laporan CSV / PDF' },
+]
 
-  // Interactive Project Estimator State
+const ServicesPage: React.FC = () => {
   const [projectType, setProjectType] = useState<'webapp' | 'mobile' | 'erp' | 'ai'>('webapp')
   const [platformScale, setPlatformScale] = useState<'mvp' | 'standard' | 'enterprise'>('standard')
-  const [selectedAddons, setSelectedAddons] = useState<string[]>(['auth', 'payment'])
+  const [selectedAddons, setSelectedAddons] = useState<string[]>(['auth', 'report'])
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0)
 
-  // RFQ Form State
   const [rfqForm, setRfqForm] = useState({
     name: '',
     company: '',
-    email: '',
-    serviceType: 'Custom Digital Solution',
+    serviceType: 'Pengembangan Perangkat Lunak Kustom',
     budgetRange: 'Rp 20jt - Rp 50jt',
     projectDescription: '',
   })
-  const [rfqSent, setRfqSent] = useState(false)
 
-  // Calculate Estimator Output
   let baseWeeks = projectType === 'webapp' ? 4 : projectType === 'mobile' ? 6 : projectType === 'erp' ? 8 : 4
   if (platformScale === 'mvp') baseWeeks = Math.max(3, baseWeeks - 1)
   if (platformScale === 'enterprise') baseWeeks += 4
-  baseWeeks += selectedAddons.length * 1
-
-  const teamMembers =
-    platformScale === 'enterprise'
-      ? ['Lead Architect', '2x Fullstack Engineer', 'UI/UX Designer', 'QA Engineer', 'DevOps Specialist']
-      : ['Senior Fullstack Engineer', 'UI/UX Designer', 'QA Tester', 'Project Manager']
+  baseWeeks += selectedAddons.length
 
   const toggleAddon = (addonId: string) => {
-    if (selectedAddons.includes(addonId)) {
-      setSelectedAddons(selectedAddons.filter((id) => id !== addonId))
-    } else {
-      setSelectedAddons([...selectedAddons, addonId])
-    }
+    setSelectedAddons((prev) =>
+      prev.includes(addonId) ? prev.filter((id) => id !== addonId) : [...prev, addonId]
+    )
   }
 
   const handleRfqSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    if (!rfqForm.name) return
+    if (!rfqForm.name.trim()) return
 
-    const waMsg = encodeURIComponent(
-      `Halo Tim Rekayasa Kancio Development,\n\nSaya ingin mengajukan Request for Quote (RFQ) / Konsultasi Proyek:\n- Nama: ${rfqForm.name}\n- Perusahaan: ${rfqForm.company || '-'}\n- Layanan: ${rfqForm.serviceType}\n- Kisaran Budget: ${rfqForm.budgetRange}\n- Deskripsi Proyek: ${rfqForm.projectDescription || 'Mohon jadwal konsultasi dan proposal teknis.'}`
+    const lines = [
+      'Halo tim Kancio,',
+      '',
+      'Saya ingin berdiskusi mengenai layanan rekayasa perangkat lunak:',
+      `- Nama: ${rfqForm.name.trim()}`,
+      `- Usaha / Organisasi: ${rfqForm.company.trim() || '-'}`,
+      `- Layanan: ${rfqForm.serviceType}`,
+      `- Perkiraan Anggaran: ${rfqForm.budgetRange}`,
+      `- Ringkasan Kebutuhan: ${rfqForm.projectDescription.trim() || 'Mohon info jadwal diskusi awal.'}`,
+    ]
+    window.open(
+      `https://wa.me/6282325600996?text=${encodeURIComponent(lines.join('\n'))}`,
+      '_blank',
+      'noopener,noreferrer'
     )
-    window.open(`https://wa.me/6282325600996?text=${waMsg}`, '_blank')
-    setRfqSent(true)
   }
 
   useSEO({
-    title: 'Services: What We Offer - Jasa Pembuatan Aplikasi, ERP & AI Kancio',
+    title: 'Layanan Rekayasa Perangkat Lunak & Integrasi AI — Kancio',
     description:
-      'Layanan rekayasa perangkat lunak end-to-end Kancio: Jasa pembuatan aplikasi web & mobile kustom, integrasi AI, konsultasi transformasi digital, dan cloud DevOps dengan standar SLA tinggi.',
+      'Selain mengembangkan ApotekApp dan PulsaApp, Kancio menyediakan pengembangan perangkat lunak kustom, integrasi AI praktis, dan pendampingan implementasi sistem bisnis.',
     keywords:
-      'jasa pembuatan aplikasi, jasa software house, software erp custom, integrasi ai bisnis, jasa pembuatan web enterprise, kancio development services, konsultan it indonesia',
+      'jasa pembuatan aplikasi kustom, integrasi ai praktis, konsultasi sistem bisnis, migrasi aplikasi, kancio',
     canonicalUrl: 'https://kancio.com/services',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'Service',
-      name: 'Kancio Digital Engineering & AI Services',
+      name: 'Layanan Rekayasa Perangkat Lunak Kancio',
       provider: {
         '@type': 'Organization',
         name: 'Kancio Development',
         url: 'https://kancio.com',
       },
-      serviceType: 'Software Development, AI Integration, IT Consulting',
+      serviceType: 'Pengembangan Perangkat Lunak Kustom, Integrasi AI, Konsultasi Implementasi',
       areaServed: 'Indonesia',
-      description: 'End-to-end digital solution and enterprise software engineering partner.',
     },
   })
 
   return (
-    <div className="product-page services-page cyber-services-theme">
-      {/* ===== HERO SECTION ===== */}
-      <section className="services-hero">
-        <div className="services-hero__bg" />
-        <div className="services-grid-overlay" />
-
+    <main className="es-page">
+      {/* Hero */}
+      <section className="es-hero">
         <div className="container">
-          <div className="services-hero__content">
-            <div className="hero-badge-pill">
-              <span className="live-dot-cyan" />
-              <span>WHAT WE OFFER • END-TO-END DIGITAL ENGINEERING</span>
-            </div>
+          <nav className="es-breadcrumb" aria-label="Breadcrumb">
+            <Link to="/">Beranda</Link>
+            <span aria-hidden="true">/</span>
+            <span>Layanan</span>
+          </nav>
 
-            <h1 className="services-hero__title">
-              Rekayasa Perangkat Lunak <br />
-              <span className="text-gradient-cyan">Solusi Digital Kustom &amp; Integrasi AI</span>
+          <div className="es-hero__inner">
+            <span className="section-kicker">Layanan Rekayasa · Kancio</span>
+            <h1 className="es-hero__title">
+              Pengembangan perangkat lunak yang mengikuti cara kerja bisnis Anda.
             </h1>
-
-            <p className="services-hero__desc">
-              Dari perancangan arsitektur sistem, aplikasi enterprise web &amp; mobile, hingga integrasi kecerdasan buatan — kami membangun perangkat lunak berkualitas tinggi yang siap mengakselerasi pertumbuhan bisnis Anda.
+            <p className="es-hero__desc">
+              Selain merawat produk utama kami (ApotekApp dan PulsaApp), kami menerima pekerjaan pengembangan perangkat lunak kustom, integrasi AI praktis, dan pendampingan implementasi secara selektif.
             </p>
-
-            <div className="services-hero__stats glass-panel">
-              <div className="stat-box">
-                <span className="stat-icon">🚀</span>
-                <strong>100%</strong>
-                <span>Custom Built</span>
-              </div>
-              <div className="stat-box">
-                <span className="stat-icon">⚡</span>
-                <strong>4-8 Mgg</strong>
-                <span>Rata-rata Sprint MVP</span>
-              </div>
-              <div className="stat-box">
-                <span className="stat-icon">🛡️</span>
-                <strong>99.9%</strong>
-                <span>SLA Uptime Ready</span>
-              </div>
-              <div className="stat-box">
-                <span className="stat-icon">🤝</span>
-                <strong>Full IP</strong>
-                <span>Hak Cipta Milik Anda</span>
-              </div>
-            </div>
-
-            <div className="services-hero__cta">
-              <a href="#estimator" className="btn btn--primary btn--large cyber-btn-primary">
-                🧪 Coba Estimator Proyek Interaktif <span className="btn__icon">→</span>
+            <div className="es-hero__actions">
+              <a href="#estimator" className="btn btn--primary btn--large">
+                Cek Perkiraan Ruang Lingkup
               </a>
-              <a href="#rfq-form" className="btn btn--secondary btn--large cyber-btn-secondary">
-                💬 Ajukan Konsultasi / Request Quote
+              <a href="#diskusi" className="btn btn--secondary btn--large">
+                Diskusikan Kebutuhan Anda
               </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ===== ADVERTISEMENT ===== */}
-      <div className="content-break-ad">
-        <GoogleAdSense
-          userConsent={userConsent}
-          unitType="display"
-          variant="minimal"
-          adLabel="Advertisement"
-          showLoadingAnimation={true}
-          className="product-page-ad"
-        />
-      </div>
-
-      {/* ===== INTERACTIVE PROJECT ESTIMATOR SIMULATOR ===== */}
-      <section className="section services-estimator-section" id="estimator">
+      {/* Daftar Layanan */}
+      <section className="es-section es-section--alt" id="pilihan-layanan">
         <div className="container">
-          <div className="section-header">
-            <div className="cyber-pulse-badge">Live Interactive Simulator</div>
-            <h2>
-              Estimator Ruang Lingkup &amp; Timeline Proyek <br />
-              <span className="text-gradient-cyan">Dapatkan Gambaran Alur Pengerjaan Instan</span>
-            </h2>
+          <div className="es-section__header">
+            <span className="section-kicker">Ruang Lingkup</span>
+            <h2>Empat bentuk dukungan yang kami kerjakan.</h2>
             <p>
-              Tentukan jenis aplikasi, skala platform, dan fitur yang dibutuhkan untuk melihat estimasi timeline pengerjaan dan komposisi tim teknis yang direkomendasikan.
+              Setiap pekerjaan dimulai dari pemahaman operasional di lapangan, bukan dari daftar fitur generik.
             </p>
           </div>
 
-          <div className="estimator-container glass-panel">
-            <div className="estimator-grid">
-              {/* Left Column: Project Configurator */}
-              <div className="estimator-config">
-                <h3 className="config-title">1. Tipe Aplikasi &amp; Skala</h3>
+          <div className="es-grid-2">
+            {servicePillars.map((pillar) => (
+              <article key={pillar.id} className="es-card">
+                <span className="es-card__kicker">{pillar.tier}</span>
+                <h3 className="es-card__title">{pillar.title}</h3>
+                <p className="es-card__desc">{pillar.description}</p>
+                <ul className="es-list">
+                  {pillar.deliverables.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <p className="es-card__note">
+                  <strong>Cocok untuk:</strong> {pillar.idealFor}
+                </p>
+                <Link to={pillar.path} className="es-card__link">
+                  Pelajari detail layanan →
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
-                <div className="config-group">
-                  <label className="config-lbl">Kategori Solusi</label>
-                  <div className="options-pill-grid">
+      {/* Estimator Ruang Lingkup */}
+      <section className="es-section" id="estimator">
+        <div className="container">
+          <div className="es-section__header">
+            <span className="section-kicker">Alat Bantu Perencanaan</span>
+            <h2>Perkiraan awal durasi pengerjaan.</h2>
+            <p>
+              Pilih jenis aplikasi, skala awal, dan kebutuhan integrasi untuk melihat gambaran kasar durasi pengerjaan sebelum diskusi lebih lanjut.
+            </p>
+          </div>
+
+          <div className="es-workspace">
+            <div className="es-workspace__grid">
+              <div>
+                <div className="es-group">
+                  <span className="es-group__label">1. Jenis sistem yang dibutuhkan</span>
+                  <div className="es-options">
                     <button
-                      className={`opt-btn ${projectType === 'webapp' ? 'opt-btn--active' : ''}`}
+                      type="button"
+                      className={`es-option-btn ${projectType === 'webapp' ? 'es-option-btn--active' : ''}`}
                       onClick={() => setProjectType('webapp')}
                     >
-                      🌐 Web App Enterprise
+                      Aplikasi Web Operasional
                     </button>
                     <button
-                      className={`opt-btn ${projectType === 'mobile' ? 'opt-btn--active' : ''}`}
+                      type="button"
+                      className={`es-option-btn ${projectType === 'mobile' ? 'es-option-btn--active' : ''}`}
                       onClick={() => setProjectType('mobile')}
                     >
-                      📱 Mobile App (iOS/Android)
+                      Aplikasi Mobile (Android / iOS)
                     </button>
                     <button
-                      className={`opt-btn ${projectType === 'erp' ? 'opt-btn--active' : ''}`}
+                      type="button"
+                      className={`es-option-btn ${projectType === 'erp' ? 'es-option-btn--active' : ''}`}
                       onClick={() => setProjectType('erp')}
                     >
-                      🏢 Custom ERP / POS System
+                      Sistem Stok, Kasir &amp; Internal
                     </button>
                     <button
-                      className={`opt-btn ${projectType === 'ai' ? 'opt-btn--active' : ''}`}
+                      type="button"
+                      className={`es-option-btn ${projectType === 'ai' ? 'es-option-btn--active' : ''}`}
                       onClick={() => setProjectType('ai')}
                     >
-                      🤖 AI Bot &amp; Automation
+                      Integrasi AI &amp; Otomasi Dokumen
                     </button>
                   </div>
                 </div>
 
-                <div className="config-group">
-                  <label className="config-lbl">Skala &amp; Kompleksitas</label>
-                  <div className="options-pill-grid">
+                <div className="es-group">
+                  <span className="es-group__label">2. Tahap &amp; skala implementasi</span>
+                  <div className="es-options">
                     <button
-                      className={`opt-btn ${platformScale === 'mvp' ? 'opt-btn--active' : ''}`}
+                      type="button"
+                      className={`es-option-btn ${platformScale === 'mvp' ? 'es-option-btn--active' : ''}`}
                       onClick={() => setPlatformScale('mvp')}
                     >
-                      ⚡ MVP / Tahap 1
+                      Versi Awal (MVP / 1 Modul)
                     </button>
                     <button
-                      className={`opt-btn ${platformScale === 'standard' ? 'opt-btn--active' : ''}`}
+                      type="button"
+                      className={`es-option-btn ${platformScale === 'standard' ? 'es-option-btn--active' : ''}`}
                       onClick={() => setPlatformScale('standard')}
                     >
-                      🚀 Standard Production
+                      Operasional Harian Penuh
                     </button>
                     <button
-                      className={`opt-btn ${platformScale === 'enterprise' ? 'opt-btn--active' : ''}`}
+                      type="button"
+                      className={`es-option-btn ${platformScale === 'enterprise' ? 'es-option-btn--active' : ''}`}
                       onClick={() => setPlatformScale('enterprise')}
                     >
-                      👑 Enterprise Skala Besar
+                      Multi-Cabang / Lintas Divisi
                     </button>
                   </div>
                 </div>
 
-                <h3 className="config-title" style={{ marginTop: '20px' }}>2. Modul &amp; Integrasi Fitur</h3>
-
-                <div className="addons-checkbox-grid">
-                  <label className={`addon-chip ${selectedAddons.includes('auth') ? 'addon-chip--active' : ''}`}>
-                    <input
-                      type="checkbox"
-                      checked={selectedAddons.includes('auth')}
-                      onChange={() => toggleAddon('auth')}
-                    />
-                    <span>🔐 Role &amp; Permission Access Control</span>
-                  </label>
-                  <label className={`addon-chip ${selectedAddons.includes('payment') ? 'addon-chip--active' : ''}`}>
-                    <input
-                      type="checkbox"
-                      checked={selectedAddons.includes('payment')}
-                      onChange={() => toggleAddon('payment')}
-                    />
-                    <span>💳 Payment Gateway &amp; QRIS</span>
-                  </label>
-                  <label className={`addon-chip ${selectedAddons.includes('ai') ? 'addon-chip--active' : ''}`}>
-                    <input
-                      type="checkbox"
-                      checked={selectedAddons.includes('ai')}
-                      onChange={() => toggleAddon('ai')}
-                    />
-                    <span>🤖 Asisten AI / Chatbot LLM</span>
-                  </label>
-                  <label className={`addon-chip ${selectedAddons.includes('realtime') ? 'addon-chip--active' : ''}`}>
-                    <input
-                      type="checkbox"
-                      checked={selectedAddons.includes('realtime')}
-                      onChange={() => toggleAddon('realtime')}
-                    />
-                    <span>⚡ Real-Time WebSocket &amp; Notif</span>
-                  </label>
-                  <label className={`addon-chip ${selectedAddons.includes('analytics') ? 'addon-chip--active' : ''}`}>
-                    <input
-                      type="checkbox"
-                      checked={selectedAddons.includes('analytics')}
-                      onChange={() => toggleAddon('analytics')}
-                    />
-                    <span>📊 Custom BI &amp; Export Laporan</span>
-                  </label>
-                </div>
-              </div>
-
-              {/* Right Column: Dynamic Scope & Output Preview */}
-              <div className="estimator-output">
-                <div className="output-card glass-panel">
-                  <span className="output-tag">Proyeksi Ruang Lingkup Pengerjaan</span>
-                  <div className="output-timeline-box">
-                    <span className="lbl">Estimasi Waktu Pengerjaan (Sprint):</span>
-                    <strong className="timeline-val text-gradient-cyan">~ {baseWeeks} Minggu</strong>
-                    <span className="sub">Termasuk Blueprinting, UI/UX, Coding, QA &amp; Deployment</span>
-                  </div>
-
-                  <div className="team-composition-box">
-                    <span className="team-title">Komposisi Tim Rekayasa:</span>
-                    <div className="team-chips">
-                      {teamMembers.map((member, idx) => (
-                        <span key={idx} className="team-chip">
-                          ✓ {member}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="deliverables-summary">
-                    <span className="deliv-title">Paket Deliverables Termasuk:</span>
-                    <ul className="deliv-list">
-                      <li>✓ Dokumentasi Arsitektur &amp; Swagger API</li>
-                      <li>✓ Full Source Code &amp; Repositori Git Pribadi</li>
-                      <li>✓ Desain UI/UX Figma Design System</li>
-                      <li>✓ Setup CI/CD &amp; Hosting Cloud Server</li>
-                      <li>✓ Masa Garansi Pemeliharaan Bebas Biaya</li>
-                    </ul>
-                  </div>
-
-                  <div className="output-cta-box">
-                    <a
-                      href="#rfq-form"
-                      onClick={() =>
-                        setRfqForm((prev) => ({
-                          ...prev,
-                          serviceType:
-                            projectType === 'webapp'
-                              ? 'Custom Web Application'
-                              : projectType === 'mobile'
-                              ? 'Mobile Application'
-                              : projectType === 'erp'
-                              ? 'Enterprise ERP Solution'
-                              : 'AI Integration & Automation',
-                        }))
-                      }
-                      className="btn btn--primary btn-block cyber-btn-primary"
-                    >
-                      ⚡ Diskusikan Scope Ini Bersama Tim Kami
-                    </a>
+                <div className="es-group">
+                  <span className="es-group__label">3. Kebutuhan integrasi tambahan</span>
+                  <div className="es-check-grid">
+                    {addonOptions.map((addon) => {
+                      const active = selectedAddons.includes(addon.id)
+                      return (
+                        <label
+                          key={addon.id}
+                          className={`es-check-item ${active ? 'es-check-item--active' : ''}`}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={active}
+                            onChange={() => toggleAddon(addon.id)}
+                          />
+                          <span>{addon.label}</span>
+                        </label>
+                      )
+                    })}
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* ===== 4 CORE SERVICE PILLARS ===== */}
-      <section className="section services-pillars-section" id="pillars">
-        <div className="container">
-          <div className="section-header">
-            <div className="badge cyber-pulse-badge">4 Pilar Layanan Unggulan</div>
-            <h2>
-              Layanan End-to-End,{' '}
-              <span className="text-gradient-cyan">Dari Konsep Hingga Skala Penuh</span>
-            </h2>
-            <p>
-              Kami mengombinasikan keahlian rekayasa perangkat lunak, otomatisasi AI, dan infrastruktur cloud untuk menghasilkan solusi bisnis berkinerja tinggi.
-            </p>
-          </div>
+              <div className="es-summary">
+                <span className="es-summary__kicker">Gambaran Awal</span>
+                <div className="es-summary__metric">± {baseWeeks} minggu</div>
+                <p className="es-summary__sub">
+                  Mencakup pemetaan alur kerja, perancangan antarmuka, pengembangan, pengujian, dan penyiapan peluncuran.
+                </p>
 
-          <div className="pillars-grid">
-            {servicePillars.map((pillar) => (
-              <div key={pillar.id} className="pillar-card glass-panel">
-                <div className="pillar-header">
-                  <div className="pillar-icon-box" style={{ background: pillar.gradient }}>
-                    {pillar.icon}
-                  </div>
-                  <span className={`pillar-badge pillar-badge--${pillar.badgeColor}`}>
-                    {pillar.badge}
-                  </span>
-                </div>
-
-                <h3 className="pillar-title">{pillar.title}</h3>
-                <span className="pillar-tagline">{pillar.tagline}</span>
-                <p className="pillar-desc">{pillar.description}</p>
-
-                <div className="pillar-deliverables">
-                  <span className="deliv-label">Deliverables Utama:</span>
-                  <ul className="pillar-list">
-                    {pillar.deliverables.map((item, idx) => (
-                      <li key={idx}>
-                        <span className="check-cyan">✓</span> {item}
-                      </li>
-                    ))}
+                <div className="es-summary__block">
+                  <span className="es-summary__block-title">Yang umumnya disertakan</span>
+                  <ul className="es-list" style={{ marginBottom: 0 }}>
+                    <li>Dokumen spesifikasi alur kerja &amp; struktur data</li>
+                    <li>Kode sumber di repositori proyek</li>
+                    <li>Panduan penggunaan untuk staf operasional</li>
+                    <li>Masa garansi perbaikan bug pasca rilis</li>
                   </ul>
                 </div>
 
-                <div className="pillar-ideal">
-                  <strong>Cocok Untuk:</strong>
-                  <p>{pillar.idealFor}</p>
-                </div>
-
-                <div className="pillar-footer">
-                  <Link to={pillar.path} className="pillar-link">
-                    Pelajari Layanan Detail <span>→</span>
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ===== 5-STEP AGILE ENGINEERING PROCESS ===== */}
-      <section className="section services-process-section" id="process">
-        <div className="container">
-          <div className="section-header">
-            <div className="badge cyber-pulse-badge">Metodologi Teruji</div>
-            <h2>
-              5 Tahap Proses Rekayasa <span className="text-gradient-cyan">Transparan &amp; Terukur</span>
-            </h2>
-            <p>
-              Pendekatan terstruktur kami memastikan setiap baris kode dibangun tepat waktu, sesuai anggaran, dan bebas dari kendala skalabilitas.
-            </p>
-          </div>
-
-          <div className="process-timeline-grid">
-            {processSteps.map((step, idx) => (
-              <div key={idx} className="process-step-card glass-panel">
-                <span className="step-number">{step.step}</span>
-                <span className="step-icon">{step.icon}</span>
-                <h3 className="step-title">{step.title}</h3>
-                <p className="step-desc">{step.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ===== REQUEST FOR QUOTE (RFQ) & CONSULTATION FORM ===== */}
-      <section className="section services-rfq-section" id="rfq-form">
-        <div className="container">
-          <div className="rfq-card glass-panel">
-            <div className="rfq-grid">
-              <div className="rfq-intro">
-                <div className="badge cyber-pulse-badge">🤝 Mulai Kolaborasi</div>
-                <h2>Siap Mewujudkan Aplikasi Impian Bisnis Anda?</h2>
-                <p>
-                  Konsultasikan kebutuhan spesifik perusahaan Anda secara langsung bersama Principal Software Engineer &amp; Solution Architect kami. Dapatkan penawaran proposal teknis dan roadmap implementasi yang jelas.
+                <p className="es-summary__note">
+                  Angka di atas adalah perkiraan indikatif. Jadwal dan biaya pasti disusun setelah kami meninjau alur kerja aktual Anda.
                 </p>
 
-                <div className="rfq-perks">
-                  <div className="perk-row">
-                    <span className="p-icon">📐</span>
-                    <div>
-                      <strong>Konsultasi &amp; Estimasi Biaya Gratis</strong>
-                      <span>Analisis kebutuhan awal tanpa komitmen finansial di muka.</span>
-                    </div>
-                  </div>
-                  <div className="perk-row">
-                    <span className="p-icon">🔒</span>
-                    <div>
-                      <strong>Jaminan Kerahasiaan (NDA)</strong>
-                      <span>Ide bisnis dan data proprietary Anda 100% terlindungi.</span>
-                    </div>
-                  </div>
-                  <div className="perk-row">
-                    <span className="p-icon">⚡</span>
-                    <div>
-                      <strong>Respon Cepat &lt; 2 Jam</strong>
-                      <span>Terhubung langsung ke tim teknis via WhatsApp resmi.</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="rfq-form-wrap">
-                {rfqSent ? (
-                  <div className="rfq-success-state animate-fade-in">
-                    <div className="success-emoji">🎉</div>
-                    <h3>Pengajuan RFQ Terkirim!</h3>
-                    <p>
-                      Terima kasih! Kami telah mengarahkan Anda ke WhatsApp Solution Architect Kancio. Tim kami akan segera meninjau deskripsi proyek Anda dan menyiapkan proposal awal.
-                    </p>
-                    <button
-                      className="btn btn--secondary cyber-btn-secondary"
-                      onClick={() => setRfqSent(false)}
-                    >
-                      Kirim Permintaan Lain
-                    </button>
-                  </div>
-                ) : (
-                  <form onSubmit={handleRfqSubmit} className="rfq-form">
-                    <h3 className="form-heading">Formulir Request for Quote (RFQ)</h3>
-
-                    <div className="form-group">
-                      <label>Nama Lengkap</label>
-                      <input
-                        type="text"
-                        required
-                        placeholder="Contoh: Hendra Pratama"
-                        value={rfqForm.name}
-                        onChange={(e) => setRfqForm({ ...rfqForm, name: e.target.value })}
-                      />
-                    </div>
-
-                    <div className="form-group">
-                      <label>Nama Perusahaan / Organisasi</label>
-                      <input
-                        type="text"
-                        placeholder="Contoh: PT Medika Farma Digital"
-                        value={rfqForm.company}
-                        onChange={(e) => setRfqForm({ ...rfqForm, company: e.target.value })}
-                      />
-                    </div>
-
-                    <div className="form-row">
-                      <div className="form-group">
-                        <label>Layanan yang Dibutuhkan</label>
-                        <select
-                          value={rfqForm.serviceType}
-                          onChange={(e) => setRfqForm({ ...rfqForm, serviceType: e.target.value })}
-                        >
-                          <option value="Custom Digital Solution">Custom Web/Mobile Application</option>
-                          <option value="AI Integration">AI Integration &amp; Automation</option>
-                          <option value="Digital Consulting">Tech Architecture Consulting</option>
-                          <option value="Cloud DevOps & SLA">Cloud Infrastructure &amp; SLA Support</option>
-                        </select>
-                      </div>
-
-                      <div className="form-group">
-                        <label>Alokasi Budget Proyek</label>
-                        <select
-                          value={rfqForm.budgetRange}
-                          onChange={(e) => setRfqForm({ ...rfqForm, budgetRange: e.target.value })}
-                        >
-                          <option value="< Rp 20jt">&lt; Rp 20 Juta (Modul Kecil)</option>
-                          <option value="Rp 20jt - Rp 50jt">Rp 20 Juta - Rp 50 Juta (MVP)</option>
-                          <option value="Rp 50jt - Rp 150jt">Rp 50 Juta - Rp 150 Juta (Full Application)</option>
-                          <option value="> Rp 150jt">&gt; Rp 150 Juta (Enterprise Scale)</option>
-                        </select>
-                      </div>
-                    </div>
-
-                    <div className="form-group">
-                      <label>Deskripsi Singkat Kebutuhan Proyek</label>
-                      <textarea
-                        rows={3}
-                        placeholder="Ceritakan fitur utama, target pengguna, atau sistem yang ingin diintegrasikan..."
-                        value={rfqForm.projectDescription}
-                        onChange={(e) =>
-                          setRfqForm({ ...rfqForm, projectDescription: e.target.value })
-                        }
-                      />
-                    </div>
-
-                    <button type="submit" className="btn btn--primary btn-block cyber-btn-primary">
-                      ⚡ Ajukan Proposal &amp; Hubungkan ke WhatsApp
-                    </button>
-                    <span className="privacy-info">🔒 Privasi terjamin. Kami tidak pernah membagikan data Anda.</span>
-                  </form>
-                )}
+                <a
+                  href="#diskusi"
+                  className="btn btn--primary"
+                  style={{ width: '100%' }}
+                  onClick={() =>
+                    setRfqForm((prev) => ({
+                      ...prev,
+                      serviceType:
+                        projectType === 'ai'
+                          ? 'Integrasi AI Praktis'
+                          : 'Pengembangan Perangkat Lunak Kustom',
+                    }))
+                  }
+                >
+                  Bahas Ruang Lingkup Ini
+                </a>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ===== FAQ SECTION ===== */}
-      <section className="section services-faq-section">
+      {/* Tahapan Kerja */}
+      <section className="es-section es-section--alt" id="proses">
         <div className="container">
-          <div className="section-header">
-            <div className="badge cyber-pulse-badge">Tanya Jawab Layanan</div>
-            <h2>Pertanyaan Seputar Kerjasama</h2>
-            <p>Informasi transparan mengenai garansi, kepemilikan source code, dan SLA.</p>
+          <div className="es-section__header">
+            <span className="section-kicker">Alur Pengerjaan</span>
+            <h2>Lima tahap kerja yang dapat Anda pantau langsung.</h2>
+            <p>
+              Kami memilih rilis bertahap dan tinjauan rutin agar tidak ada kejutan di akhir proyek.
+            </p>
           </div>
 
-          <div className="services-faq-box">
+          <div className="es-steps">
+            {processSteps.map((item) => (
+              <div key={item.step} className="es-step">
+                <span className="es-step__num">{item.step}</span>
+                <h3 className="es-step__title">{item.title}</h3>
+                <p className="es-step__desc">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Formulir Diskusi */}
+      <section className="es-section" id="diskusi">
+        <div className="container">
+          <div className="es-form-grid">
+            <div>
+              <span className="section-kicker">Mulai Diskusi</span>
+              <h2>Ceritakan persoalan yang ingin Anda selesaikan.</h2>
+              <p>
+                Anda tidak perlu membawa dokumen teknis lengkap. Cukup jelaskan proses kerja saat ini dan kendala yang paling terasa di lapangan.
+              </p>
+
+              <div className="es-points">
+                <div className="es-point">
+                  <h4>Diskusi awal tanpa komitmen</h4>
+                  <p>Kami membantu menilai apakah persoalan Anda lebih tepat memakai perangkat lunak kustom atau cukup menata alur yang sudah ada.</p>
+                </div>
+                <div className="es-point">
+                  <h4>Kerahasiaan data operasional</h4>
+                  <p>Informasi usaha dan dokumen contoh yang Anda bagikan hanya digunakan untuk menyusun ruang lingkup kerja.</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="es-form-card">
+              <form onSubmit={handleRfqSubmit} className="es-form">
+                <div className="es-field">
+                  <label htmlFor="rfq-name">Nama Anda</label>
+                  <input
+                    id="rfq-name"
+                    type="text"
+                    required
+                    placeholder="Misalnya: Hendra Pratama"
+                    value={rfqForm.name}
+                    onChange={(e) => setRfqForm({ ...rfqForm, name: e.target.value })}
+                  />
+                </div>
+
+                <div className="es-field">
+                  <label htmlFor="rfq-company">Nama usaha / organisasi (opsional)</label>
+                  <input
+                    id="rfq-company"
+                    type="text"
+                    placeholder="Misalnya: Apotek Sumber Sehat"
+                    value={rfqForm.company}
+                    onChange={(e) => setRfqForm({ ...rfqForm, company: e.target.value })}
+                  />
+                </div>
+
+                <div className="es-form__row">
+                  <div className="es-field">
+                    <label htmlFor="rfq-service">Jenis layanan</label>
+                    <select
+                      id="rfq-service"
+                      value={rfqForm.serviceType}
+                      onChange={(e) => setRfqForm({ ...rfqForm, serviceType: e.target.value })}
+                    >
+                      <option value="Pengembangan Perangkat Lunak Kustom">Perangkat Lunak Kustom</option>
+                      <option value="Integrasi AI Praktis">Integrasi AI Praktis</option>
+                      <option value="Konsultasi & Pendampingan">Konsultasi &amp; Pendampingan</option>
+                      <option value="Pemeliharaan & Cloud">Pemeliharaan &amp; Cloud</option>
+                    </select>
+                  </div>
+
+                  <div className="es-field">
+                    <label htmlFor="rfq-budget">Perkiraan anggaran</label>
+                    <select
+                      id="rfq-budget"
+                      value={rfqForm.budgetRange}
+                      onChange={(e) => setRfqForm({ ...rfqForm, budgetRange: e.target.value })}
+                    >
+                      <option value="< Rp 20jt">&lt; Rp 20 Juta (Modul kecil)</option>
+                      <option value="Rp 20jt - Rp 50jt">Rp 20 Juta – Rp 50 Juta (MVP)</option>
+                      <option value="Rp 50jt - Rp 150jt">Rp 50 Juta – Rp 150 Juta (Aplikasi penuh)</option>
+                      <option value="> Rp 150jt">&gt; Rp 150 Juta (Skala multi-cabang)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="es-field">
+                  <label htmlFor="rfq-desc">Ringkasan kebutuhan</label>
+                  <textarea
+                    id="rfq-desc"
+                    rows={3}
+                    placeholder="Ceritakan singkat alur kerja atau kendala yang ingin ditangani..."
+                    value={rfqForm.projectDescription}
+                    onChange={(e) => setRfqForm({ ...rfqForm, projectDescription: e.target.value })}
+                  />
+                </div>
+
+                <button type="submit" className="btn btn--primary" style={{ width: '100%' }}>
+                  Lanjutkan ke WhatsApp Kancio ↗
+                </button>
+                <p className="es-form-note">
+                  Atau kirim detail melalui email ke <a href="mailto:kancio.indonesia@gmail.com">kancio.indonesia@gmail.com</a>.
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="es-section es-section--alt">
+        <div className="container">
+          <div className="es-section__header">
+            <span className="section-kicker">Pertanyaan Umum</span>
+            <h2>Hal yang sering ditanyakan sebelum mulai bekerja sama.</h2>
+          </div>
+
+          <div className="es-faq-list">
             {faqs.map((faq, i) => {
               const isOpen = openFaqIndex === i
               return (
-                <div
-                  key={i}
-                  className={`services-faq-item glass-panel ${isOpen ? 'services-faq-item--open' : ''}`}
-                >
+                <div key={faq.question} className="es-faq-item">
                   <button
-                    className="faq-question-btn"
+                    type="button"
+                    className="es-faq-btn"
+                    aria-expanded={isOpen}
                     onClick={() => setOpenFaqIndex(isOpen ? null : i)}
                   >
                     <span>{faq.question}</span>
-                    <span className="faq-chevron">{isOpen ? '−' : '+'}</span>
+                    <span className="es-faq-icon" aria-hidden="true">
+                      {isOpen ? '−' : '+'}
+                    </span>
                   </button>
-                  <div className="faq-answer-box">
-                    <p>{faq.answer}</p>
-                  </div>
+                  {isOpen && <div className="es-faq-answer">{faq.answer}</div>}
                 </div>
               )
             })}
           </div>
         </div>
       </section>
-
-    </div>
+    </main>
   )
 }
 
